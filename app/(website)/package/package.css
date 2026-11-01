@@ -159,7 +159,7 @@ body {
     margin-bottom: 0.85rem !important;
     line-height: 1.75 !important;
     color: #4a5568 !important;
-    font-size: 0.95rem !important;
+    font-size: 15px !important;
 }
 
 .package-description-content ul,
@@ -280,13 +280,13 @@ body {
 
 @media (max-width: 767px) {
     .banner-sub-tagline {
-        font-size: 13px !important;
+        font-size: 15px !important;
         max-width: 95% !important;
     }
 }
 
 @media (max-width: 480px) {
     .banner-sub-tagline {
-        font-size: 11.5px !important;
+        font-size: 15px !important;
     }
 }

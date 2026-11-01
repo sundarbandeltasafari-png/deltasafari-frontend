@@ -359,10 +359,10 @@ export default async function PackageDetailsPage({ params }) {
             box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
           }
           .text-2xs {
-            font-size: 11px;
+            font-size: 15px;
           }
           .text-3xs {
-            font-size: 10px;
+            font-size: 15px;
           }
           .package-description-content a,
           .package-itinerary-timeline a,

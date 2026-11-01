@@ -84,7 +84,7 @@ export default function PackageHeaderActions({ packageDetails, siteUrl }) {
           backgroundColor: '#fffaf4',
           height: '36px',
           padding: '0 16px',
-          fontSize: '12px'
+          fontSize: '15px'
         }}
       >
         <i className="bi bi-file-earmark-pdf text-danger fs-6"></i> Download PDF
@@ -102,7 +102,7 @@ export default function PackageHeaderActions({ packageDetails, siteUrl }) {
         style={{ 
           height: '36px',
           padding: '0 16px',
-          fontSize: '12px'
+          fontSize: '15px'
         }}
         title={isSaved ? "Saved in your Wishlist & Account Dashboard" : "Save Package to Wishlist"}
       >
@@ -122,7 +122,7 @@ export default function PackageHeaderActions({ packageDetails, siteUrl }) {
           backgroundColor: '#fffaf4',
           height: '36px',
           padding: '0 16px',
-          fontSize: '12px'
+          fontSize: '15px'
         }}
       />
     </div>

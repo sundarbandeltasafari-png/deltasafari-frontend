@@ -303,10 +303,10 @@ export default function ProfilePage() {
                             </div>
                             <div>
                                 <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
-                                    <span className="badge fw-bold px-3 py-1 rounded-pill text-uppercase" style={{ fontSize: "10px", letterSpacing: "0.5px", backgroundColor: '#e8f1fd', color: '#1781FE' }}>
+                                    <span className="badge fw-bold px-3 py-1 rounded-pill text-uppercase" style={{ fontSize: "15px", letterSpacing: "0.5px", backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                                         <i className="fa-solid fa-shield-check me-1"></i> Authorized Agent Partner (B2B)
                                     </span>
-                                    <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill" style={{ fontSize: "10px" }}>
+                                    <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill" style={{ fontSize: "15px" }}>
                                         Agent ID: #AGT-{user?.id || '23'}
                                     </span>
                                 </div>
@@ -359,7 +359,7 @@ export default function ProfilePage() {
                             <div className="col-sm-6 col-xl-3">
                                 <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle position-relative overflow-hidden hover-lift transition-all">
                                     <div className="d-flex align-items-center justify-content-between mb-2">
-                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Wallet Balance</span>
+                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Wallet Balance</span>
                                         <div className="rounded-3 p-2 bg-primary-subtle text-primary fs-5">
                                             <i className="fa-solid fa-wallet"></i>
                                         </div>
@@ -368,10 +368,10 @@ export default function ProfilePage() {
                                         ₹{stats.walletBalance.toLocaleString('en-IN')}
                                     </div>
                                     <div className="d-flex align-items-center justify-content-between mt-2 pt-2 border-top">
-                                        <small className="text-muted" style={{ fontSize: '11px' }}>Ready for Payout</small>
+                                        <small className="text-muted" style={{ fontSize: '15px' }}>Ready for Payout</small>
                                         <button 
                                             className="btn btn-xs btn-outline-primary rounded-pill px-2.5 py-0.5" 
-                                            style={{ fontSize: '11px' }}
+                                            style={{ fontSize: '15px' }}
                                             onClick={() => setActiveTab('wallet')}
                                         >
                                             Withdraw ₹
@@ -384,7 +384,7 @@ export default function ProfilePage() {
                             <div className="col-sm-6 col-xl-3">
                                 <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                                     <div className="d-flex align-items-center justify-content-between mb-2">
-                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Total Commission</span>
+                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Total Commission</span>
                                         <div className="rounded-3 p-2 bg-primary-subtle text-primary fs-5">
                                             <i className="fa-solid fa-gift"></i>
                                         </div>
@@ -392,7 +392,7 @@ export default function ProfilePage() {
                                     <div className="fw-extrabold text-primary fs-4 mb-1">
                                         ₹{stats.totalCommissionEarned.toLocaleString('en-IN')}
                                     </div>
-                                    <div className="d-flex align-items-center gap-1 mt-2 pt-2 border-top text-muted" style={{ fontSize: '11px' }}>
+                                    <div className="d-flex align-items-center gap-1 mt-2 pt-2 border-top text-muted" style={{ fontSize: '15px' }}>
                                         <i className="fa-solid fa-circle-check text-primary"></i> {stats.confirmedBookings} Confirmed Tours
                                     </div>
                                 </div>
@@ -402,7 +402,7 @@ export default function ProfilePage() {
                             <div className="col-sm-6 col-xl-3">
                                 <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                                     <div className="d-flex align-items-center justify-content-between mb-2">
-                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Pending Settle</span>
+                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Pending Settle</span>
                                         <div className="rounded-3 p-2 fs-5" style={{ backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                                             <i className="fa-solid fa-hourglass-half"></i>
                                         </div>
@@ -410,7 +410,7 @@ export default function ProfilePage() {
                                     <div className="fw-extrabold text-primary fs-4 mb-1">
                                         ₹{stats.pendingCommission.toLocaleString('en-IN')}
                                     </div>
-                                    <div className="d-flex align-items-center gap-1 mt-2 pt-2 border-top text-muted" style={{ fontSize: '11px' }}>
+                                    <div className="d-flex align-items-center gap-1 mt-2 pt-2 border-top text-muted" style={{ fontSize: '15px' }}>
                                         <i className="fa-solid fa-clock text-primary"></i> {stats.pendingBookings} Tours in Review
                                     </div>
                                 </div>
@@ -420,7 +420,7 @@ export default function ProfilePage() {
                             <div className="col-sm-6 col-xl-3">
                                 <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                                     <div className="d-flex align-items-center justify-content-between mb-2">
-                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Total Bookings</span>
+                                        <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Total Bookings</span>
                                         <div className="rounded-3 p-2 bg-info-subtle text-info fs-5">
                                             <i className="fa-solid fa-users"></i>
                                         </div>
@@ -428,7 +428,7 @@ export default function ProfilePage() {
                                     <div className="fw-extrabold text-dark fs-4 mb-1">
                                         {stats.totalBookings} Tours
                                     </div>
-                                    <div className="d-flex align-items-center gap-1 mt-2 pt-2 border-top text-muted" style={{ fontSize: '11px' }}>
+                                    <div className="d-flex align-items-center gap-1 mt-2 pt-2 border-top text-muted" style={{ fontSize: '15px' }}>
                                         <i className="fa-solid fa-indian-rupee-sign text-info"></i> ₹{(stats.totalBookingVolume || 0).toLocaleString('en-IN')} Volume
                                     </div>
                                 </div>
@@ -468,14 +468,14 @@ export default function ProfilePage() {
                                                     }}
                                                     title={`${m.month}: ₹${comm.toLocaleString('en-IN')} (${m.bookingsCount} Tours)`}
                                                 >
-                                                    <span className="position-absolute top-0 start-50 translate-middle-x badge bg-dark text-white text-3xs px-1.5 py-0.5 rounded-pill opacity-0 hover-opacity-100" style={{ fontSize: '9px', transform: 'translateY(-120%)' }}>
+                                                    <span className="position-absolute top-0 start-50 translate-middle-x badge bg-dark text-white text-3xs px-1.5 py-0.5 rounded-pill opacity-0 hover-opacity-100" style={{ fontSize: '15px', transform: 'translateY(-120%)' }}>
                                                         ₹{comm.toLocaleString('en-IN')}
                                                     </span>
                                                 </div>
-                                                <span className="small text-muted fw-bold mt-2" style={{ fontSize: '11px' }}>
+                                                <span className="small text-muted fw-bold mt-2" style={{ fontSize: '15px' }}>
                                                     {m.shortMonth}
                                                 </span>
-                                                <span className="text-3xs text-secondary" style={{ fontSize: '10px' }}>
+                                                <span className="text-3xs text-secondary" style={{ fontSize: '15px' }}>
                                                     ₹{comm >= 1000 ? `${(comm / 1000).toFixed(1)}k` : comm}
                                                 </span>
                                             </div>
@@ -503,7 +503,7 @@ export default function ProfilePage() {
                                         <p className="mb-0">No client bookings yet. Book any package on behalf of your clients to start earning commissions!</p>
                                     </div>
                                 ) : (
-                                    <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                                    <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                                         <thead className="table-light">
                                             <tr>
                                                 <th>Booking ID</th>
@@ -529,7 +529,7 @@ export default function ProfilePage() {
                                                             <div className="d-flex flex-column">
                                                                 <span className="fw-bold text-dark">{b.customer_name}</span>
                                                                 <span className="text-muted small">{b.customer_phone}</span>
-                                                                <span className="badge bg-light text-secondary border mt-0.5 w-auto d-inline-block" style={{ fontSize: '10px' }}>
+                                                                <span className="badge bg-light text-secondary border mt-0.5 w-auto d-inline-block" style={{ fontSize: '15px' }}>
                                                                     {b.total_travelers || travelers.length || 1} Travelers
                                                                 </span>
                                                             </div>
@@ -594,7 +594,7 @@ export default function ProfilePage() {
                                     <p className="mb-0">No client bookings recorded yet.</p>
                                 </div>
                             ) : (
-                                <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                                <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                                     <thead className="table-light">
                                         <tr>
                                             <th>Booking ID</th>
@@ -774,7 +774,7 @@ export default function ProfilePage() {
                                         </span>
                                         <i className="fa-solid fa-wallet fs-3" style={{ color: '#b8d7ff' }}></i>
                                     </div>
-                                    <small className="text-light text-opacity-75 text-uppercase fw-bold" style={{ fontSize: '11px' }}>Available Balance</small>
+                                    <small className="text-light text-opacity-75 text-uppercase fw-bold" style={{ fontSize: '15px' }}>Available Balance</small>
                                     <h2 className="fw-extrabold text-white my-2 display-6">
                                         ₹{stats.walletBalance.toLocaleString('en-IN')}
                                     </h2>
@@ -862,7 +862,7 @@ export default function ProfilePage() {
                                         <p className="mb-0">No wallet transactions recorded yet.</p>
                                     </div>
                                 ) : (
-                                    <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                                    <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                                         <thead className="table-light">
                                             <tr>
                                                 <th>Txn ID</th>
@@ -961,7 +961,7 @@ export default function ProfilePage() {
                                 </div>
                             </div>
 
-                            <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '12px' }}>
+                            <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                                 Registered Travelers ({safeParseTravelers(viewBookingModal.travelers).length || viewBookingModal.total_travelers || 1})
                             </h6>
                             <div className="table-responsive mb-3">
@@ -1034,10 +1034,10 @@ export default function ProfilePage() {
                             </div>
                             <div>
                                 <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
-                                    <span className="badge fw-bold px-3 py-1 rounded-pill text-uppercase" style={{ fontSize: "10px", letterSpacing: "0.5px", backgroundColor: '#e8f1fd', color: '#1781FE' }}>
+                                    <span className="badge fw-bold px-3 py-1 rounded-pill text-uppercase" style={{ fontSize: "15px", letterSpacing: "0.5px", backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                                         <i className="fa-solid fa-shield-halved me-1"></i> Corporate Enterprise Partner
                                     </span>
-                                    <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill" style={{ fontSize: "10px" }}>
+                                    <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill" style={{ fontSize: "15px" }}>
                                         Corporate ID: #CORP-{user?.id || '88'}
                                     </span>
                                 </div>
@@ -1074,7 +1074,7 @@ export default function ProfilePage() {
                     <div className="col-sm-6 col-xl-3">
                         <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                             <div className="d-flex align-items-center justify-content-between mb-2">
-                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Team Safaris Booked</span>
+                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Team Safaris Booked</span>
                                 <div className="rounded-3 p-2 bg-primary-subtle text-primary fs-5">
                                     <i className="fa-solid fa-suitcase"></i>
                                 </div>
@@ -1082,7 +1082,7 @@ export default function ProfilePage() {
                             <div className="fw-extrabold text-dark fs-4 mb-1">
                                 {totalCorporateBookings} Tours
                             </div>
-                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                                 Corporate Retreats
                             </div>
                         </div>
@@ -1091,7 +1091,7 @@ export default function ProfilePage() {
                     <div className="col-sm-6 col-xl-3">
                         <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                             <div className="d-flex align-items-center justify-content-between mb-2">
-                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Employees Hosted</span>
+                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Employees Hosted</span>
                                 <div className="rounded-3 p-2 bg-primary-subtle text-primary fs-5">
                                     <i className="fa-solid fa-users"></i>
                                 </div>
@@ -1099,7 +1099,7 @@ export default function ProfilePage() {
                             <div className="fw-extrabold text-primary fs-4 mb-1">
                                 {totalTravelersCount} Members
                             </div>
-                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                                 Total Team Travelers
                             </div>
                         </div>
@@ -1108,7 +1108,7 @@ export default function ProfilePage() {
                     <div className="col-sm-6 col-xl-3">
                         <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                             <div className="d-flex align-items-center justify-content-between mb-2">
-                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Total Spend (₹)</span>
+                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Total Spend (₹)</span>
                                 <div className="rounded-3 p-2 fs-5" style={{ backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                                     <i className="fa-solid fa-receipt"></i>
                                 </div>
@@ -1116,7 +1116,7 @@ export default function ProfilePage() {
                             <div className="fw-extrabold text-primary fs-4 mb-1">
                                 ₹{totalSpend.toLocaleString('en-IN')}
                             </div>
-                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                                 GST Invoiced Spend
                             </div>
                         </div>
@@ -1125,7 +1125,7 @@ export default function ProfilePage() {
                     <div className="col-sm-6 col-xl-3">
                         <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all p-2">
                             <div className="d-flex align-items-center justify-content-between mb-2">
-                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Account Status</span>
+                                <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Account Status</span>
                                 <div className="rounded-3 p-2 bg-info-subtle text-info fs-5">
                                     <i className="fa-solid fa-award"></i>
                                 </div>
@@ -1133,7 +1133,7 @@ export default function ProfilePage() {
                             <div className="fw-extrabold text-info fs-4 mb-1">
                                 Active Gold
                             </div>
-                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                            <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                                 Verified Enterprise
                             </div>
                         </div>
@@ -1161,7 +1161,7 @@ export default function ProfilePage() {
                                 <p className="mb-0">No corporate team bookings recorded yet. Browse safari packages to book your next team offsite or corporate retreat!</p>
                             </div>
                         ) : (
-                            <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                            <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                                 <thead className="table-light">
                                     <tr>
                                         <th>Booking ID</th>
@@ -1351,7 +1351,7 @@ export default function ProfilePage() {
                                 </div>
                             </div>
 
-                            <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '12px' }}>
+                            <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                                 Registered Team Travelers ({safeParseTravelers(viewBookingModal.travelers).length || viewBookingModal.total_travelers || 1})
                             </h6>
                             <div className="table-responsive mb-3">
@@ -1469,10 +1469,10 @@ export default function ProfilePage() {
                         </div>
                         <div>
                             <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
-                                <span className="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill text-uppercase" style={{ fontSize: "10px", letterSpacing: "0.5px" }}>
+                                <span className="badge bg-primary text-white fw-bold px-3 py-1 rounded-pill text-uppercase" style={{ fontSize: "15px", letterSpacing: "0.5px" }}>
                                     <i className="fa-solid fa-award me-1"></i> Delta Explorer Member
                                 </span>
-                                <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill" style={{ fontSize: "15px" }}>
                                     Member ID: #DS-MEM-{user?.id || '101'}
                                 </span>
                             </div>
@@ -1510,7 +1510,7 @@ export default function ProfilePage() {
                 <div className="col-sm-6 col-xl-3">
                     <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all">
                         <div className="d-flex align-items-center justify-content-between mb-2">
-                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Safaris Booked</span>
+                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Safaris Booked</span>
                             <div className="rounded-3 p-2 bg-primary-subtle text-primary fs-5">
                                 <i className="fa-solid fa-suitcase"></i>
                             </div>
@@ -1518,7 +1518,7 @@ export default function ProfilePage() {
                         <div className="fw-extrabold text-dark fs-4 mb-1">
                             {customerBookings.length} Tours
                         </div>
-                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                             Completed & Active Trips
                         </div>
                     </div>
@@ -1527,7 +1527,7 @@ export default function ProfilePage() {
                 <div className="col-sm-6 col-xl-3">
                     <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all">
                         <div className="d-flex align-items-center justify-content-between mb-2">
-                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Travelers Hosted</span>
+                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Travelers Hosted</span>
                             <div className="rounded-3 p-2 bg-primary-subtle text-primary fs-5">
                                 <i className="fa-solid fa-users"></i>
                             </div>
@@ -1535,7 +1535,7 @@ export default function ProfilePage() {
                         <div className="fw-extrabold text-primary fs-4 mb-1">
                             {totalCustomerTravelers} Persons
                         </div>
-                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                             Family & Group Members
                         </div>
                     </div>
@@ -1544,7 +1544,7 @@ export default function ProfilePage() {
                 <div className="col-sm-6 col-xl-3">
                     <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all">
                         <div className="d-flex align-items-center justify-content-between mb-2">
-                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Total Safari Spend</span>
+                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Total Safari Spend</span>
                             <div className="rounded-3 p-2 fs-5" style={{ backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                                 <i className="fa-solid fa-receipt"></i>
                             </div>
@@ -1552,7 +1552,7 @@ export default function ProfilePage() {
                         <div className="fw-extrabold text-primary fs-4 mb-1">
                             ₹{totalCustomerSpend.toLocaleString('en-IN')}
                         </div>
-                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                             Lifetime Travel Investment
                         </div>
                     </div>
@@ -1561,7 +1561,7 @@ export default function ProfilePage() {
                 <div className="col-sm-6 col-xl-3">
                     <div className="card h-100 p-3.5 rounded-4 bg-white shadow-sm border border-light-subtle hover-lift transition-all">
                         <div className="d-flex align-items-center justify-content-between mb-2">
-                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '11px' }}>Wallet / Cashback</span>
+                            <span className="text-muted small fw-bold text-uppercase" style={{ fontSize: '15px' }}>Wallet / Cashback</span>
                             <div className="rounded-3 p-2 bg-info-subtle text-info fs-5">
                                 <i className="fa-solid fa-wallet"></i>
                             </div>
@@ -1569,7 +1569,7 @@ export default function ProfilePage() {
                         <div className="fw-extrabold text-info fs-4 mb-1">
                             ₹{userWalletBalance.toLocaleString('en-IN')}
                         </div>
-                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '11px' }}>
+                        <div className="text-muted small mt-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                             Available for Bookings
                         </div>
                     </div>
@@ -1584,7 +1584,7 @@ export default function ProfilePage() {
                 <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 pb-3 border-bottom border-secondary border-opacity-25 mb-3">
                     <div>
                         <div className="d-flex align-items-center gap-2 mb-1">
-                            <span className="badge px-3 py-1 rounded-pill fw-bold text-uppercase" style={{ backgroundColor: '#e8f1fd', color: '#1781FE', fontSize: '11px' }}>
+                            <span className="badge px-3 py-1 rounded-pill fw-bold text-uppercase" style={{ backgroundColor: '#e8f1fd', color: '#1781FE', fontSize: '15px' }}>
                                 <i className="fa-solid fa-gift me-1"></i> Refer &amp; Earn Rewards
                             </span>
                             <span className="badge bg-white bg-opacity-10 text-white px-2.5 py-1 rounded-pill small">
@@ -1691,7 +1691,7 @@ export default function ProfilePage() {
                             </button>
                         </div>
                     ) : (
-                        <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                        <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                             <thead className="table-light">
                                 <tr>
                                     <th>Booking ID</th>
@@ -1790,7 +1790,7 @@ export default function ProfilePage() {
                                     <div className="card h-100 border rounded-3 overflow-hidden shadow-xs hover-lift transition-all">
                                         <div className="position-relative" style={{ height: '120px' }}>
                                             <img src={imgUrl} alt={pkg.title} className="w-100 h-100 object-fit-cover" />
-                                            <span className="position-absolute top-0 start-0 m-1.5 badge text-white px-2 py-0.5 rounded-2 shadow-xs fw-bold" style={{ backgroundColor: 'rgba(15, 23, 42, 0.85)', fontSize: '10px' }}>
+                                            <span className="position-absolute top-0 start-0 m-1.5 badge text-white px-2 py-0.5 rounded-2 shadow-xs fw-bold" style={{ backgroundColor: 'rgba(15, 23, 42, 0.85)', fontSize: '15px' }}>
                                                 {pkg.duration_nights || (pkg.duration_days - 1 || 1)}N / {pkg.duration_days || 2}D
                                             </span>
                                             <button 
@@ -1799,20 +1799,20 @@ export default function ProfilePage() {
                                                 title="Remove from saved"
                                                 onClick={(e) => handleRemoveSavedPackage(pkg.id, e)}
                                             >
-                                                <i className="fa-solid fa-trash-can" style={{ fontSize: '11px' }}></i>
+                                                <i className="fa-solid fa-trash-can" style={{ fontSize: '15px' }}></i>
                                             </button>
                                         </div>
                                         <div className="p-2.5 d-flex flex-column justify-content-between flex-grow-1">
-                                            <h6 className="fw-bold text-dark text-truncate mb-1" style={{ fontSize: '13px' }}>
+                                            <h6 className="fw-bold text-dark text-truncate mb-1" style={{ fontSize: '15px' }}>
                                                 {pkg.title}
                                             </h6>
                                             <div className="d-flex align-items-center justify-content-between pt-2 border-top mt-2">
-                                                <span className="fw-extrabold text-danger package-price" style={{ fontSize: '14px', fontWeight: 800 }}>
+                                                <span className="fw-extrabold text-danger package-price" style={{ fontSize: '15px', fontWeight: 800 }}>
                                                     ₹{price.toLocaleString('en-IN')}
                                                 </span>
                                                 <button 
                                                     className="btn btn-xs btn-primary rounded-pill px-2.5 py-1 fw-bold"
-                                                    style={{ fontSize: '11px' }}
+                                                    style={{ fontSize: '15px' }}
                                                     onClick={() => router.push(`/package/${pkg.slug}`)}
                                                 >
                                                     Book Safari
@@ -1975,7 +1975,7 @@ export default function ProfilePage() {
                             </div>
                         </div>
 
-                        <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '12px' }}>
+                        <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                             Registered Travelers ({safeParseTravelers(viewBookingModal.travelers).length || viewBookingModal.total_travelers || 1})
                         </h6>
                         <div className="table-responsive mb-3">

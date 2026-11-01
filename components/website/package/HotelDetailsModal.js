@@ -107,14 +107,14 @@ export default function HotelDetailsModal({ hotel, isOpen, onClose, onEnquire })
                 >
                     <div>
                         <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-                            <span className="badge bg-warning text-dark fw-bold px-2.5 py-1 rounded-pill" style={{ fontSize: '11px' }}>
+                            <span className="badge bg-warning text-dark fw-bold px-2.5 py-1 rounded-pill" style={{ fontSize: '15px' }}>
                                 ★ {hotel.star_rating || 4} Star {hotel.hotel_type || 'Resort'}
                             </span>
-                            <span className="badge bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1 rounded-pill" style={{ fontSize: '11px' }}>
+                            <span className="badge bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1 rounded-pill" style={{ fontSize: '15px' }}>
                                 <i className="bi bi-shield-check me-1"></i> Verified Partner Stay
                             </span>
                             {hotel.city_name && (
-                                <span className="badge bg-white bg-opacity-15 text-light px-2.5 py-1 rounded-pill" style={{ fontSize: '11px' }}>
+                                <span className="badge bg-white bg-opacity-15 text-light px-2.5 py-1 rounded-pill" style={{ fontSize: '15px' }}>
                                     <i className="bi bi-geo-alt me-1 text-danger"></i> {hotel.city_name}
                                 </span>
                             )}

@@ -157,10 +157,10 @@ export default function AgentBookingModal({ pkg, isOpen, onClose, onSuccess }) {
         <div className="p-4 text-white d-flex align-items-center justify-content-between border-bottom" style={{ background: 'linear-gradient(135deg, #2e266d 0%, #17123d 100%)' }}>
           <div>
             <div className="d-flex align-items-center gap-2 mb-1">
-              <span className="badge bg-warning text-dark px-2.5 py-1 rounded-pill fw-bold text-uppercase" style={{ fontSize: '10px' }}>
+              <span className="badge bg-warning text-dark px-2.5 py-1 rounded-pill fw-bold text-uppercase" style={{ fontSize: '15px' }}>
                 <i className="fa-solid fa-user-shield me-1"></i> Agent B2B Client Booking
               </span>
-              <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill fw-bold" style={{ fontSize: '10px' }}>
+              <span className="badge bg-white bg-opacity-20 text-white px-2.5 py-1 rounded-pill fw-bold" style={{ fontSize: '15px' }}>
                 Guaranteed Commission
               </span>
             </div>
@@ -182,25 +182,25 @@ export default function AgentBookingModal({ pkg, isOpen, onClose, onSuccess }) {
             {/* Live Pricing & Commission Strip (Theme Blue) */}
             <div className="row g-3 p-3 bg-primary-subtle rounded-4 border border-primary-subtle mb-4">
               <div className="col-sm-3">
-                <small className="text-muted d-block text-uppercase" style={{ fontSize: '11px' }}>Travelers Count</small>
+                <small className="text-muted d-block text-uppercase" style={{ fontSize: '15px' }}>Travelers Count</small>
                 <strong className="text-dark fs-6">{totalTravelers} Person(s)</strong>
               </div>
               <div className="col-sm-3">
-                <small className="text-muted d-block text-uppercase" style={{ fontSize: '11px' }}>Agent B2B Net / Pax</small>
+                <small className="text-muted d-block text-uppercase" style={{ fontSize: '15px' }}>Agent B2B Net / Pax</small>
                 <strong className="text-dark fs-6">₹{agentNetPrice.toLocaleString('en-IN')}</strong>
               </div>
               <div className="col-sm-3">
-                <small className="text-muted d-block text-uppercase" style={{ fontSize: '11px' }}>Total Client Cost</small>
+                <small className="text-muted d-block text-uppercase" style={{ fontSize: '15px' }}>Total Client Cost</small>
                 <strong className="text-primary fs-6">₹{totalCost.toLocaleString('en-IN')}</strong>
               </div>
               <div className="col-sm-3">
-                <small className="text-primary fw-bold d-block text-uppercase" style={{ fontSize: '11px' }}>Your Commission (₹)</small>
+                <small className="text-primary fw-bold d-block text-uppercase" style={{ fontSize: '15px' }}>Your Commission (₹)</small>
                 <strong className="text-primary fs-5 fw-extrabold" style={{ color: '#2e266d' }}>₹{totalCommission.toLocaleString('en-IN')}</strong>
               </div>
             </div>
 
             {/* Primary Client Contact Details */}
-            <h6 className="fw-bold text-dark text-uppercase mb-3 d-flex align-items-center gap-2" style={{ fontSize: '13px' }}>
+            <h6 className="fw-bold text-dark text-uppercase mb-3 d-flex align-items-center gap-2" style={{ fontSize: '15px' }}>
               <i className="fa-solid fa-address-card text-primary"></i> 1. Primary Client Contact Information
             </h6>
             <div className="row g-3 mb-4">
@@ -261,7 +261,7 @@ export default function AgentBookingModal({ pkg, isOpen, onClose, onSuccess }) {
 
             {/* Multiple Travelers Dynamic List */}
             <div className="d-flex align-items-center justify-content-between mb-3 border-top pt-4">
-              <h6 className="fw-bold text-dark text-uppercase mb-0 d-flex align-items-center gap-2" style={{ fontSize: '13px' }}>
+              <h6 className="fw-bold text-dark text-uppercase mb-0 d-flex align-items-center gap-2" style={{ fontSize: '15px' }}>
                 <i className="fa-solid fa-users text-primary"></i> 2. Registered Tour Travelers ({travelers.length})
               </h6>
               <button

@@ -28,7 +28,7 @@ export default function Footer() {
                   Delta<span style={{ color: "var(--ds-orange-500)" }}>Safari</span>
                 </strong>
               </Link>
-              <p style={{ fontSize: "0.88rem", maxWidth: 320 }}>
+              <p style={{ fontSize: "15px", maxWidth: 320 }}>
                 Domestic &amp; international tour packages, hotels and corporate travel booking. Canning
                 Town, South 24 Parganas, West Bengal – 743329, India.
               </p>

@@ -43,7 +43,7 @@ export default function WalletPage() {
                         style={{ background: "linear-gradient(135deg, #174385 0%, #1781FE 100%)" }}
                     >
                         <div className="d-flex align-items-center justify-content-between mb-2">
-                            <span className="badge px-3 py-1 rounded-pill fw-bold text-uppercase" style={{ fontSize: '11px', backgroundColor: '#e8f1fd', color: '#1781FE' }}>
+                            <span className="badge px-3 py-1 rounded-pill fw-bold text-uppercase" style={{ fontSize: '15px', backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                                 Available Payout Balance
                             </span>
                             <i className="fa-solid fa-wallet fs-3" style={{ color: '#b8d7ff' }}></i>
@@ -96,7 +96,7 @@ export default function WalletPage() {
                             <p className="mb-0">No wallet transactions recorded yet.</p>
                         </div>
                     ) : (
-                        <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                        <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                             <thead className="table-light">
                                 <tr>
                                     <th>Txn ID</th>

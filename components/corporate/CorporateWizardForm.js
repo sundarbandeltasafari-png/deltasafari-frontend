@@ -411,7 +411,7 @@ export default function CorporateWizardForm({ isModal = false, initialDestinatio
                     ? "bg-success text-white opacity-90"
                     : "bg-white bg-opacity-20 text-white opacity-50"
                 }`}
-                style={{ width: 26, height: 26, fontSize: '11px', cursor: isDone ? 'pointer' : 'default' }}
+                style={{ width: 26, height: 26, fontSize: '15px', cursor: isDone ? 'pointer' : 'default' }}
                 title={s.label}
               >
                 {isDone ? "✓" : i + 1}

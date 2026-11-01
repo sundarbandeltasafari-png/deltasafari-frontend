@@ -581,7 +581,7 @@ function LoginContent() {
                 <div className="col-12 text-end mb-3">
                   <Link 
                     href="/forget-password" 
-                    style={{ color: "#ef6614", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}
+                    style={{ color: "#ef6614", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}
                   >
                     Forgot Password?
                   </Link>
@@ -609,7 +609,7 @@ function LoginContent() {
             </button>
 
             <div className="text-center mt-2 mb-3">
-              <span style={{ cursor: "pointer", color: "#ef6614", fontWeight: "600", fontSize: '13px' }} onClick={toggleMode}>
+              <span style={{ cursor: "pointer", color: "#ef6614", fontWeight: "600", fontSize: '15px' }} onClick={toggleMode}>
                 {isLoginMode ? "Don't have an account? Register here" : "Already have an account? Login here"}
               </span>
             </div>

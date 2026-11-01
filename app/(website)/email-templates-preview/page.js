@@ -78,7 +78,7 @@ const wrapInBaseTemplate = (title, preheader, bodyContent) => {
             margin: 28px 0;
         }
         .otp-label {
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -108,7 +108,7 @@ const wrapInBaseTemplate = (title, preheader, bodyContent) => {
             justify-content: space-between;
             padding: 8px 0;
             border-bottom: 1px dashed #e2e8f0;
-            font-size: 14px;
+            font-size: 15px;
         }
         .detail-row:last-child {
             border-bottom: none;
@@ -127,7 +127,7 @@ const wrapInBaseTemplate = (title, preheader, bodyContent) => {
             background-color: ${BRAND_LIGHT_BG};
             color: ${BRAND_COLOR};
             border: 1px solid ${BRAND_BORDER};
-            font-size: 12px;
+            font-size: 15px;
             font-weight: 700;
             padding: 4px 12px;
             border-radius: 20px;
@@ -138,7 +138,7 @@ const wrapInBaseTemplate = (title, preheader, bodyContent) => {
             background-color: #f8fafc;
             border-top: 1px solid #e2e8f0;
             text-align: center;
-            font-size: 13px;
+            font-size: 15px;
             color: #94a3b8;
         }
         .footer a {
@@ -188,7 +188,7 @@ const TEMPLATES = [
         <div class="otp-container">
             <div class="otp-label">Your Verification Code</div>
             <div class="otp-digits">482915</div>
-            <p style="font-size: 12px; color: #64748b; margin-top: 14px; margin-bottom: 0;">This OTP code is valid for 10 minutes. Do not share this code with anyone.</p>
+            <p style="font-size: 15px; color: #64748b; margin-top: 14px; margin-bottom: 0;">This OTP code is valid for 10 minutes. Do not share this code with anyone.</p>
         </div>
 
         <p class="paragraph">If you did not request this registration, please ignore this email.</p>
@@ -213,7 +213,7 @@ const TEMPLATES = [
         <div class="otp-container">
             <div class="otp-label">Password Reset Code</div>
             <div class="otp-digits">913042</div>
-            <p style="font-size: 12px; color: #64748b; margin-top: 14px; margin-bottom: 0;">This OTP is valid for 10 minutes. If you did not initiate a password reset, please secure your account immediately.</p>
+            <p style="font-size: 15px; color: #64748b; margin-top: 14px; margin-bottom: 0;">This OTP is valid for 10 minutes. If you did not initiate a password reset, please secure your account immediately.</p>
         </div>
 
         <p class="paragraph">If you didn't request a password reset, you can safely ignore this email.</p>
@@ -237,7 +237,7 @@ const TEMPLATES = [
         <div class="otp-container">
             <div class="otp-label">Login Verification Code</div>
             <div class="otp-digits">756184</div>
-            <p style="font-size: 12px; color: #64748b; margin-top: 14px; margin-bottom: 0;">This OTP code will expire shortly. Do not share it with anyone.</p>
+            <p style="font-size: 15px; color: #64748b; margin-top: 14px; margin-bottom: 0;">This OTP code will expire shortly. Do not share it with anyone.</p>
         </div>
         `
       ),
@@ -282,8 +282,8 @@ const TEMPLATES = [
         </div>
 
         <div style="background-color: ${BRAND_LIGHT_BG}; border: 1px solid ${BRAND_BORDER}; border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 24px;">
-            <p style="margin: 0; font-weight: 700; color: ${BRAND_COLOR}; font-size: 14px;">Our Travel Operations Desk Will Connect With You Soon</p>
-            <p style="margin: 6px 0 0 0; font-size: 13px; color: #475569;">A travel expert will reach out to confirm your itinerary and dispatch your final travel voucher.</p>
+            <p style="margin: 0; font-weight: 700; color: ${BRAND_COLOR}; font-size: 15px;">Our Travel Operations Desk Will Connect With You Soon</p>
+            <p style="margin: 6px 0 0 0; font-size: 15px; color: #475569;">A travel expert will reach out to confirm your itinerary and dispatch your final travel voucher.</p>
         </div>
         `
       ),
@@ -328,8 +328,8 @@ const TEMPLATES = [
         </div>
 
         <div style="background-color: ${BRAND_LIGHT_BG}; border: 1px solid ${BRAND_BORDER}; border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 24px;">
-            <p style="margin: 0; font-weight: 700; color: ${BRAND_COLOR}; font-size: 14px;">Our Dedicated Travel Desk Is Reviewing Your Request</p>
-            <p style="margin: 6px 0 0 0; font-size: 13px; color: #475569;">Our travel specialists will reach out via phone or email shortly to share tailored itinerary options and custom pricing.</p>
+            <p style="margin: 0; font-weight: 700; color: ${BRAND_COLOR}; font-size: 15px;">Our Dedicated Travel Desk Is Reviewing Your Request</p>
+            <p style="margin: 6px 0 0 0; font-size: 15px; color: #475569;">Our travel specialists will reach out via phone or email shortly to share tailored itinerary options and custom pricing.</p>
         </div>
         `
       ),
@@ -405,12 +405,12 @@ export default function EmailTemplatesPreviewPage() {
                     onClick={() => setActiveTab(tpl.id)}
                   >
                     <div className="d-flex justify-content-between align-items-center mb-1">
-                      <span className="fw-bold" style={{ fontSize: "14px" }}>{tpl.name}</span>
-                      <span className={`badge ${activeTab === tpl.id ? "bg-white text-dark" : "bg-slate-700 text-slate-300"}`} style={{ fontSize: "10px" }}>
+                      <span className="fw-bold" style={{ fontSize: "15px" }}>{tpl.name}</span>
+                      <span className={`badge ${activeTab === tpl.id ? "bg-white text-dark" : "bg-slate-700 text-slate-300"}`} style={{ fontSize: "15px" }}>
                         {tpl.category}
                       </span>
                     </div>
-                    <div className="text-truncate text-xs opacity-75" style={{ fontSize: "12px" }}>
+                    <div className="text-truncate text-xs opacity-75" style={{ fontSize: "15px" }}>
                       Subject: {tpl.subject}
                     </div>
                   </button>

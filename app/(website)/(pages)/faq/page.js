@@ -98,15 +98,16 @@ async function Page({ params }) {
                       const collapseId = "flush-collapse_" + (faq?.id || index);
                       const headingId = "flush-heading_" + (faq?.id || index);
                       return (
-                        <div key={index} className="accordion-item mb-3 border rounded-3 shadow-sm overflow-hidden">
+                        <div key={index} className="accordion-item mb-3 border-0 rounded-3 shadow-sm overflow-hidden">
                           <h5 className="accordion-header" id={headingId}>
                             <button 
-                              className={`accordion-button ${index === 0 ? '' : 'collapsed'} fw-semibold text-dark fs-6`} 
+                              className={`accordion-button ${index === 0 ? '' : 'collapsed'} fw-semibold text-dark border-0`} 
                               type="button" 
                               data-bs-toggle="collapse" 
                               data-bs-target={"#" + collapseId} 
                               aria-expanded={index === 0 ? "true" : "false"} 
                               aria-controls={collapseId}
+                              style={{ fontSize: '18px' }}
                             >
                               <i className="bi bi-question-circle text-primary me-2"></i>
                               {faq?.question}
@@ -114,11 +115,11 @@ async function Page({ params }) {
                           </h5>
                           <div 
                             id={collapseId} 
-                            className={`accordion-collapse collapse ${index === 0 ? 'show' : ''}`} 
+                            className={`accordion-collapse collapse border-0 ${index === 0 ? 'show' : ''}`} 
                             aria-labelledby={headingId} 
                             data-bs-parent="#accordionFlushExample"
                           >
-                            <div className="accordion-body text-secondary lh-base fs-6 bg-light-subtle">
+                            <div className="accordion-body text-secondary lh-base fs-6 bg-light-subtle border-0">
                               {faq?.answer}
                             </div>
                           </div>

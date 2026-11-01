@@ -57,7 +57,7 @@ export default function UserCustomizedPackagesPage() {
                style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }}>
             <div className="row align-items-center p-4">
               <div className="col-md-8">
-                <span className="badge rounded-pill mb-2 px-3 py-1.5 fw-bold text-uppercase" style={{ fontSize: '0.75rem', backgroundColor: '#e8f1fd', color: '#1781FE' }}>
+                <span className="badge rounded-pill mb-2 px-3 py-1.5 fw-bold text-uppercase" style={{ fontSize: '15px', backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                   <i className="fa-solid fa-wand-magic-sparkles me-1"></i> Customized Trip Requests
                 </span>
                 <h3 className="fw-bold text-white mb-2" style={{ fontSize: '1.6rem' }}>

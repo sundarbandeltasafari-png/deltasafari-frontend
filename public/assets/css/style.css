@@ -366,7 +366,7 @@ body.package-details-page .daterangepicker .calendar-table th {
 
 body.package-details-page .daterangepicker .calendar-table th.month {
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 body.package-details-page .daterangepicker .calendar-table td {
@@ -500,7 +500,7 @@ h5 {
 }
 
 h6 {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 p {
@@ -511,7 +511,7 @@ p {
 
 @media (max-width: 576px) {
   p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -613,7 +613,7 @@ blockquote .content .name-deg span {
   color: var(--title-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -1260,7 +1260,7 @@ body.tt-magic-cursor #magic-cursor {
 #ball .ball-close {
   position: absolute;
   padding: 0 5px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--primary-color1);
   line-height: 1;
@@ -1661,7 +1661,7 @@ body.tt-magic-cursor #magic-cursor {
   line-height: 56px;
   color: #AAAAAA;
   font-family: var(--font-poppins);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   background: var(--white-color);
   border-color: var(--borders-color);
@@ -1712,7 +1712,7 @@ body.tt-magic-cursor #magic-cursor {
 .nice-select .list .option {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   border-bottom: 1px solid var(--borders-color);
 }
@@ -2092,13 +2092,13 @@ body.tt-magic-cursor #magic-cursor {
 
 .daterangepicker .calendar-table th.month {
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .daterangepicker .calendar-table td {
   border-radius: 50%;
   padding: 5px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-poppins);
 }
 
@@ -2352,14 +2352,14 @@ body.tt-magic-cursor #magic-cursor {
 .topbar-area .topbar-wrap .topbar-right .support-and-language-area .language-area .language-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   transition: 0.5s;
 }
 
 .topbar-area .topbar-wrap .topbar-right .support-and-language-area .language-area .language-btn i {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: var(--title-color);
 }
@@ -2407,7 +2407,7 @@ body.tt-magic-cursor #magic-cursor {
   font-family: var(--font-roboto);
   font-weight: 600;
   text-transform: capitalize;
-  font-size: 12px;
+  font-size: 15px;
   padding: 12px 20px;
   line-height: 1;
   width: 100%;
@@ -2732,7 +2732,7 @@ body.tt-magic-cursor #magic-cursor {
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -2785,7 +2785,7 @@ body.tt-magic-cursor #magic-cursor {
   font-family: var(--font-poppins);
   font-weight: 600;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -2794,7 +2794,7 @@ body.tt-magic-cursor #magic-cursor {
 .topbar-area.two .search-and-login .search-bar .search-input .quick-search ul li a {
   color: rgba(0, 0, 0, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -2924,7 +2924,7 @@ header.style-1 .contact-area .single-contact .content span {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   margin-bottom: 8px;
@@ -2950,7 +2950,7 @@ header.style-1 .contact-area .single-contact .content a:hover {
 }
 
 header.style-1 .contact-area .contact-dropdown-btn {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: var(--title-color);
   margin-bottom: 4px;
@@ -3103,14 +3103,14 @@ header.style-1 .language-area .language-btn svg {
 header.style-1 .language-area .language-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   transition: 0.5s;
 }
 
 header.style-1 .language-area .language-btn i {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: var(--title-color);
 }
@@ -3158,7 +3158,7 @@ header.style-1 .language-area .language-list li a {
   font-family: var(--font-roboto);
   font-weight: 600;
   text-transform: capitalize;
-  font-size: 12px;
+  font-size: 15px;
   padding: 12px 20px;
   line-height: 1;
   width: 100%;
@@ -3329,7 +3329,7 @@ header.style-1 .search-bar .search-input .search-group .form-inner2 input {
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -3382,7 +3382,7 @@ header.style-1 .search-bar .search-input .quick-search ul li:first-child {
   font-family: var(--font-poppins);
   font-weight: 600;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -3391,7 +3391,7 @@ header.style-1 .search-bar .search-input .quick-search ul li:first-child {
 header.style-1 .search-bar .search-input .quick-search ul li a {
   color: rgba(0, 0, 0, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -3469,13 +3469,13 @@ header.style-1 .main-menu>ul>li>a {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   header.style-1 .main-menu>ul>li>a {
-    font-size: 14px;
+    font-size: 15px;
     padding: 20px 10px;
   }
 }
 
 header.style-1 .main-menu>ul>li>a i {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--text-color);
   transition: all 0.55s ease-in-out;
 }
@@ -3539,14 +3539,14 @@ header.style-1 .main-menu>ul>li ul.sub-menu>li i {
   right: 20px;
   display: block;
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 header.style-1 .main-menu>ul>li ul.sub-menu>li .dropdown-icon {
   color: var(--title-color);
   opacity: 1;
   top: 16px;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
@@ -3569,7 +3569,7 @@ header.style-1 .main-menu>ul>li ul.sub-menu>li>a {
   color: var(--title-color);
   font-weight: 500;
   font-family: var(--font-poppins);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.2;
   transition: all 0.4s ease-out 0s;
   position: relative;
@@ -3578,7 +3578,7 @@ header.style-1 .main-menu>ul>li ul.sub-menu>li>a {
 @media (min-width: 992px) and (max-width: 1199px) {
   header.style-1 .main-menu>ul>li ul.sub-menu>li>a {
     padding: 10px 20px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -3812,7 +3812,7 @@ header.style-1 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li>a {
 
 @media (min-width: 1200px) and (max-width: 1399px) {
   header.style-1 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li>a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -4101,7 +4101,7 @@ header.style-1 .primary-btn1 .transparent {
   }
 
   header.style-1 .main-menu>ul>li .mega-menu .menu-row .menu-single-item .menu-title h5 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     padding-bottom: 3px;
     line-height: 1;
@@ -4129,7 +4129,7 @@ header.style-1 .primary-btn1 .transparent {
   }
 
   header.style-1 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li a {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 0px;
     border-bottom: 1px solid rgba(233, 228, 228, 0.5);
     display: flex;
@@ -4330,7 +4330,7 @@ header.style-1.two .search-bar .search-input .search-group .form-inner2 input {
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -4383,7 +4383,7 @@ header.style-1.two .search-bar .search-input .quick-search ul li:first-child {
   font-family: var(--font-poppins);
   font-weight: 600;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -4392,7 +4392,7 @@ header.style-1.two .search-bar .search-input .quick-search ul li:first-child {
 header.style-1.two .search-bar .search-input .quick-search ul li a {
   color: rgba(0, 0, 0, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -4432,14 +4432,14 @@ header.style-1.two .language-and-login-area .language-area .language-btn svg {
 header.style-1.two .language-and-login-area .language-area .language-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   transition: 0.5s;
 }
 
 header.style-1.two .language-and-login-area .language-area .language-btn i {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: rgba(var(--black-color-opc), 0.6);
 }
@@ -4475,7 +4475,7 @@ header.style-1.two .language-and-login-area .language-area .language-list li a {
   font-family: var(--font-roboto);
   font-weight: 600;
   text-transform: capitalize;
-  font-size: 12px;
+  font-size: 15px;
   padding: 12px 20px;
   line-height: 1;
   width: 100%;
@@ -4802,7 +4802,7 @@ header.style-1.three .search-bar .search-input .search-group .form-inner2 input 
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -4855,7 +4855,7 @@ header.style-1.three .search-bar .search-input .quick-search ul li:first-child {
   font-family: var(--font-poppins);
   font-weight: 600;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -4864,7 +4864,7 @@ header.style-1.three .search-bar .search-input .quick-search ul li:first-child {
 header.style-1.three .search-bar .search-input .quick-search ul li a {
   color: rgba(0, 0, 0, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -4904,14 +4904,14 @@ header.style-1.three .language-and-login-area .language-area .language-btn svg {
 header.style-1.three .language-and-login-area .language-area .language-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   transition: 0.5s;
 }
 
 header.style-1.three .language-and-login-area .language-area .language-btn i {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: rgba(var(--black-color-opc), 0.6);
 }
@@ -4947,7 +4947,7 @@ header.style-1.three .language-and-login-area .language-area .language-list li a
   font-family: var(--font-roboto);
   font-weight: 600;
   text-transform: capitalize;
-  font-size: 12px;
+  font-size: 15px;
   padding: 12px 20px;
   line-height: 1;
   width: 100%;
@@ -5249,7 +5249,7 @@ header.style-2 .contact-area .content span {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-bottom: 8px;
   display: block;
@@ -5422,7 +5422,7 @@ header.style-2 .search-bar .search-input .search-group .form-inner2 input {
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -5475,7 +5475,7 @@ header.style-2 .search-bar .search-input .quick-search ul li:first-child {
   font-family: var(--font-poppins);
   font-weight: 600;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -5484,7 +5484,7 @@ header.style-2 .search-bar .search-input .quick-search ul li:first-child {
 header.style-2 .search-bar .search-input .quick-search ul li a {
   color: rgba(0, 0, 0, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -5687,7 +5687,7 @@ header.style-2 .main-menu>ul>li>a {
 @media (max-width: 1399px) {
   header.style-2 .main-menu>ul>li>a {
     padding: 32px 8px;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -5698,7 +5698,7 @@ header.style-2 .main-menu>ul>li>a {
 }
 
 header.style-2 .main-menu>ul>li>a i {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--text-color);
   transition: all 0.55s ease-in-out;
 }
@@ -5762,14 +5762,14 @@ header.style-2 .main-menu>ul>li ul.sub-menu>li i {
   right: 20px;
   display: block;
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 header.style-2 .main-menu>ul>li ul.sub-menu>li .dropdown-icon {
   color: var(--title-color);
   opacity: 1;
   top: 16px;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 @media (max-width: 1199px) {
@@ -5786,7 +5786,7 @@ header.style-2 .main-menu>ul>li ul.sub-menu>li>a {
   color: var(--title-color);
   font-weight: 500;
   font-family: var(--font-poppins);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.2;
   transition: all 0.4s ease-out 0s;
   position: relative;
@@ -5795,7 +5795,7 @@ header.style-2 .main-menu>ul>li ul.sub-menu>li>a {
 @media (max-width: 1399px) {
   header.style-2 .main-menu>ul>li ul.sub-menu>li>a {
     padding: 10px 20px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -6022,7 +6022,7 @@ header.style-2 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li>a {
 
 @media (min-width: 1200px) and (max-width: 1399px) {
   header.style-2 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li>a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -6307,7 +6307,7 @@ header.style-2 .mobile-logo-area .menu-close-btn:hover i {
   }
 
   header.style-2 .main-menu>ul>li .mega-menu .menu-row .menu-single-item .menu-title h5 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     padding-bottom: 3px;
     line-height: 1;
@@ -6335,7 +6335,7 @@ header.style-2 .mobile-logo-area .menu-close-btn:hover i {
   }
 
   header.style-2 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li a {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 0px;
     border-bottom: 1px solid rgba(233, 228, 228, 0.5);
     display: flex;
@@ -6645,7 +6645,7 @@ header.style-2.two .contact-and-search-area .search-bar .search-input .search-gr
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -6698,7 +6698,7 @@ header.style-2.two .contact-and-search-area .search-bar .search-input .quick-sea
   font-family: var(--font-poppins);
   font-weight: 500;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -6707,7 +6707,7 @@ header.style-2.two .contact-and-search-area .search-bar .search-input .quick-sea
 header.style-2.two .contact-and-search-area .search-bar .search-input .quick-search ul li a {
   color: rgba(var(--title-color-opc), 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -6749,14 +6749,14 @@ header.style-2.two .language-area .language-btn svg {
 header.style-2.two .language-area .language-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   transition: 0.5s;
 }
 
 header.style-2.two .language-area .language-btn i {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: rgba(170, 170, 170, 0.6);
 }
@@ -6790,7 +6790,7 @@ header.style-2.two .language-area .language-list li a {
   font-family: var(--font-roboto);
   font-weight: 600;
   text-transform: capitalize;
-  font-size: 12px;
+  font-size: 15px;
   padding: 12px 20px;
   line-height: 1;
   width: 100%;
@@ -6931,7 +6931,7 @@ header.style-3 .contact-area .content span {
   color: var(--white-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-bottom: 3px;
   display: block;
@@ -7110,7 +7110,7 @@ header.style-3 .search-bar .search-input .search-group .form-inner2 input {
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -7163,7 +7163,7 @@ header.style-3 .search-bar .search-input .quick-search ul li:first-child {
   font-family: var(--font-poppins);
   font-weight: 600;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--title-color);
   white-space: nowrap;
@@ -7172,7 +7172,7 @@ header.style-3 .search-bar .search-input .quick-search ul li:first-child {
 header.style-3 .search-bar .search-input .quick-search ul li a {
   color: rgba(0, 0, 0, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -7376,13 +7376,13 @@ header.style-3 .main-menu>ul>li>a {
 
 @media (max-width: 1399px) {
   header.style-3 .main-menu>ul>li>a {
-    font-size: 14px;
+    font-size: 15px;
     padding: 4px 9px;
   }
 }
 
 header.style-3 .main-menu>ul>li>a i {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--white-color);
   transition: all 0.55s ease-in-out;
 }
@@ -7446,14 +7446,14 @@ header.style-3 .main-menu>ul>li ul.sub-menu>li i {
   right: 20px;
   display: block;
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 header.style-3 .main-menu>ul>li ul.sub-menu>li .dropdown-icon {
   color: var(--title-color);
   opacity: 1;
   top: 16px;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 @media (max-width: 1199px) {
@@ -7470,7 +7470,7 @@ header.style-3 .main-menu>ul>li ul.sub-menu>li>a {
   color: var(--title-color);
   font-weight: 500;
   font-family: var(--font-poppins);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.2;
   transition: all 0.4s ease-out 0s;
   position: relative;
@@ -7479,7 +7479,7 @@ header.style-3 .main-menu>ul>li ul.sub-menu>li>a {
 @media (max-width: 1399px) {
   header.style-3 .main-menu>ul>li ul.sub-menu>li>a {
     padding: 10px 20px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -7700,7 +7700,7 @@ header.style-3 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li>a {
 
 @media (min-width: 1200px) and (max-width: 1399px) {
   header.style-3 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li>a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -7993,7 +7993,7 @@ header.style-3 .mobile-logo-area .menu-close-btn:hover i {
   }
 
   header.style-3 .main-menu>ul>li .mega-menu .menu-row .menu-single-item .menu-title h5 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     padding-bottom: 3px;
     line-height: 1;
@@ -8021,7 +8021,7 @@ header.style-3 .mobile-logo-area .menu-close-btn:hover i {
   }
 
   header.style-3 .main-menu>ul>li .mega-menu .menu-row .menu-single-item ul li a {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 0px;
     border-bottom: 1px solid rgba(233, 228, 228, 0.5);
     display: flex;
@@ -8265,7 +8265,7 @@ header.style-3.two .search-and-login .search-bar .search-input .search-group .fo
   width: 100%;
   background-color: transparent;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-roboto);
   line-height: 1;
@@ -8318,7 +8318,7 @@ header.style-3.two .search-and-login .search-bar .search-input .quick-search ul 
   font-family: var(--font-poppins);
   font-weight: 500;
   letter-spacing: 0.1em;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 0;
   color: var(--white-color);
   white-space: nowrap;
@@ -8327,7 +8327,7 @@ header.style-3.two .search-and-login .search-bar .search-input .quick-search ul 
 header.style-3.two .search-and-login .search-bar .search-input .quick-search ul li a {
   color: rgba(255, 255, 255, 0.7);
   font-family: var(--font-roboto);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   transition: 0.5s;
@@ -8719,13 +8719,13 @@ header.style-3.three .nav-right .primary-btn1 {
 @media (max-width: 767px) {
   .filter-wrapper .filter-item-list .single-item {
     padding: 8px 14px;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .filter-wrapper .filter-item-list .single-item {
-    font-size: 12px;
+    font-size: 15px;
     padding: 8px 10px;
     flex-direction: column;
     border-radius: 10px;
@@ -8920,7 +8920,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown input {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -8950,12 +8950,12 @@ header.style-3.three .nav-right .primary-btn1 {
 @media (min-width: 992px) and (max-width: 1199px) {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown h6 {
     min-width: unset;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown>span {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -8966,7 +8966,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown>span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -8990,7 +8990,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .input-field-value .destination span {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -9001,7 +9001,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .input-field-value .destination span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -9028,7 +9028,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .selected-date span,
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .hotel-selected-date-checkin span,
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .hotel-selected-date-checkout span {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -9042,7 +9042,7 @@ header.style-3.three .nav-right .primary-btn1 {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .selected-date span,
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .hotel-selected-date-checkin span,
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-dropdown .hotel-selected-date-checkout span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -9129,7 +9129,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .custom-select-search-area input {
   background-color: transparent;
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   width: 100%;
 }
@@ -9161,7 +9161,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list li .destination h6,
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list-destination li .destination h6 {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-poppins);
   color: var(--title-color);
   font-weight: 500;
@@ -9173,13 +9173,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list li .destination h6,
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list-destination li .destination h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list li .destination span,
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list-destination li .destination span {
-  font-size: 12px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -9191,7 +9191,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list li .destination span,
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list-destination li .destination span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -9200,7 +9200,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-weight: 400;
   font-family: var(--font-poppins);
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1;
   text-align: center;
   background-color: var(--primary-color1);
@@ -9246,7 +9246,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list li.single-item h6,
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap .option-list-destination li.single-item h6 {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-family: var(--font-poppins);
   color: var(--text-color);
@@ -9329,7 +9329,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap.three .option-list-destination li .tour span {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   background-color: transparent;
   border: 1px solid var(--borders-color);
@@ -9338,7 +9338,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box .custom-select-wrap.three .option-list-destination li .tour span {
-    font-size: 12px;
+    font-size: 15px;
   }
 }
 
@@ -9398,7 +9398,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box.room-field .custom-select-dropdown>span {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -9413,7 +9413,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .filter-wrapper .filter-input-wrap .filter-input .single-search-box.room-field .custom-select-dropdown>span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -9442,7 +9442,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: block;
 }
@@ -9516,7 +9516,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .filter-wrapper .filter-input-wrap .filter-input .single-search-box.room-field .custom-select-wrap .room-list .single-room .guest-count .single-item .title span {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   margin-bottom: 0;
 }
@@ -9552,7 +9552,7 @@ header.style-3.three .nav-right .primary-btn1 {
   line-height: 1;
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -9580,7 +9580,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .filter-wrapper .filter-input-wrap .filter-input .primary-btn1 {
-    font-size: 14px;
+    font-size: 15px;
     padding: 16px 24px;
   }
 }
@@ -9645,7 +9645,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   margin-bottom: 0;
   margin-top: 15px;
@@ -10424,7 +10424,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: #fff;
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   margin-bottom: 0;
 }
@@ -10617,13 +10617,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .service-wrapper .service-list .single-service .content p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .service-wrapper .service-list .single-service .content p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -11155,7 +11155,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   padding: 6px 14px;
@@ -11165,13 +11165,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card .package-img-wrap .batch span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .package-card .package-img-wrap .batch span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -11335,14 +11335,14 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   transition: 0.5s;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card .package-content .location-and-time .location a {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -11364,13 +11364,13 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card .package-content .location-and-time span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -11388,14 +11388,14 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card .package-content .btn-and-price-area .primary-btn1 {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 13px;
   }
 }
 
 @media (max-width: 576px) {
   .package-card .package-content .btn-and-price-area .primary-btn1 {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 13px;
   }
 }
@@ -11404,7 +11404,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-bottom: 10px;
   text-align: end;
@@ -11412,13 +11412,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card .package-content .btn-and-price-area .price-area h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .package-card .package-content .btn-and-price-area .price-area h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -11477,7 +11477,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -11506,7 +11506,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: #AAAAAA;
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   opacity: 0;
   visibility: hidden;
@@ -11522,7 +11522,7 @@ header.style-3.three .nav-right .primary-btn1 {
 @media (max-width: 1399px) {
   .package-card .package-content .bottom-area ul li .info .tooltip-text {
     min-width: 260px;
-    font-size: 13px;
+    font-size: 15px;
     padding: 20px 15px;
   }
 }
@@ -11576,13 +11576,13 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card.two .package-content .location-and-time span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -11612,13 +11612,13 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .package-card.three .package-content .location-and-time span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -11626,7 +11626,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -11703,7 +11703,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -11721,7 +11721,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -11753,7 +11753,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   padding-left: 13px;
   position: relative;
@@ -11795,7 +11795,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   display: block;
 }
@@ -12184,7 +12184,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 767px) {
   .home1-location-search-section .location-search-wrapper .location-search-content .location-search-area .search-area .dropdown .dropdown-list li {
-    font-size: 14px;
+    font-size: 15px;
     padding: 6px 15px;
   }
 }
@@ -12272,7 +12272,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home1-location-search-section .location-search-wrapper .location-search-content ul li {
-    font-size: 14px;
+    font-size: 15px;
     gap: 5px;
   }
 }
@@ -13062,7 +13062,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   margin-bottom: 0;
 }
@@ -14304,14 +14304,14 @@ header.style-3.three .nav-right .primary-btn1 {
 .footer-section .footer-menu-wrap .language-area .language-btn span {
   color: var(--white-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   transition: 0.5s;
 }
 
 .footer-section .footer-menu-wrap .language-area .language-btn i {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   color: rgba(var(--white-color-opc), 0.6);
 }
@@ -14374,7 +14374,7 @@ header.style-3.three .nav-right .primary-btn1 {
   font-family: var(--font-roboto);
   font-weight: 600;
   text-transform: capitalize;
-  font-size: 12px;
+  font-size: 15px;
   padding: 12px 20px;
   line-height: 1;
   width: 100%;
@@ -14559,7 +14559,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   margin-bottom: 0;
 }
@@ -14591,7 +14591,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -15879,7 +15879,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home2-about-section .rating-area p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -16567,7 +16567,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -16634,7 +16634,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 991px) {
   .blog-card2 .blog-content h4 a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -16684,7 +16684,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .blog-card2.two .location {
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
   border: unset;
   background-color: var(--white-color);
   position: absolute;
@@ -16700,7 +16700,7 @@ header.style-3.three .nav-right .primary-btn1 {
     top: 10px;
     left: 10px;
     padding: 6px 13px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -16761,7 +16761,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .blog-card2.two .blog-content .blog-date {
-    font-size: 14px;
+    font-size: 15px;
     padding: 5px 12px;
   }
 }
@@ -16817,7 +16817,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 6px 15px;
   border-radius: 100px;
@@ -16886,7 +16886,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   position: relative;
   padding-right: 10px;
@@ -16965,7 +16965,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .blog-card2.four .blog-content .blog-date {
-    font-size: 14px;
+    font-size: 15px;
     padding: 5px 12px;
   }
 }
@@ -17050,7 +17050,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .blog-card2.five .blog-content .blog-date {
-    font-size: 14px;
+    font-size: 15px;
     padding: 5px 12px;
   }
 }
@@ -17112,7 +17112,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .blog-card2.six .location {
   color: var(--title-color);
-  font-size: 14px;
+  font-size: 15px;
   border: unset;
   background-color: var(--white-color);
   position: absolute;
@@ -17128,7 +17128,7 @@ header.style-3.three .nav-right .primary-btn1 {
     top: 10px;
     left: 10px;
     padding: 6px 13px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -17189,7 +17189,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .blog-card2.six .blog-content .blog-date {
-    font-size: 14px;
+    font-size: 15px;
     padding: 5px 12px;
   }
 }
@@ -17280,7 +17280,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .blog-card2.seven .blog-content .blog-date {
-    font-size: 14px;
+    font-size: 15px;
     padding: 5px 12px;
   }
 }
@@ -18058,7 +18058,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home3-banner-section .banner-wrapper .banner-content-wrap .banner-content .award-rating-area .rating ul li i {
-    font-size: 12px;
+    font-size: 15px;
   }
 }
 
@@ -18480,7 +18480,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home3-destination-section .feature-and-rating-area .rating-area p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -18854,7 +18854,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 767px) {
   .home3-tour-guide-section .bottom-area .batch a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -20113,7 +20113,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 767px) {
   .home4-feature-section .bottom-area .batch a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -21148,7 +21148,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   margin-bottom: 3px;
@@ -22568,7 +22568,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .refund-area .refund-wrap .refund-content ul li {
-    font-size: 14px;
+    font-size: 15px;
     gap: 5px;
   }
 }
@@ -25950,7 +25950,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   margin-bottom: 10px;
@@ -26061,7 +26061,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home7-banner-bottom .award-rating-area .rating ul li i {
-    font-size: 12px;
+    font-size: 15px;
   }
 }
 
@@ -26377,7 +26377,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .home7-destination-section .feature-wrapper .feature-list .single-feature .content p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -26458,7 +26458,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home7-destination-section .feature-wrapper .rating-and-btn-area .rating-area p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -26896,7 +26896,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home7-about-section .about-img-area .counter-wrapper .single-counter span {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 19px;
   }
 }
@@ -27810,7 +27810,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home7-activity-tab-section .activity-tab-wrapper .single-activity .activity-content p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -28584,7 +28584,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .home8-visa-slider-section .visa-card .content p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -28784,7 +28784,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-text-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-bottom: 10px;
   display: block;
@@ -29157,21 +29157,21 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .home8-country-serve-section .single-item .primary-btn1 {
-    font-size: 13px;
+    font-size: 15px;
     padding: 16px 10px;
   }
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
   .home8-country-serve-section .single-item .primary-btn1 {
-    font-size: 13px;
+    font-size: 15px;
     padding: 16px 14px;
   }
 }
 
 @media (max-width: 767px) {
   .home8-country-serve-section .single-item .primary-btn1 {
-    font-size: 14px;
+    font-size: 15px;
     padding: 16px 20px;
   }
 }
@@ -29422,19 +29422,19 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .home8-testimoninal-section .testimonial-wrapper .section-title .rating-area .content .rating-star li i {
   color: #E4C40C;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .home8-testimoninal-section .testimonial-wrapper .section-title .rating-area .content span {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
 }
 
 .home8-testimoninal-section .testimonial-wrapper .section-title .rating-area .content span strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -29918,14 +29918,14 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .breadcrumb-section.four .banner-content .rating-area .star li i {
   color: #DDA701;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .breadcrumb-section.four .banner-content .rating-area span {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -30000,7 +30000,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--primary-color1);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -30126,7 +30126,7 @@ header.style-3.three .nav-right .primary-btn1 {
   .pagination-area .paginations .page-item a {
     width: 30px;
     height: 30px;
-    font-size: 12px;
+    font-size: 15px;
   }
 }
 
@@ -30163,7 +30163,7 @@ header.style-3.three .nav-right .primary-btn1 {
     min-width: 65px;
     max-width: 65px;
     height: 65px;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -30211,7 +30211,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-top: 15px;
 }
@@ -30451,7 +30451,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .inspiration-details .tag-and-social-area .social-area .social-list li a i.bi-twitter-x {
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .inspiration-details .tag-and-social-area .social-area .social-list li a:hover {
@@ -30619,7 +30619,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .comment-area .comment .single-comment-area .comment-content .author-name-deg span {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -30705,7 +30705,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -30768,7 +30768,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -30909,7 +30909,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .blog-sidebar-area .single-widget .recent-post-widget .recent-post-content>a {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   display: block;
   margin-bottom: 8px;
@@ -31306,7 +31306,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   margin-bottom: 12px;
@@ -31633,7 +31633,7 @@ header.style-3.three .nav-right .primary-btn1 {
   font-family: bootstrap-icons;
   background-image: none;
   font-weight: 600;
-  font-size: 12px;
+  font-size: 15px;
   right: 30px;
   transition: 0.5s;
 }
@@ -31824,7 +31824,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-right: 10px;
 }
@@ -31833,7 +31833,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--primary-color1);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -31939,7 +31939,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 6px 15px;
   background-color: #FF3927;
@@ -32016,7 +32016,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: flex;
   gap: 10px;
@@ -32063,7 +32063,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: flex;
   gap: 5px;
@@ -32555,7 +32555,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   background-color: transparent;
   z-index: 2;
@@ -32778,7 +32778,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: inline-block;
   padding: 6px 16px;
@@ -32844,13 +32844,13 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   transition: 0.5s;
 }
 
 .location-details-modal .modal-dialog .modal-content .modal-body .single-activity .activity-card .activity-content a i {
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .location-details-modal .modal-dialog .modal-content .modal-body .single-activity .activity-card .activity-content a:hover {
@@ -33018,14 +33018,14 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .location-details-modal .modal-dialog .modal-content .modal-body .content-wrapper .accommodation-wrap .accommodation-content .rating-and-location-area .rating-area .rating-star li i {
   color: #DDA701;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 .location-details-modal .modal-dialog .modal-content .modal-body .content-wrapper .accommodation-wrap .accommodation-content .rating-and-location-area .rating-area span {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -33033,7 +33033,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -33199,7 +33199,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .rating-modal .modal-dialog .modal-content .modal-body .star-rating-list li .rating-container .star-icon {
   color: var(--text-color);
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -33240,7 +33240,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .rating-modal .modal-dialog .modal-content .modal-body .review-form-wrapper .form-inner label {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .rating-modal .modal-dialog .modal-content .modal-body .review-form-wrapper .form-inner textarea {
@@ -33426,7 +33426,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .booking-modal .modal-dialog .modal-content .modal-body .single-field .custom-select-dropdown>span {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -33437,7 +33437,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .booking-modal .modal-dialog .modal-content .modal-body .single-field .custom-select-dropdown>span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -33489,7 +33489,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: block;
 }
@@ -33526,7 +33526,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .booking-modal .modal-dialog .modal-content .modal-body .single-field .custom-select-wrap .guest-count .single-item .title span {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   margin-bottom: 0;
 }
@@ -33562,7 +33562,7 @@ header.style-3.three .nav-right .primary-btn1 {
   line-height: 1;
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -33685,7 +33685,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   padding: 3px 12px;
@@ -33845,7 +33845,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .booking-modal .modal-dialog .modal-content .modal-body .package-list .accordion .accordion-item .accordion-body .tour-info-and-calculate-area p i {
-  font-size: 12px;
+  font-size: 15px;
   margin: 0 2px;
 }
 
@@ -33965,7 +33965,7 @@ header.style-3.three .nav-right .primary-btn1 {
   font-family: bootstrap-icons;
   color: var(--white-color);
   line-height: 1;
-  font-size: 14px;
+  font-size: 15px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -34073,7 +34073,7 @@ header.style-3.three .nav-right .primary-btn1 {
   line-height: 1;
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -34182,7 +34182,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .enquiry-modal .modal-dialog .modal-content .modal-body .enquiry-form-wrapper .form-inner label {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .enquiry-modal .modal-dialog .modal-content .modal-body .enquiry-form-wrapper .form-inner textarea {
@@ -34263,7 +34263,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -34323,7 +34323,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .package-grid-page .package-grid-top-area .selector-and-list-grid-area .selector-area .nice-select .list .option {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .package-grid-page .package-grid-top-area .selector-and-list-grid-area .grid-view {
@@ -34367,7 +34367,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .package-grid-page .package-grid-top-area .selector-and-list-grid-area .filter-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.02em;
@@ -34401,7 +34401,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   margin-bottom: 10px;
 }
@@ -34551,7 +34551,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   cursor: pointer;
   transition: 0.5s;
@@ -34675,7 +34675,7 @@ header.style-3.three .nav-right .primary-btn1 {
   font-family: bootstrap-icons;
   color: var(--white-color);
   line-height: 1;
-  font-size: 12px;
+  font-size: 15px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -34705,7 +34705,7 @@ header.style-3.three .nav-right .primary-btn1 {
   top: 1px;
   right: 0;
   color: rgba(82, 82, 82, 0.6);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1;
   cursor: pointer;
   transition: 0.5s ease;
@@ -35052,7 +35052,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -35075,7 +35075,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -35145,7 +35145,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-right: 10px;
 }
@@ -35154,7 +35154,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--primary-color1);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -35209,7 +35209,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .map-view-modal .modal-dialog .modal-content .modal-body .bottom-area strong span {
   color: var(--text-color);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -35436,7 +35436,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 1200px) and (max-width: 1399px) {
   .destination-card4 .destination-wrapper .destination-list li>a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -35661,7 +35661,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: #FFF8F8;
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   opacity: 0;
   visibility: hidden;
@@ -36997,7 +36997,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .shop-page .shop-sidebar .single-widgets .cart-menu .product-list .single-product .content span {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
 }
@@ -37112,7 +37112,7 @@ header.style-3.three .nav-right .primary-btn1 {
   font-family: bootstrap-icons;
   color: var(--white-color);
   line-height: 1;
-  font-size: 12px;
+  font-size: 15px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -37270,7 +37270,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 10px 18px;
   background-color: var(--primary-color1);
@@ -37330,7 +37330,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .product-card .product-card-content span del {
   color: var(--text-color);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .product-card:hover .product-card-img-wrap .product-card-img img {
@@ -37706,7 +37706,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .product-details-page .product-details-content .product-quantity .primary-btn1 {
-  font-size: 14px;
+  font-size: 15px;
   padding: 12px 22px;
   border-radius: 5px;
 }
@@ -38713,7 +38713,7 @@ header.style-3.three .nav-right .primary-btn1 {
   justify-content: center;
   color: var(--title-color);
   font-family: var(--font-poppins);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   text-align: center;
 }
@@ -38971,7 +38971,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .guider-details-page .guider-img-wrap .guider-social-area .social-list li a i.bi-twitter-x {
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .guider-details-page .guider-img-wrap .guider-social-area .social-list li a:hover {
@@ -39392,7 +39392,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: block;
   transition: 0.5s;
@@ -39578,13 +39578,13 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .visa-details-page .visa-list-area .single-visa span sub {
-  font-size: 14px;
+  font-size: 15px;
   bottom: 0;
 }
 
 @media (max-width: 991px) {
   .visa-details-page .visa-list-area .single-visa span sub {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -40320,13 +40320,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .visa-apply-modal .modal-dialog .modal-content .modal-body .image-drop-area .dropzone .content p {
   margin-bottom: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 16px;
 }
 
 @media (max-width: 576px) {
   .visa-apply-modal .modal-dialog .modal-content .modal-body .image-drop-area .dropzone .content p {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -40438,7 +40438,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .visa-apply-modal .modal-dialog .modal-content .modal-body .visa-form-wrapper .form-inner label {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .visa-apply-modal .modal-dialog .modal-content .modal-body .visa-form-wrapper .form-inner textarea {
@@ -40515,7 +40515,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -40582,7 +40582,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .hotel-grid-page .hotel-grid-top-area .selector-and-list-grid-area .selector-area .nice-select .list .option {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .hotel-grid-page .hotel-grid-top-area .selector-and-list-grid-area .grid-view {
@@ -40626,7 +40626,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .hotel-grid-page .hotel-grid-top-area .selector-and-list-grid-area .filter-btn span {
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.02em;
@@ -40714,7 +40714,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   padding: 6px 14px;
@@ -40724,13 +40724,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .hotel-card .hotel-img-wrap .batch span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .hotel-card .hotel-img-wrap .batch span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -40773,14 +40773,14 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .hotel-card .hotel-content .rating-area .star li i {
   color: #DDA701;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .hotel-card .hotel-content .rating-area span {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -40848,14 +40848,14 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   transition: 0.5s;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .hotel-card .hotel-content .location-area .location a {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -40867,7 +40867,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--primary-color1);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -40917,7 +40917,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -40926,7 +40926,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .hotel-card .hotel-content .hotel-feature-list li {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -40957,7 +40957,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -40981,14 +40981,14 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .hotel-card .hotel-content .btn-and-price-area .primary-btn1 {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 13px;
   }
 }
 
 @media (max-width: 576px) {
   .hotel-card .hotel-content .btn-and-price-area .primary-btn1 {
-    font-size: 14px;
+    font-size: 15px;
     padding: 12px 13px;
   }
 }
@@ -40997,7 +40997,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-bottom: 10px;
   text-align: end;
@@ -41005,13 +41005,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .hotel-card .hotel-content .btn-and-price-area .price-area h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .hotel-card .hotel-content .btn-and-price-area .price-area h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -41221,7 +41221,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .hotel-dt-gallery-section .room-img-group .gallery-img-wrap.two a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -41257,7 +41257,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .hotel-dt-gallery-section .room-img-group .gallery-img-wrap.two button {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -41338,7 +41338,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .hotel-details-page .hotel-details-wrapper .hotel-dt-facilities-area .facilities-wrap .single-facilities h6 {
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 25px;
   display: flex;
   align-items: center;
@@ -41473,7 +41473,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .hotel-details-page .hotel-details-wrapper .booking-area .single-field .custom-select-dropdown>span {
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-roboto);
   color: var(--text-color);
   font-weight: 400;
@@ -41484,7 +41484,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .hotel-details-page .hotel-details-wrapper .booking-area .single-field .custom-select-dropdown>span {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -41548,7 +41548,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: block;
 }
@@ -41622,7 +41622,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .hotel-details-page .hotel-details-wrapper .booking-area .single-field .custom-select-wrap .room-list .single-room .guest-count .single-item .title span {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   margin-bottom: 0;
 }
@@ -41658,7 +41658,7 @@ header.style-3.three .nav-right .primary-btn1 {
   line-height: 1;
   color: var(--title-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -41782,7 +41782,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   padding: 3px 12px;
@@ -41859,7 +41859,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .hotel-details-page .hotel-details-wrapper .booking-area .hotel-room-list .accordion .accordion-item .accordion-header .accordion-button>span del {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -42165,7 +42165,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 6px 15px;
   background-color: #FF3927;
@@ -42242,7 +42242,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--title-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: flex;
   gap: 10px;
@@ -42289,7 +42289,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   display: flex;
   gap: 5px;
@@ -42392,13 +42392,13 @@ header.style-3.three .nav-right .primary-btn1 {
 .calendar-wrapper .calendar-dates .date .price {
   color: var(--title-color) !important;
   font-family: var(--font-roboto);
-  font-size: 11px !important;
+  font-size: 15px !important;
   font-weight: 600;
 }
 
 .calendar-wrapper .calendar-dates .date del {
   color: var(--text-color);
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 500;
   display: block;
 }
@@ -42674,7 +42674,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -43364,7 +43364,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 576px) {
   .banner-bottom-area .banner-bottom-area-wrapper .banner-bottom-list .banner-bottom-single-list .banner-bottom-content p {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -43474,7 +43474,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (max-width: 767px) {
   .city-activities-section .city-activities-wrapper .city-activities-list .single-city-activities-list a {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -43834,7 +43834,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
   padding: 6px 14px;
@@ -43844,13 +43844,13 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .home9-travel-package-section .package-card2 .package-img-wrap .batch span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .home9-travel-package-section .package-card2 .package-img-wrap .batch span {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -44025,14 +44025,14 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   transition: 0.5s;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .home9-travel-package-section .package-card2 .package-content .location a {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -44077,7 +44077,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .home9-travel-package-section .package-card2 .package-content .star-and-days .star-number .rating-star li i {
   color: #E4C40C;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .home9-travel-package-section .package-card2 .package-content .star-and-days span {
@@ -44085,7 +44085,7 @@ header.style-3.three .nav-right .primary-btn1 {
   display: block;
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -44100,20 +44100,20 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--text-color);
   font-family: var(--font-roboto);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   margin-bottom: 10px;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .home9-travel-package-section .package-card2 .package-content .btn-and-price-area .price-area h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (max-width: 576px) {
   .home9-travel-package-section .package-card2 .package-content .btn-and-price-area .price-area h6 {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -44143,7 +44143,7 @@ header.style-3.three .nav-right .primary-btn1 {
 }
 
 .home9-travel-package-section .package-card2 .package-content .btn-and-price-area .price-area strong span {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--text-color);
 }
@@ -45116,7 +45116,7 @@ header.style-3.three .nav-right .primary-btn1 {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   background-color: var(--primary-color1);
   padding: 4px;
@@ -45358,7 +45358,7 @@ header.style-3.three .nav-right .primary-btn1 {
 .home10-hotel-and-room-section .hotel-and-room-slider-wrapper .hotel-room-card .hotel-room-img-area .price span {
   font-family: var(--font-poppins);
   color: var(--text-color);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   display: block;
   line-height: 1;
@@ -45540,7 +45540,7 @@ header.style-3.three .nav-right .primary-btn1 {
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .home10-hotel-and-room-section .hotel-and-room-slider-wrapper .hotel-room-card .hotel-room-img-area .room-details .single-room .single-room-content h6 {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -45602,14 +45602,14 @@ header.style-3.three .nav-right .primary-btn1 {
 
 .home10-hotel-and-room-section .hotel-and-room-slider-wrapper .hotel-room-card .hotel-room-content .rating-area-and-text .rating-area li i {
   color: #E4C200;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .home10-hotel-and-room-section .hotel-and-room-slider-wrapper .hotel-room-card .hotel-room-content .rating-area-and-text span {
   color: var(--white-color);
   font-family: var(--font-poppins);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   display: block;
 }
@@ -45824,7 +45824,7 @@ header.style-2 .header-logo img {
 .section-title p {
   color: var(--text-color);
   font-family: var(--font-roboto);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 28px;
   padding-top: 20px;
@@ -45853,7 +45853,7 @@ header.style-2 .header-logo img {
 
 .filter-wrapper.bottom-card p {
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   color: #000;
 }
 
@@ -45879,7 +45879,7 @@ p {
 
 .destination-card2 .destination-content span {
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .destination-card2.four .destination-content h5 a {
@@ -46097,7 +46097,7 @@ p {
   }
 
   .about-why-choose-section .why-choose-card h5 {
-    font-size: 14px;
+    font-size: 15px;
     text-align: center;
   }
 
@@ -46120,7 +46120,7 @@ p {
   }
 
   .single-counter p {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 400;
     line-height: 15px;
     margin: 0;

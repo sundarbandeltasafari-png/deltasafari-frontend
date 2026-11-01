@@ -143,7 +143,7 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                                         <div className="position-absolute top-0 start-0 m-3">
                                             <span
                                                 className="badge bg-warning text-dark fw-bold px-2.5 py-1.5 rounded-pill shadow-sm d-inline-flex align-items-center gap-1"
-                                                style={{ fontSize: '11px' }}
+                                                style={{ fontSize: '15px' }}
                                             >
                                                 <i className="bi bi-star-fill text-dark"></i>
                                                 <span>{hotel.star_rating || 4} Star Stay</span>
@@ -199,7 +199,7 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                                                 <span
                                                     key={aIdx}
                                                     className="badge bg-light text-dark border px-2 py-1 d-inline-flex align-items-center gap-1"
-                                                    style={{ fontSize: '10.5px' }}
+                                                    style={{ fontSize: '15px' }}
                                                 >
                                                     <i className={`bi ${getAmenityIcon(amenity)}`}></i>
                                                     <span>{amenity}</span>
@@ -208,7 +208,7 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                                             {amenitiesList.length > 4 && (
                                                 <span
                                                     className="badge bg-primary bg-opacity-10 text-primary px-1.5 py-1"
-                                                    style={{ fontSize: '10.5px' }}
+                                                    style={{ fontSize: '15px' }}
                                                 >
                                                     +{amenitiesList.length - 4} more
                                                 </span>

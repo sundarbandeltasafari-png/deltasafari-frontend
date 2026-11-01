@@ -97,7 +97,7 @@ export default function MyReferralPage() {
                style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', color: '#fff' }}>
             <div className="row align-items-center p-4">
               <div className="col-lg-12">
-                <span className="badge mb-2 px-3 py-2 fw-bold text-uppercase rounded-pill" style={{ fontSize: '0.75rem', backgroundColor: '#e8f1fd', color: '#1781FE' }}>
+                <span className="badge mb-2 px-3 py-2 fw-bold text-uppercase rounded-pill" style={{ fontSize: '15px', backgroundColor: '#e8f1fd', color: '#1781FE' }}>
                   <i className="fa-solid fa-gift me-1"></i> Refer & Earn Program
                 </span>
                 <h2 className="fw-bold mb-2 text-white" style={{ fontSize: '1.75rem' }}>
@@ -251,7 +251,7 @@ export default function MyReferralPage() {
                         <td>
                           <div className="d-flex align-items-center">
                             <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold me-2"
-                                 style={{ width: '36px', height: '36px', fontSize: '0.85rem' }}>
+                                 style={{ width: '36px', height: '36px', fontSize: '15px' }}>
                               {(friend.first_name?.[0] || 'U').toUpperCase()}
                             </div>
                             <div>

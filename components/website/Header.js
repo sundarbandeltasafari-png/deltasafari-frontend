@@ -135,13 +135,13 @@ function Header({ siteSettings }) {
                         style={{ width: '32px', height: '32px', objectFit: 'cover' }} 
                       />
                     ) : (
-                      <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px', fontSize: '13px', fontWeight: 500 }}>
+                      <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px', fontSize: '15px', fontWeight: 500 }}>
                         {user?.first_name ? user.first_name.charAt(0).toUpperCase() : <i className="fa-solid fa-user"></i>}
                       </div>
                     )}
                     <div>
                       <h6 className="m-0">{user?.first_name} {user?.last_name}</h6>
-                      <span className="text-muted" style={{ fontSize: '11px' }}>{user?.email}</span>
+                      <span className="text-muted" style={{ fontSize: '15px' }}>{user?.email}</span>
                     </div>
                   </div>
                   <div className="d-flex flex-column gap-1">
@@ -233,14 +233,14 @@ function Header({ siteSettings }) {
                     <i className="fa-solid fa-phone-volume" style={{ fontSize: "22px", color: '#0066cc' }}></i>
                     <div>
                       <h6 className='m-0'>Call Support</h6>
-                      <a style={{ fontSize: "13px", color: '#4b5563' }} href={`tel:${siteSettings?.contacts?.phone_1 ? siteSettings?.contacts?.phone_1?.replaceAll(" ", "") : siteSettings?.contacts?.phone_2?.replaceAll(" ", "")}`}>{siteSettings?.contacts?.phone_1 ? siteSettings?.contacts?.phone_1?.replaceAll(" ", "") : siteSettings?.contacts?.phone_2?.replaceAll(" ", "")}</a>
+                      <a style={{ fontSize: "15px", color: '#4b5563' }} href={`tel:${siteSettings?.contacts?.phone_1 ? siteSettings?.contacts?.phone_1?.replaceAll(" ", "") : siteSettings?.contacts?.phone_2?.replaceAll(" ", "")}`}>{siteSettings?.contacts?.phone_1 ? siteSettings?.contacts?.phone_1?.replaceAll(" ", "") : siteSettings?.contacts?.phone_2?.replaceAll(" ", "")}</a>
                     </div>
                   </div>
                   <div className='d-flex gap-2 align-items-center p-2 cursor-pointer'>
                     <i className="fa-solid fa-envelope" style={{ fontSize: "22px", color: '#0066cc' }}></i>
                     <div>
                       <h6 className='m-0'>Mail Support</h6>
-                      <span style={{ fontSize: "13px", color: '#4b5563' }} href={`mailto:${siteSettings?.contacts?.email}`}>{siteSettings?.contacts?.email}</span>
+                      <span style={{ fontSize: "15px", color: '#4b5563' }} href={`mailto:${siteSettings?.contacts?.email}`}>{siteSettings?.contacts?.email}</span>
                     </div>
                   </div>
                 </ul>
@@ -287,13 +287,13 @@ function Header({ siteSettings }) {
                     ) : (
                       <div
                         className="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle"
-                        style={{ width: "22px", height: "22px", fontSize: "11px", fontWeight: 500 }}
+                        style={{ width: "22px", height: "22px", fontSize: "15px", fontWeight: 500 }}
                       >
-                        {user?.first_name ? user.first_name.charAt(0).toUpperCase() : <i className="fa-solid fa-user" style={{ fontSize: "10px" }}></i>}
+                        {user?.first_name ? user.first_name.charAt(0).toUpperCase() : <i className="fa-solid fa-user" style={{ fontSize: "15px" }}></i>}
                       </div>
                     )}
                     <span>{user?.first_name ? `Hi, ${user.first_name}` : "My Account"}</span>
-                    <i className={`fa-solid fa-chevron-down ms-1 ${showUserDropdown ? "rotate-180" : ""}`} style={{ fontSize: "10px", transition: "transform 0.2s" }}></i>
+                    <i className={`fa-solid fa-chevron-down ms-1 ${showUserDropdown ? "rotate-180" : ""}`} style={{ fontSize: "15px", transition: "transform 0.2s" }}></i>
                   </span>
                 </a>
                 {showUserDropdown && (
@@ -310,15 +310,15 @@ function Header({ siteSettings }) {
                           style={{ width: "32px", height: "32px", objectFit: "cover" }} 
                         />
                       ) : (
-                        <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style={{ width: "32px", height: "32px", fontSize: "13px", fontWeight: 500 }}>
+                        <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style={{ width: "32px", height: "32px", fontSize: "15px", fontWeight: 500 }}>
                           {user?.first_name ? user.first_name.charAt(0).toUpperCase() : <i className="fa-solid fa-user"></i>}
                         </div>
                       )}
                       <div className="overflow-hidden">
-                        <h6 className="mb-0 text-dark text-truncate" style={{ fontSize: "14px" }}>
+                        <h6 className="mb-0 text-dark text-truncate" style={{ fontSize: "15px" }}>
                           {user?.first_name} {user?.last_name}
                         </h6>
-                        <p className="mb-0 text-muted text-truncate" style={{ fontSize: "12px" }}>
+                        <p className="mb-0 text-muted text-truncate" style={{ fontSize: "15px" }}>
                           {user?.email || "Logged in"}
                         </p>
                       </div>
@@ -387,21 +387,21 @@ function Header({ siteSettings }) {
                       <i className="fa-regular fa-user" style={{ fontSize: "25px" }}></i>
                       <div>
                         <h6 className='m-0'>Customer Login</h6>
-                        <span style={{ fontSize: "14px" }}>Login and check bookings</span>
+                        <span style={{ fontSize: "15px" }}>Login and check bookings</span>
                       </div>
                     </div>
                     <div className='d-flex gap-2 align-items-center p-2 cursor-pointer' onClick={() => { route.push('/login') }}>
                       <i className="fa-solid fa-briefcase" style={{ fontSize: "25px" }}></i>
                       <div>
                         <h6 className='m-0'>Corporate Login</h6>
-                        <span style={{ fontSize: "14px" }}>Login corporate account</span>
+                        <span style={{ fontSize: "15px" }}>Login corporate account</span>
                       </div>
                     </div>
                     <div className='d-flex gap-2 align-items-center p-2 cursor-pointer' onClick={() => { route.push('/login') }}>
                       <i className="fa-solid fa-user-shield" style={{ fontSize: "25px" }}></i>
                       <div>
                         <h6 className='m-0'>Agent Login</h6>
-                        <span style={{ fontSize: "14px" }}>Login your agent account</span>
+                        <span style={{ fontSize: "15px" }}>Login your agent account</span>
                       </div>
                     </div>
                   </div>

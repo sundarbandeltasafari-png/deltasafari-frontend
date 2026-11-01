@@ -141,7 +141,7 @@
 
 .calendar-wrapper .calendar-dates .date .price {
     color: var(--togo-accent-color);
-    font-size: .625rem;
+    font-size: 15px;
     line-height: 1.25rem;
     position: absolute;
     left: 50%;

@@ -172,7 +172,7 @@ function OtpValidationContent() {
                                 <button 
                                     className="resend-link btn-link text-decoration-none" 
                                     onClick={() => router.push('/login')} 
-                                    style={{ fontSize: 12, cursor: 'pointer', background: 'none', border: 'none', color: '#ef6614' }}
+                                    style={{ fontSize: "15px", cursor: 'pointer', background: 'none', border: 'none', color: '#ef6614' }}
                                 >
                                     <i className="bi bi-pencil-fill me-1"></i> Change number / email
                                 </button>

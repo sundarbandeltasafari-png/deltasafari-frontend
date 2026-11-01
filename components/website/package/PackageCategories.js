@@ -11,7 +11,7 @@ export default function PackageCategories() {
       count: "12 Packages",
       icon: "fa-solid fa-paw",
       image: "/assets/images/travel-style/wildlife-tiger-safaris.jpg",
-      color: "#ef6614",
+      color: "#059669",
       tag: "Most Popular"
     },
     {
@@ -20,7 +20,7 @@ export default function PackageCategories() {
       count: "8 Packages",
       icon: "fa-solid fa-hotel",
       image: "/assets/images/travel-style/luxury-eco-resorts.jpg",
-      color: "#174385",
+      color: "#059669",
       tag: "Premium Stay"
     },
     {
@@ -38,7 +38,7 @@ export default function PackageCategories() {
       count: "6 Packages",
       icon: "fa-solid fa-people-group",
       image: "/assets/images/travel-style/corporate-team-outings.jpg",
-      color: "#7c3aed",
+      color: "#059669",
       tag: "Group Events"
     },
     {
@@ -47,7 +47,7 @@ export default function PackageCategories() {
       count: "10 Packages",
       icon: "fa-solid fa-users-between-lines",
       image: "/assets/images/travel-style/family-vacation-specials.jpg",
-      color: "#d97706",
+      color: "#059669",
       tag: "Family Friendly"
     },
     {
@@ -56,7 +56,7 @@ export default function PackageCategories() {
       count: "5 Packages",
       icon: "fa-solid fa-heart",
       image: "/assets/images/travel-style/couples-honeymoon-tours.jpg",
-      color: "#e11d48",
+      color: "#059669",
       tag: "Romantic"
     }
   ];
@@ -97,10 +97,7 @@ export default function PackageCategories() {
                       background: 'linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.45) 50%, rgba(15, 23, 42, 0.2) 100%)' 
                     }}
                   >
-                    <div className="d-flex align-items-center justify-content-between">
-                      <span className="badge bg-white text-dark text-2xs rounded-pill px-3 py-1.5 fw-bold shadow-sm d-inline-flex align-items-center gap-1.5">
-                        <i className={`${cat.icon} text-primary`}></i> {cat.count}
-                      </span>
+                    <div className="d-flex align-items-center justify-content-start">
                       {cat.tag && (
                         <span 
                           className="badge rounded-pill px-2.5 py-1 text-3xs fw-bold text-uppercase shadow-sm"
@@ -115,11 +112,8 @@ export default function PackageCategories() {
                       <h3 className="h5 fw-bold text-white mb-1.5" style={{ fontFamily: "'Poppins', sans-serif", fontSize: '1.25rem' }}>
                         {cat.title}
                       </h3>
-                      <p className="text-white-75 text-xs mb-0 d-flex align-items-center justify-content-between">
-                        <span>{cat.subtitle}</span>
-                        <span className="travel-style-arrow-circle rounded-circle d-inline-flex align-items-center justify-content-center bg-white bg-opacity-20 text-white">
-                          <i className="fa-solid fa-arrow-right text-3xs"></i>
-                        </span>
+                      <p className="text-white text-xs mb-0" style={{ color: '#ffffff' }}>
+                        <span className="text-white" style={{ color: '#ffffff' }}>{cat.subtitle}</span>
                       </p>
                     </div>
                   </div>

@@ -51,9 +51,9 @@ function TestmonialCard({ pkg }) {
                     }
                 </ul>
                 <div style={{ flex: 1 }}>
-                    <p style={{ margin: 0, lineHeight: '1.5', fontSize: '14px', color: '#4b5563' }}>
+                    <p style={{ margin: 0, lineHeight: '1.5', fontSize: '15px', color: '#4b5563' }}>
                         {displayText}{' '}
-                        <span style={{ color: '#0066cc', fontSize: '13px', display: 'inline', fontWeight: 500 }}>
+                        <span style={{ color: '#0066cc', fontSize: '15px', display: 'inline', fontWeight: 500 }}>
                             read more ➔
                         </span>
                     </p>

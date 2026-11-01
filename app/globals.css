@@ -12,6 +12,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins), 'Poppins', sans-serif;
   --font-mono: monospace;
+  --text-xs: 15px;
+  --text-sm: 15px;
+  --text-base: 15px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,7 +26,7 @@
 
 html {
   font-family: var(--font-poppins), 'Poppins', sans-serif;
-  font-size: 15px;
+  font-size: 15px !important;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -31,7 +34,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), 'Poppins', sans-serif;
-  font-size: 15px;
+  font-size: 15px !important;
   line-height: 1.6;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -83,13 +86,13 @@ h4, .h4 {
 }
 
 h5, .h5 {
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.45;
 }
 
 h6, .h6 {
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -128,14 +131,28 @@ table, th, td, blockquote, small, b:not(.package-price), strong:not(.package-pri
 }
 
 p {
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
   color: #4b5563;
   margin-bottom: 0.75rem;
 }
 
 button, input, select, textarea, optgroup {
-  font-size: 14px;
+  font-size: 15px;
+}
+
+/* Global Minimum Font Size Enforcement (15px minimum across the entire application) */
+small, .small,
+.text-xs, .text-sm, .text-2xs, .text-3xs,
+.fs-6, .fs-7, .fs-8,
+.badge,
+.btn-sm, .btn-xs,
+.form-control-sm, .form-select-sm, .form-text,
+.dropdown-menu, .dropdown-item,
+.breadcrumb, .breadcrumb-item,
+.tooltip, .popover,
+sub, sup {
+  font-size: 15px !important;
 }
 
 /* ==========================================================
@@ -464,7 +481,7 @@ button, input, select, textarea, optgroup {
   }
 
   .home2-banner-section .banner-wrapper .banner-content-wrap .banner-content p {
-    font-size: 14px !important;
+    font-size: 15px !important;
   }
 }
 
@@ -539,7 +556,7 @@ button, input, select, textarea, optgroup {
     /* FontAwesome or Bootstrap Icon chevron down symbol code */
     /* font-family: "bootstrap-icons", "Font Awesome 6 Free"; */
     font-weight: 900;
-    font-size: 0.8rem;
+    font-size: 15px;
     transition: transform 0.2s ease;
   }
 
@@ -620,7 +637,7 @@ button, input, select, textarea, optgroup {
   right: 12px;
   background-color: #0066cc;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500 !important;
   padding: 4px 10px;
   border-radius: 20px;
@@ -644,7 +661,7 @@ button, input, select, textarea, optgroup {
 /* Two-line title clamping configuration (heading) */
 .card-title-text {
   color: #ffffff;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
   margin: 0;
@@ -673,7 +690,7 @@ button, input, select, textarea, optgroup {
 
 .price-strike {
   color: rgba(255, 255, 255, 0.7);
-  font-size: 13px;
+  font-size: 15px;
   text-decoration: line-through;
   font-weight: 400 !important;
 }
@@ -707,14 +724,14 @@ button, input, select, textarea, optgroup {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500 !important;
 }
 
 .clean-pill-tab {
   border-radius: 50px !important;
   padding: 8px 20px !important;
-  font-size: 13px !important;
+  font-size: 15px !important;
   font-weight: 500 !important;
   transition: all 0.2s ease !important;
   border: 1px solid #e2e8f0 !important;
@@ -777,7 +794,7 @@ button, input, select, textarea, optgroup {
 
 /* Micro-labels below icons */
 .mobile-bottom-nav .nav-label {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -829,7 +846,7 @@ button, input, select, textarea, optgroup {
   background: linear-gradient(135deg, #ff5c41 0%, #d4381e 100%);
   color: #ffffff;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   border: 2px solid rgba(255, 255, 255, 0.85);
   border-radius: 50px;
   box-shadow: 0 8px 24px rgba(255, 92, 65, 0.45);
@@ -867,7 +884,7 @@ button, input, select, textarea, optgroup {
   background: rgba(255, 255, 255, 0.25);
   padding: 2px 8px;
   border-radius: 12px;
-  font-size: 10px;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -918,7 +935,7 @@ button, input, select, textarea, optgroup {
     bottom: 80px !important;
     right: 16px;
     padding: 10px 16px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -1004,7 +1021,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
 
 .ds-wizard-side p {
   color: rgba(255, 255, 255, 0.82) !important;
-  font-size: 0.86rem;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -1031,7 +1048,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
   padding: 0 0 26px 46px;
   font-family: var(--font-poppins), 'Poppins', sans-serif;
   font-weight: 600;
-  font-size: 0.90rem;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.60);
   transition: all 0.2s ease;
 }
@@ -1058,7 +1075,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
   font-family: var(--font-poppins), 'Poppins', sans-serif;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.60);
-  font-size: 0.76rem;
+  font-size: 15px;
   margin-top: 2px;
 }
 
@@ -1081,7 +1098,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
   background: #0284c7 !important;
@@ -1105,7 +1122,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
 .ds-step-tag {
   font-family: var(--font-poppins), 'Poppins', sans-serif;
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 15px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #0066cc;
@@ -1127,7 +1144,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
 .ds-form-label {
   font-family: var(--font-poppins), 'Poppins', sans-serif;
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 15px;
   color: #0f172a;
   margin-bottom: 6px;
 }
@@ -1138,7 +1155,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
   border: 1.5px solid #e2e8f0 !important;
   border-radius: 10px !important;
   padding: 10px 14px !important;
-  font-size: 0.90rem !important;
+  font-size: 15px !important;
   background-color: #f8fafc !important;
   color: #0f172a !important;
   transition: all 0.2s ease;
@@ -1193,7 +1210,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
   color: #0f172a;
   width: 100%;
   padding: 0 4px;
-  font-size: 0.92rem;
+  font-size: 15px;
 }
 
 .ds-counter input:focus {
@@ -1207,7 +1224,7 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
   border: 1.5px solid #e2e8f0;
   border-radius: 999px;
   padding: 8px 16px;
-  font-size: 0.84rem;
+  font-size: 15px;
   font-weight: 600;
   color: #475569;
   background: #ffffff;
@@ -1318,4 +1335,142 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
 .package-itinerary-timeline a:active,
 .editor-content a:active {
   color: #084298 !important;
+}
+
+/* =========================================================
+   FAQ Global Styling: 18px Question Font Size & Borderless
+   ========================================================= */
+.home4-faq-section,
+.faq-wrap,
+.faq-wrap .accordion,
+.faq-wrap .accordion .accordion-item,
+.faq-wrap .accordion .accordion-item .accordion-header,
+.faq-wrap .accordion .accordion-item .accordion-header .accordion-button,
+.faq-wrap .accordion .accordion-item .accordion-header .accordion-button:not(.collapsed),
+.faq-wrap .accordion .accordion-item .accordion-collapse,
+.faq-wrap .accordion .accordion-item .accordion-body,
+.faq-accordion .accordion-item,
+.faq-accordion .accordion-button,
+.faq-accordion .accordion-body,
+.ds-accordion .accordion-item,
+.ds-accordion .accordion-button,
+.ds-accordion .accordion-body,
+#packageFaqAccordion .accordion-item,
+#packageFaqAccordion .accordion-button,
+#packageFaqAccordion .accordion-body,
+#referralFaqAccordion .accordion-item,
+#referralFaqAccordion .accordion-button,
+#referralFaqAccordion .accordion-body,
+#accordionFlushExample .accordion-item,
+#accordionFlushExample .accordion-button,
+#accordionFlushExample .accordion-body,
+div.faq {
+  border: none !important;
+}
+
+.faq-wrap .accordion .accordion-item .accordion-header .accordion-button,
+.faq-accordion .accordion-button,
+.ds-accordion .accordion-button,
+#packageFaqAccordion .accordion-button,
+#referralFaqAccordion .accordion-button,
+#accordionFlushExample .accordion-button,
+div.faq p.question {
+  font-size: 18px !important;
+}
+
+/* =========================================================
+   Destination / City About Scrollable Section
+   ========================================================= */
+.destination-about-card {
+  box-shadow: none !important;
+}
+
+.destination-about-scroll-box {
+  height: 280px !important;
+  max-height: 280px !important;
+  overflow-y: auto !important;
+  padding-right: 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #71717a #f1f1f1;
+}
+
+/* Remove box-shadow from sections on the package list page */
+.packages-archive-wrapper .destination-about-card,
+.packages-archive-wrapper section,
+.packages-archive-wrapper .about_bg,
+.packages-archive-wrapper .about_content,
+.packages-archive-wrapper .amazing-tours,
+.packages-archive-wrapper .service-matrix-card,
+.packages-archive-wrapper .service-matrix-card:hover,
+.packages-archive-wrapper .service-matrix-icon,
+.packages-archive-wrapper .assistance-banner,
+.packages-archive-wrapper .different-section-card,
+.packages-archive-wrapper .different-feature-card,
+.packages-archive-wrapper .different-feature-card:hover,
+.packages-archive-wrapper .different-banner-wrap {
+  box-shadow: none !important;
+}
+
+.packages-archive-wrapper .roadmap-way-card {
+  background: #fff;
+  border: none !important;
+  border-left: none !important;
+  border-radius: 14px;
+  padding: 16px;
+  transition: all .3s cubic-bezier(.25, 1, .5, 1);
+  box-shadow: 0 2px 10px #0066cc08 !important;
+}
+
+.packages-archive-wrapper .about_content,
+.packages-archive-wrapper .amazing-tours,
+.packages-archive-wrapper .different-section-card {
+  border-color: #dbeafe;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.packages-archive-wrapper .about_bg {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.destination-about-scroll-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.destination-about-scroll-box::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.destination-about-scroll-box::-webkit-scrollbar-thumb {
+  background: #71717a;
+  border-radius: 10px;
+}
+
+.destination-about-scroll-box::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+.destination-about-scroll-box .about-section-heading,
+.destination-about-scroll-box .about-section-html h1,
+.destination-about-scroll-box .about-section-html h2,
+.destination-about-scroll-box .about-section-html h3,
+.destination-about-scroll-box .about-section-html h4 {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.destination-about-scroll-box .about-section-paragraph,
+.destination-about-scroll-box .about-section-html p {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #1a1a1a !important;
+  line-height: 1.65;
+  margin-bottom: 18px;
 }

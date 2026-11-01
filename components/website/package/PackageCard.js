@@ -124,7 +124,7 @@ export default function PackageCard({ pkg, onSaveChange, initialSaved = false })
                     </button>
 
                     {/* Location Badge (Top Start) */}
-                    <span className="position-absolute top-0 start-0 m-2.5 bg-dark bg-opacity-75 text-white px-2.5 py-1 rounded-3 d-flex align-items-center gap-1 shadow-xs fw-bold" style={{ zIndex: 10, fontWeight: 700, fontSize: '13px' }}>
+                    <span className="position-absolute top-0 start-0 m-2.5 bg-dark bg-opacity-75 text-white px-2.5 py-1 rounded-3 d-flex align-items-center gap-1 shadow-xs fw-bold" style={{ zIndex: 10, fontWeight: 700, fontSize: '15px' }}>
                         <i className="fa-solid fa-location-dot text-danger me-0.5"></i>
                         {destinationName}
                     </span>
@@ -154,7 +154,7 @@ export default function PackageCard({ pkg, onSaveChange, initialSaved = false })
                             </Link>
                         </h3>
 
-                        <div className="d-flex align-items-center justify-content-between mb-2" style={{ fontSize: '13px' }}>
+                        <div className="d-flex align-items-center justify-content-between mb-2" style={{ fontSize: '15px' }}>
                             <span className="fw-bold text-dark"><i className="fa-solid fa-map-pin text-primary me-1"></i>{destinationName}</span>
                             <span className="badge bg-light text-secondary border text-2xs">{categoryName}</span>
                         </div>
@@ -166,7 +166,7 @@ export default function PackageCard({ pkg, onSaveChange, initialSaved = false })
                                     <span className="text-2xs text-primary text-uppercase" style={{ fontWeight: 500 }}>
                                         <i className="fa-solid fa-hand-holding-dollar me-1"></i> Agent Commission
                                     </span>
-                                    <span className="badge bg-primary text-white px-2 py-0.5" style={{ fontSize: '11px', backgroundColor: '#0066cc', fontWeight: 500 }}>
+                                    <span className="badge bg-primary text-white px-2 py-0.5" style={{ fontSize: '15px', backgroundColor: '#0066cc', fontWeight: 500 }}>
                                         ₹{commissionPerPax.toLocaleString('en-IN')} / pax
                                     </span>
                                 </div>
@@ -181,12 +181,12 @@ export default function PackageCard({ pkg, onSaveChange, initialSaved = false })
                     {/* Footer Price & Action */}
                     <div className="d-flex align-items-end justify-content-between pt-2.5 border-top mt-2">
                         <div>
-                            <span className="text-muted text-3xs d-block" style={{ fontSize: '11px', lineHeight: '14px' }}>
+                            <span className="text-muted text-3xs d-block" style={{ fontSize: '15px', lineHeight: '14px' }}>
                                 {isAgent ? 'B2B Net Rate' : 'Starting From'}
                             </span>
                             <div className="d-flex align-items-baseline gap-2">
                                 {mrpText && !isAgent && (
-                                    <span className="text-muted text-decoration-line-through text-nowrap" style={{ fontSize: '13px' }}>
+                                    <span className="text-muted text-decoration-line-through text-nowrap" style={{ fontSize: '15px' }}>
                                         {mrpText}
                                     </span>
                                 )}

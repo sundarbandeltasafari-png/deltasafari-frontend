@@ -224,7 +224,7 @@ function ForgetPasswordContent() {
               {step === 2 && "Enter OTP & Reset Password"}
               {step === 3 && "Password Reset Complete"}
             </h5>
-            <small className="text-muted" style={{ fontSize: "13px" }}>
+            <small className="text-muted" style={{ fontSize: "15px" }}>
               {step === 1 && "Enter your email or 10-digit WhatsApp number to receive a reset OTP"}
               {step === 2 && `OTP verification code sent to your ${channel === 'whatsapp' ? 'WhatsApp number' : 'email'} (${email})`}
               {step === 3 && "You can now log in with your new password"}
@@ -235,7 +235,7 @@ function ForgetPasswordContent() {
           {serverError && (
             <div className="alert alert-danger d-flex align-items-center gap-2 p-2.5 rounded-3 mb-3 text-xs border border-danger-subtle shadow-xs">
               <i className="bi bi-exclamation-triangle-fill text-danger fs-6 flex-shrink-0"></i>
-              <div className="fw-semibold text-danger-emphasis" style={{ fontSize: "12.5px" }}>{serverError}</div>
+              <div className="fw-semibold text-danger-emphasis" style={{ fontSize: "15px" }}>{serverError}</div>
             </div>
           )}
 
@@ -243,7 +243,7 @@ function ForgetPasswordContent() {
           {successMsg && step === 2 && (
             <div className="alert alert-success d-flex align-items-center gap-2 p-2.5 rounded-3 mb-3 text-xs border border-success-subtle shadow-xs">
               <i className={channel === 'whatsapp' ? "bi bi-whatsapp text-success fs-6 flex-shrink-0" : "bi bi-check-circle-fill text-success fs-6 flex-shrink-0"}></i>
-              <div className="fw-semibold text-success-emphasis" style={{ fontSize: "12.5px" }}>{successMsg}</div>
+              <div className="fw-semibold text-success-emphasis" style={{ fontSize: "15px" }}>{successMsg}</div>
             </div>
           )}
 
@@ -290,7 +290,7 @@ function ForgetPasswordContent() {
               <div className="text-center mt-3 mb-2">
                 <Link
                   href="/login"
-                  style={{ cursor: "pointer", color: "#ef6614", fontWeight: "600", fontSize: "13px", textDecoration: "none" }}
+                  style={{ cursor: "pointer", color: "#ef6614", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}
                   className="d-inline-flex align-items-center gap-1"
                 >
                   <i className="fa-solid fa-arrow-left me-1"></i> Back to Sign In
@@ -305,14 +305,14 @@ function ForgetPasswordContent() {
               {/* OTP Field with Email edit & Resend */}
               <div className="mb-3">
                 <div className="d-flex justify-content-between align-items-center mb-1">
-                  <label className="text-muted small fw-bold" style={{ fontSize: "12px" }}>
+                  <label className="text-muted small fw-bold" style={{ fontSize: "15px" }}>
                     6-DIGIT OTP CODE
                   </label>
                   <button
                     type="button"
                     className="btn btn-link p-0 text-decoration-none"
                     onClick={() => setStep(1)}
-                    style={{ color: "#ef6614", fontSize: "12px", fontWeight: "600" }}
+                    style={{ color: "#ef6614", fontSize: "15px", fontWeight: "600" }}
                   >
                     Change Email / WhatsApp
                   </button>
@@ -332,11 +332,11 @@ function ForgetPasswordContent() {
                 />
                 
                 <div className="d-flex justify-content-between align-items-center mt-2">
-                  <span className="text-muted" style={{ fontSize: "12px" }}>
+                  <span className="text-muted" style={{ fontSize: "15px" }}>
                     Didn&apos;t receive the {channel === "whatsapp" ? "WhatsApp" : "email"} OTP?
                   </span>
                   {timer > 0 ? (
-                    <span className="badge bg-light text-muted border py-1 px-2" style={{ fontSize: "11px" }}>
+                    <span className="badge bg-light text-muted border py-1 px-2" style={{ fontSize: "15px" }}>
                       Resend in {timer}s
                     </span>
                   ) : (
@@ -345,7 +345,7 @@ function ForgetPasswordContent() {
                       className="btn btn-link p-0 text-decoration-none"
                       onClick={handleResendOtp}
                       disabled={resending}
-                      style={{ color: "#ef6614", fontSize: "12px", fontWeight: "700" }}
+                      style={{ color: "#ef6614", fontSize: "15px", fontWeight: "700" }}
                     >
                       {resending ? "Sending..." : "Resend OTP"}
                     </button>
@@ -355,7 +355,7 @@ function ForgetPasswordContent() {
 
               {/* New Password */}
               <div className="col-md-12 mb-3 position-relative">
-                <label className="text-muted small fw-bold mb-1" style={{ fontSize: "12px" }}>
+                <label className="text-muted small fw-bold mb-1" style={{ fontSize: "15px" }}>
                   NEW PASSWORD
                 </label>
                 <input
@@ -378,7 +378,7 @@ function ForgetPasswordContent() {
 
               {/* Confirm New Password */}
               <div className="col-md-12 mb-4 position-relative">
-                <label className="text-muted small fw-bold mb-1" style={{ fontSize: "12px" }}>
+                <label className="text-muted small fw-bold mb-1" style={{ fontSize: "15px" }}>
                   CONFIRM NEW PASSWORD
                 </label>
                 <input
@@ -422,7 +422,7 @@ function ForgetPasswordContent() {
                   type="button"
                   onClick={() => setStep(1)}
                   className="btn btn-link p-0 text-muted text-decoration-none"
-                  style={{ fontSize: "13px", fontWeight: "600" }}
+                  style={{ fontSize: "15px", fontWeight: "600" }}
                 >
                   <i className="fa-solid fa-arrow-left me-1"></i> Back to Email Step
                 </button>
@@ -443,7 +443,7 @@ function ForgetPasswordContent() {
               </div>
 
               <h5 className="fw-bold text-dark mb-2" style={{ fontSize: "18px" }}>Password Reset Successful!</h5>
-              <p className="text-muted small mb-4" style={{ fontSize: "13px", lineHeight: "1.5" }}>
+              <p className="text-muted small mb-4" style={{ fontSize: "15px", lineHeight: "1.5" }}>
                 Your account password has been updated securely. You can now sign in with your new password.
               </p>
 

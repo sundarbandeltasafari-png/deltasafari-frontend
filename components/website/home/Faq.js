@@ -29,7 +29,7 @@ function Faq({ faqs, faqText = "Find quick answers to common questions about our
     const list = (faqs && faqs.length > 0) ? faqs : defaultFaqs;
 
     return (
-        <div className="home4-faq-section py-5 bg-white border-top">
+        <div className="home4-faq-section py-5 bg-white border-0">
             <div className="container">
                 <div className="row justify-content-start mb-4 wow animate fadeInDown" data-wow-delay="200ms" data-wow-duration="1500ms" style={{ visibility: 'visible', animationDuration: '1500ms', animationDelay: '200ms' }}>
                     <div className="col-xl-6 col-lg-8">
@@ -46,27 +46,27 @@ function Faq({ faqs, faqText = "Find quick answers to common questions about our
                                 {list.map((faq, index) => {
                                     const itemId = faq.id || index;
                                     return (
-                                        <div key={itemId} className="accordion-item border rounded-3 mb-2 overflow-hidden shadow-2xs" style={{ borderColor: '#eef2f6' }}>
+                                        <div key={itemId} className="accordion-item border-0 rounded-3 mb-2 overflow-hidden shadow-2xs">
                                             <h5 className="accordion-header" id={"flush-heading_" + itemId}>
                                                 <button 
-                                                    className="accordion-button collapsed text-dark text-sm py-3 px-4" 
+                                                    className="accordion-button collapsed text-dark py-3 px-4 border-0" 
                                                     type="button" 
                                                     data-bs-toggle="collapse" 
                                                     data-bs-target={"#flush-collapse_" + itemId} 
                                                     aria-expanded="false" 
                                                     aria-controls={"flush-collapse_" + itemId}
-                                                    style={{ fontFamily: "'Poppins', sans-serif", fontSize: '15px' }}
+                                                    style={{ fontFamily: "'Poppins', sans-serif", fontSize: '18px' }}
                                                 >
                                                     {faq.question}
                                                 </button>
                                             </h5>
                                             <div 
                                                 id={"flush-collapse_" + itemId} 
-                                                className="accordion-collapse collapse" 
+                                                className="accordion-collapse collapse border-0" 
                                                 aria-labelledby={"flush-heading_" + itemId} 
                                                 data-bs-parent="#packageFaqAccordion"
                                             >
-                                                <div className="accordion-body text-secondary text-xs px-4 py-3" style={{ lineHeight: '1.6', fontSize: '14px', color: '#4b5563' }}>
+                                                <div className="accordion-body text-secondary text-xs px-4 py-3 border-0" style={{ lineHeight: '1.6', fontSize: '15px', color: '#4b5563' }}>
                                                     {faq.answer}
                                                 </div>
                                             </div>

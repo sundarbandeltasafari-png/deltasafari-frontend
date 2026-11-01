@@ -13,8 +13,8 @@ function ReferalCalculator() {
             </div>
             
             <div className="d-flex align-items-center justify-content-between mb-2">
-                <span className="text-muted" style={{ fontSize: '14px' }}>Number of Friends Referred:</span>
-                <span className="badge rounded-pill px-3 py-1" style={{ backgroundColor: '#eff6ff', color: '#0066cc', fontSize: '14px', fontWeight: 500 }}>
+                <span className="text-muted" style={{ fontSize: '15px' }}>Number of Friends Referred:</span>
+                <span className="badge rounded-pill px-3 py-1" style={{ backgroundColor: '#eff6ff', color: '#0066cc', fontSize: '15px', fontWeight: 500 }}>
                     {range} Friends
                 </span>
             </div>
@@ -32,7 +32,7 @@ function ReferalCalculator() {
             <div className="row g-3">
                 <div className="col-12 col-sm-6">
                     <div className="p-3 rounded-3 text-center border" style={{ backgroundColor: '#eff6ff', borderColor: '#bfdbfe' }}>
-                        <span className="text-muted d-block text-uppercase" style={{ fontSize: '11px', letterSpacing: '0.5px' }}>
+                        <span className="text-muted d-block text-uppercase" style={{ fontSize: '15px', letterSpacing: '0.5px' }}>
                             Est. Total Wallet Commission
                         </span>
                         <div className="mt-1" style={{ fontSize: '24px', fontWeight: 700, color: '#0066cc' }}>
@@ -42,7 +42,7 @@ function ReferalCalculator() {
                 </div>
                 <div className="col-12 col-sm-6">
                     <div className="p-3 rounded-3 text-center border" style={{ backgroundColor: '#f8fafc', borderColor: '#e2e8f0' }}>
-                        <span className="text-muted d-block text-uppercase" style={{ fontSize: '11px', letterSpacing: '0.5px' }}>
+                        <span className="text-muted d-block text-uppercase" style={{ fontSize: '15px', letterSpacing: '0.5px' }}>
                             Avg. Commission / Tour
                         </span>
                         <div className="mt-1" style={{ fontSize: '24px', fontWeight: 700, color: '#0f172a' }}>

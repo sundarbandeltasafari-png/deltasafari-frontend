@@ -41,25 +41,26 @@ export default function CorporateFaq() {
           <div className="col-lg-7">
             <div className="accordion ds-accordion" id="corporateFaq">
               {FAQS.map((f, i) => (
-                <div className="accordion-item" key={f.q}>
+                <div className="accordion-item border-0" key={f.q}>
                   <h2 className="accordion-header">
                     <button
-                      className={`accordion-button ${i !== 0 ? "collapsed" : ""}`}
+                      className={`accordion-button border-0 ${i !== 0 ? "collapsed" : ""}`}
                       type="button"
                       data-bs-toggle="collapse"
                       data-bs-target={`#faq-${i}`}
                       aria-expanded={i === 0 ? "true" : "false"}
                       aria-controls={`faq-${i}`}
+                      style={{ fontSize: "18px" }}
                     >
                       {f.q}
                     </button>
                   </h2>
                   <div
                     id={`faq-${i}`}
-                    className={`accordion-collapse collapse ${i === 0 ? "show" : ""}`}
+                    className={`accordion-collapse collapse border-0 ${i === 0 ? "show" : ""}`}
                     data-bs-parent="#corporateFaq"
                   >
-                    <div className="accordion-body">{f.a}</div>
+                    <div className="accordion-body border-0">{f.a}</div>
                   </div>
                 </div>
               ))}

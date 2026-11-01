@@ -183,7 +183,7 @@ export default function ReferralPage() {
                   boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)'
                 }}
               >
-                <div className="badge rounded-pill mb-3" style={{ backgroundColor: 'rgba(56, 189, 248, 0.2)', color: '#7dd3fc', fontSize: '11px', fontWeight: 500 }}>
+                <div className="badge rounded-pill mb-3" style={{ backgroundColor: 'rgba(56, 189, 248, 0.2)', color: '#7dd3fc', fontSize: '15px', fontWeight: 500 }}>
                   <i className="fa-solid fa-bolt me-1"></i> Instant Wallet Payout
                 </div>
                 
@@ -263,13 +263,13 @@ export default function ReferralPage() {
         <div className="container py-3">
           
           <div className="text-center mb-5">
-            <span className="badge rounded-pill px-3 py-1.5 mb-2" style={{ backgroundColor: '#e0f2fe', color: '#0066cc', fontSize: '12px', fontWeight: 500 }}>
+            <span className="badge rounded-pill px-3 py-1.5 mb-2" style={{ backgroundColor: '#e0f2fe', color: '#0066cc', fontSize: '15px', fontWeight: 500 }}>
               Step by Step
             </span>
             <h2 className="fw-bold text-dark mt-1 mb-2" style={{ fontSize: '28px' }}>
               How Does The Referral Program Work?
             </h2>
-            <p className="text-muted mx-auto mb-0" style={{ maxWidth: '600px', fontSize: '14px', lineHeight: '1.6' }}>
+            <p className="text-muted mx-auto mb-0" style={{ maxWidth: '600px', fontSize: '15px', lineHeight: '1.6' }}>
               Start earning package commissions in 4 simple and automated steps.
             </p>
           </div>
@@ -297,13 +297,13 @@ export default function ReferralPage() {
         <div className="container py-3">
           
           <div className="text-center mb-5">
-            <span className="badge rounded-pill px-3 py-1.5 mb-2" style={{ backgroundColor: '#eff6ff', color: '#0066cc', fontSize: '12px', fontWeight: 500 }}>
+            <span className="badge rounded-pill px-3 py-1.5 mb-2" style={{ backgroundColor: '#eff6ff', color: '#0066cc', fontSize: '15px', fontWeight: 500 }}>
               Why Join Delta Safari
             </span>
             <h2 className="fw-bold text-dark mt-1 mb-2" style={{ fontSize: '28px' }}>
               Highlights Of Our Referral Program
             </h2>
-            <p className="text-muted mx-auto mb-0" style={{ maxWidth: '600px', fontSize: '14px', lineHeight: '1.6' }}>
+            <p className="text-muted mx-auto mb-0" style={{ maxWidth: '600px', fontSize: '15px', lineHeight: '1.6' }}>
               Transparent, automated, per-package referral commissions designed for every traveler.
             </p>
           </div>
@@ -319,7 +319,7 @@ export default function ReferralPage() {
                     <i className={item.icon}></i>
                   </div>
                   <h4 className="text-dark mb-2" style={{ fontSize: '16px' }}>{item.title}</h4>
-                  <p className="text-muted m-0" style={{ fontSize: '13.5px', lineHeight: '1.6' }}>
+                  <p className="text-muted m-0" style={{ fontSize: '15px', lineHeight: '1.6' }}>
                     {item.desc}
                   </p>
                 </div>
@@ -338,19 +338,19 @@ export default function ReferralPage() {
             
             {/* Left Header Info */}
             <div className="col-lg-4">
-              <span className="badge rounded-pill px-3 py-1.5 mb-2" style={{ backgroundColor: '#eff6ff', color: '#0066cc', fontSize: '12px', fontWeight: 500 }}>
+              <span className="badge rounded-pill px-3 py-1.5 mb-2" style={{ backgroundColor: '#eff6ff', color: '#0066cc', fontSize: '15px', fontWeight: 500 }}>
                 Got Questions?
               </span>
               <h2 className="fw-bold text-dark mt-1 mb-3" style={{ fontSize: '28px' }}>
                 Frequently Asked Questions
               </h2>
-              <p className="text-muted mb-4" style={{ fontSize: '14px', lineHeight: '1.6' }}>
+              <p className="text-muted mb-4" style={{ fontSize: '15px', lineHeight: '1.6' }}>
                 Everything you need to know about referring friends, tracking bookings, and withdrawing your earnings.
               </p>
               <Link
                 href="/contact"
                 className="btn btn-outline-primary rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2"
-                style={{ fontSize: '14px', fontWeight: 500, borderColor: '#0066cc', color: '#0066cc' }}
+                style={{ fontSize: '15px', fontWeight: 500, borderColor: '#0066cc', color: '#0066cc' }}
               >
                 <i className="fa-solid fa-headset"></i> Contact Support
               </Link>
@@ -360,27 +360,27 @@ export default function ReferralPage() {
             <div className="col-lg-8">
               <div className="accordion" id="referralFaqAccordion">
                 {faqs.map((faq, idx) => (
-                  <div key={faq.id} className="accordion-item border rounded-3 p-1 bg-white shadow-sm mb-3" style={{ borderColor: '#eef2f6' }}>
+                  <div key={faq.id} className="accordion-item border-0 rounded-3 p-1 bg-white shadow-sm mb-3">
                     <h3 className="accordion-header" id={`heading-${faq.id}`}>
                       <button
-                        className={`accordion-button ${idx !== 0 ? 'collapsed' : ''} bg-transparent text-dark shadow-none`}
+                        className={`accordion-button ${idx !== 0 ? 'collapsed' : ''} bg-transparent text-dark shadow-none border-0`}
                         type="button"
                         data-bs-toggle="collapse"
                         data-bs-target={`#collapse-${faq.id}`}
                         aria-expanded={idx === 0 ? 'true' : 'false'}
                         aria-controls={`collapse-${faq.id}`}
-                        style={{ fontSize: '15px' }}
+                        style={{ fontSize: '18px' }}
                       >
                         {faq.question}
                       </button>
                     </h3>
                     <div
                       id={`collapse-${faq.id}`}
-                      className={`accordion-collapse collapse ${idx === 0 ? 'show' : ''}`}
+                      className={`accordion-collapse collapse border-0 ${idx === 0 ? 'show' : ''}`}
                       aria-labelledby={`heading-${faq.id}`}
                       data-bs-parent="#referralFaqAccordion"
                     >
-                      <div className="accordion-body text-muted pt-0" style={{ fontSize: '13.5px', lineHeight: '1.65' }}>
+                      <div className="accordion-body text-muted pt-0 border-0" style={{ fontSize: '15px', lineHeight: '1.65' }}>
                         {faq.answer}
                       </div>
                     </div>
@@ -399,7 +399,7 @@ export default function ReferralPage() {
         <div className="container">
           <div className="referral-cta-box text-center text-white">
             <div className="mx-auto" style={{ maxWidth: '680px' }}>
-              <span className="badge bg-white bg-opacity-10 text-white rounded-pill px-3 py-1 mb-3" style={{ fontSize: '12px', fontWeight: 500 }}>
+              <span className="badge bg-white bg-opacity-10 text-white rounded-pill px-3 py-1 mb-3" style={{ fontSize: '15px', fontWeight: 500 }}>
                 Start Earning Today
               </span>
               <h2 className="fw-bold text-white mb-3" style={{ fontSize: '32px' }}>

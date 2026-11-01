@@ -376,7 +376,7 @@ export default function AboutPage() {
                             <i className={`bi ${deal.icon} text-danger fs-6`}></i>
                             <span className="fw-bold text-dark small">{deal.title}</span>
                           </div>
-                          <p className="small text-muted mb-0" style={{ fontSize: '0.8rem' }}>{deal.desc}</p>
+                          <p className="small text-muted mb-0" style={{ fontSize: '15px' }}>{deal.desc}</p>
                         </div>
                       </div>
                     ))}

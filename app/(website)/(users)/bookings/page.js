@@ -82,7 +82,7 @@ export default function BookingsPage() {
                             <p className="mb-0">No booking records found.</p>
                         </div>
                     ) : (
-                        <table className="table table-hover align-middle mb-0" style={{ fontSize: "14px" }}>
+                        <table className="table table-hover align-middle mb-0" style={{ fontSize: "15px" }}>
                             <thead className="table-light">
                                 <tr>
                                     <th>Booking ID</th>
@@ -216,7 +216,7 @@ export default function BookingsPage() {
                             )}
                         </div>
 
-                        <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '12px' }}>
+                        <h6 className="fw-bold text-dark text-uppercase mb-2 pt-2 border-top" style={{ fontSize: '15px' }}>
                             Registered Travelers ({safeParseTravelers(selectedBooking.travelers).length || selectedBooking.total_travelers || 1})
                         </h6>
                         <div className="table-responsive mb-3">

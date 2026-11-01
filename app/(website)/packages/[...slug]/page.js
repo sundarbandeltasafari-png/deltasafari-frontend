@@ -450,7 +450,7 @@ export default function TravelPackageListPage() {
                   <tr>
                     <td className="fw-bold text-secondary small">Route & Cities</td>
                     {comparedPackages.map(pkg => (
-                      <td key={pkg.id} className="text-center fw-bold text-primary" style={{ fontSize: '13px', fontWeight: 700 }}>
+                      <td key={pkg.id} className="text-center fw-bold text-primary" style={{ fontSize: '15px', fontWeight: 700 }}>
                         {pkg.from_destination_name ? `${pkg.from_destination_name} ➔ ` : ''}
                         {pkg.to_destination_name || 'Destination'}
                       </td>
@@ -529,7 +529,7 @@ export default function TravelPackageListPage() {
 
       <div className="container px-3 px-md-5 my-4">
         {/* INTERACTIVE CATEGORY & FILTER BAR */}
-        <div className="card border-0 shadow-xs px-3 py-2 bg-white rounded-4 mb-3 position-relative" style={{ zIndex: 500, overflow: 'visible' }} ref={filterBarRef}>
+        <div className="card border-0 px-3 py-2 bg-white rounded-4 mb-3 position-relative" style={{ zIndex: 500, overflow: 'visible', boxShadow: 'none' }} ref={filterBarRef}>
           <div className="d-flex align-items-center justify-content-between gap-2">
 
             {/* Single-row horizontal scrolling container for filter pills */}
@@ -543,7 +543,7 @@ export default function TravelPackageListPage() {
               >
                 <i className="fa-solid fa-arrow-down-up me-1"></i>
                 Sort By: <span className="fw-semibold ms-1">{sortBy === 'Default' ? 'Default' : sortBy === 'PriceLowHigh' ? 'Price: Low to High' : 'Price: High to Low'}</span>
-                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '10px' }}></i>
+                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '15px' }}></i>
               </button>
 
               {/* Package Type Pill */}
@@ -554,7 +554,7 @@ export default function TravelPackageListPage() {
               >
                 <i className="fa-solid fa-filter me-1"></i>
                 Type: <span className="fw-semibold ms-1">{selectedPackageType}</span>
-                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '10px' }}></i>
+                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '15px' }}></i>
               </button>
 
               {/* Budget Pill */}
@@ -565,7 +565,7 @@ export default function TravelPackageListPage() {
               >
                 <i className="fa-solid fa-indian-rupee-sign me-1"></i>
                 Budget: <span className="fw-semibold ms-1">₹{minPrice.toLocaleString('en-IN')} - ₹{maxPrice.toLocaleString('en-IN')}</span>
-                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '10px' }}></i>
+                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '15px' }}></i>
               </button>
 
               {/* Duration Pill */}
@@ -576,7 +576,7 @@ export default function TravelPackageListPage() {
               >
                 <i className="fa-solid fa-clock me-1"></i>
                 Duration: <span className="fw-semibold ms-1">{durationFilter === 'All' ? 'All' : `${durationFilter} Days`}</span>
-                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '10px' }}></i>
+                <i className="fa-solid fa-chevron-down ms-1" style={{ fontSize: '15px' }}></i>
               </button>
 
               {/* Reset Filters Pill */}
@@ -684,12 +684,12 @@ export default function TravelPackageListPage() {
 
         {/* LOADING SKELETON */}
         {loading ? (
-          <div className="text-center py-5 card border-0 shadow-sm bg-white rounded-4 align-items-center">
+          <div className="text-center py-5 card border-0 bg-white rounded-4 align-items-center" style={{ boxShadow: 'none' }}>
             <div className="spinner-border text-primary my-4" role="status"></div>
             <p className="text-muted text-sm">Searching holiday departures...</p>
           </div>
         ) : displayedPackages.length === 0 ? (
-          <div className="card text-center p-5 border-0 shadow-sm bg-white rounded-4">
+          <div className="card text-center p-5 border-0 bg-white rounded-4" style={{ boxShadow: 'none' }}>
             <i className="bi bi-search text-muted display-6"></i>
             <h5 className="fw-bold mt-3 mb-1">No Matching Packages</h5>
             <p className="text-muted text-xs max-w-sm mx-auto">Try relaxing your price filters or filtration selectors.</p>
@@ -760,7 +760,7 @@ export default function TravelPackageListPage() {
                           </h3>
                         </Link>
 
-                        <div className="text-primary fw-bold mb-2" style={{ fontSize: '14px', fontWeight: 700 }}>
+                        <div className="text-primary fw-bold mb-2" style={{ fontSize: '15px', fontWeight: 700 }}>
                           <i className="fa-solid fa-location-dot text-danger me-1"></i>
                           {pkg.from_destination_name ? `${pkg.from_destination_name} ` : ''}
                           {pkg.to_destination_name && `➔ ${pkg.to_destination_name}`}
@@ -845,72 +845,18 @@ export default function TravelPackageListPage() {
           </div>
         )}
 
-        {/* DESTINATION TRAVEL INSIGHTS & FAQS */}
-        <div className="card border-0 shadow-sm bg-white rounded-4 p-4 mt-5">
-          <div className="d-flex align-items-center gap-2 mb-3">
-            <span className="badge bg-primary bg-opacity-10 text-primary p-2 rounded-circle">
-              <i className="fa-solid fa-compass fs-5"></i>
-            </span>
-            <div>
-              <h4 className="fw-bold text-dark h6 mb-0" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                Traveler&apos;s Guide &amp; Destination Insights
-              </h4>
-              <small className="text-muted text-xs">Everything you need to know before booking your tour package.</small>
-            </div>
-          </div>
-
-          <div className="row g-3">
-            <div className="col-md-6">
-              <div className="p-3 bg-light rounded-3 border h-100">
-                <h6 className="fw-bold text-dark text-xs mb-1 d-flex align-items-center gap-1.5">
-                  <i className="fa-solid fa-calendar-days text-danger"></i> Best Time to Visit &amp; Weather
-                </h6>
-                <p className="text-secondary text-xs mb-0" style={{ lineHeight: '1.6' }}>
-                  October through March offers pleasant weather, clear boat safari cruising, and maximum tiger &amp; bird sighting probabilities.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-6">
-              <div className="p-3 bg-light rounded-3 border h-100">
-                <h6 className="fw-bold text-dark text-xs mb-1 d-flex align-items-center gap-1.5">
-                  <i className="fa-solid fa-shield-halved text-success"></i> 100% Safety &amp; Certified Guides
-                </h6>
-                <p className="text-secondary text-xs mb-0" style={{ lineHeight: '1.6' }}>
-                  All packages include licensed forest department naturalists, GPS-tracked boats, and life jackets for every guest.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-6">
-              <div className="p-3 bg-light rounded-3 border h-100">
-                <h6 className="fw-bold text-dark text-xs mb-1 d-flex align-items-center gap-1.5">
-                  <i className="fa-solid fa-sliders text-primary"></i> Customizable Itineraries
-                </h6>
-                <p className="text-secondary text-xs mb-0" style={{ lineHeight: '1.6' }}>
-                  Want extra nights, private resort upgrades, or specialized meal plans? Click <strong>Customise</strong> on any card to tailor your plan!
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-6">
-              <div className="p-3 bg-light rounded-3 border h-100">
-                <h6 className="fw-bold text-dark text-xs mb-1 d-flex align-items-center gap-1.5">
-                  <i className="fa-solid fa-tags text-warning"></i> Best Price &amp; Flexible Booking
-                </h6>
-                <p className="text-secondary text-xs mb-0" style={{ lineHeight: '1.6' }}>
-                  Direct operator rates with zero hidden charges. Flexible date changes and instant query response within 1 hour.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* SUNDARBAN & DESTINATION TOURIST GUIDE SECTION */}
         <TouristGuideSection destinationInfo={destinationInfo} cityInfo={cityInfo} />
 
         {/* HOW WE ARE DIFFERENT FROM OTHERS SECTION */}
-        <section className="different-section-card p-4 p-md-5 my-5 bg-white border rounded-4 shadow-sm">
+        <section
+          className="different-section-card p-4 p-md-5 my-5 rounded-4"
+          style={{
+            border: 'none',
+            background: 'transparent',
+            boxShadow: 'none'
+          }}
+        >
           <div className="text-center mb-4">
             <span className="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1.5 rounded-pill text-xs mb-2 d-inline-block">
               <i className="fa-solid fa-gem text-warning me-1.5"></i> Why Delta Safari
@@ -926,7 +872,7 @@ export default function TravelPackageListPage() {
           <div className="row g-4 align-items-stretch">
             {/* Left Feature Column */}
             <div className="col-lg-4 col-md-6 d-flex flex-column gap-3">
-              <div className="different-feature-card h-100 shadow-2xs">
+              <div className="different-feature-card h-100">
                 <div className="different-feature-icon">
                   <i className="fa-solid fa-ship"></i>
                 </div>
@@ -936,7 +882,7 @@ export default function TravelPackageListPage() {
                 </p>
               </div>
 
-              <div className="different-feature-card h-100 shadow-2xs">
+              <div className="different-feature-card h-100">
                 <div className="different-feature-icon">
                   <i className="fa-solid fa-tree"></i>
                 </div>
@@ -949,7 +895,7 @@ export default function TravelPackageListPage() {
 
             {/* Middle Feature Column */}
             <div className="col-lg-4 col-md-6 d-flex flex-column gap-3">
-              <div className="different-feature-card h-100 shadow-2xs">
+              <div className="different-feature-card h-100">
                 <div className="different-feature-icon">
                   <i className="fa-solid fa-utensils"></i>
                 </div>
@@ -959,7 +905,7 @@ export default function TravelPackageListPage() {
                 </p>
               </div>
 
-              <div className="different-feature-card h-100 shadow-2xs">
+              <div className="different-feature-card h-100">
                 <div className="different-feature-icon">
                   <i className="fa-solid fa-shield-halved"></i>
                 </div>
@@ -972,7 +918,7 @@ export default function TravelPackageListPage() {
 
             {/* Right Banner / Quality Guarantee Column */}
             <div className="col-lg-4 col-md-12">
-              <div className="different-banner-wrap h-100 position-relative overflow-hidden rounded-4 shadow-sm" style={{ minHeight: '260px' }}>
+              <div className="different-banner-wrap h-100 position-relative overflow-hidden rounded-4" style={{ minHeight: '260px', boxShadow: 'none' }}>
                 <img
                   src={`${process.env.NEXT_PUBLIC_PUBLIC_URL || ''}assets/img/innerpages/sundarban-different-banner.jpg`}
                   alt="Delta Safari Excellence"

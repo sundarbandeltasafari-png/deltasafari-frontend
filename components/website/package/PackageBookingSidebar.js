@@ -353,7 +353,7 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
           >
             {isAgent ? (
               <>
-                <span className="badge bg-warning text-dark text-uppercase px-2.5 py-1 fw-bold rounded-pill mb-2" style={{ fontSize: '10px' }}>
+                <span className="badge bg-warning text-dark text-uppercase px-2.5 py-1 fw-bold rounded-pill mb-2" style={{ fontSize: '15px' }}>
                   <i className="fa-solid fa-user-shield me-1"></i> Certified Agent B2B Rate
                 </span>
                 <span className="text-uppercase text-xs text-light opacity-75 fw-bold d-block mb-1">Agent Net Rate</span>
@@ -369,7 +369,7 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
                   <span className="text-white text-2xs fw-bold">
                     <i className="fa-solid fa-gift text-warning me-1"></i> Your Commission:
                   </span>
-                  <span className="badge bg-warning text-dark fw-bold px-2 py-0.5" style={{ fontSize: '12px' }}>
+                  <span className="badge bg-warning text-dark fw-bold px-2 py-0.5" style={{ fontSize: '15px' }}>
                     ₹{Math.max(0, (packageDetails.base_price || 0) - (packageDetails.agent_actual_price || packageDetails.actual_price || 0)).toLocaleString('en-IN')} / pax
                   </span>
                 </div>
@@ -401,7 +401,7 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
               {/* PACKAGE INCLUDES ICON MATRIX & ROUTE DETAILS */}
               <div>
                 <small className="text-2xs text-uppercase text-muted fw-bold d-block mb-2">Package Includes:</small>
-                <div className="d-flex justify-content-between text-center text-muted border-top border-bottom py-2.5 mb-2.5" style={{ fontSize: '11px' }}>
+                <div className="d-flex justify-content-between text-center text-muted border-top border-bottom py-2.5 mb-2.5" style={{ fontSize: '15px' }}>
                   <div><i className="fa-solid fa-hotel fs-5 text-primary d-block mb-1"></i>Hotel</div>
                   <div><i className="fa-solid fa-camera fs-5 text-primary d-block mb-1"></i>Sightseeing</div>
                   <div><i className="fa-solid fa-bus fs-5 text-primary d-block mb-1"></i>Transfer</div>
@@ -534,11 +534,11 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
               ></button>
 
               <div className="d-flex align-items-center gap-2 mb-1.5">
-                <span className="badge bg-danger-subtle text-danger fw-extrabold px-2.5 py-1 rounded-pill" style={{ fontSize: '11px' }}>
+                <span className="badge bg-danger-subtle text-danger fw-extrabold px-2.5 py-1 rounded-pill" style={{ fontSize: '15px' }}>
                   <i className="bi bi-clock-history me-1"></i>
                   {packageDetails.duration_days} Days / {packageDetails.duration_nights || Math.max(1, packageDetails.duration_days - 1)} Nights
                 </span>
-                <span className="badge bg-primary-subtle text-primary fw-bold px-2.5 py-1 rounded-pill" style={{ fontSize: '11px' }}>
+                <span className="badge bg-primary-subtle text-primary fw-bold px-2.5 py-1 rounded-pill" style={{ fontSize: '15px' }}>
                   <i className="bi bi-geo-alt-fill me-1"></i>
                   {packageDetails.from_destination_name || 'Kolkata'} ➔ {packageDetails.to_destination_name || 'Sundarban'}
                 </span>
@@ -696,7 +696,7 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
                   <div className="d-flex flex-column gap-2.5">
                     <div className="d-flex align-items-center justify-content-between pt-1">
                       <div className="d-flex align-items-center gap-2">
-                        <div className="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger" style={{ width: '26px', height: '26px', fontSize: '13px' }}>
+                        <div className="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger" style={{ width: '26px', height: '26px', fontSize: '15px' }}>
                           <i className="bi bi-person-lines-fill"></i>
                         </div>
                         <h6 className="fw-bold text-dark mb-0 text-xs text-uppercase tracking-wider">

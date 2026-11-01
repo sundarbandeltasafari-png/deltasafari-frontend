@@ -101,7 +101,7 @@ export default function SavedTourPage() {
                                 <i className="fa-solid fa-heart text-danger me-2"></i>
                                 Saved Travel Packages
                             </h4>
-                            <span className="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1.5 fw-bold" style={{ fontSize: '13px' }}>
+                            <span className="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1.5 fw-bold" style={{ fontSize: '15px' }}>
                                 {savedPackages.length} {savedPackages.length === 1 ? 'Package' : 'Packages'}
                             </span>
                         </div>

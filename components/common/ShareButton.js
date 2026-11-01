@@ -70,7 +70,7 @@ export default function ShareButton({ title, text, url, className, style, wrappe
             transform: 'translateX(-50%)',
             background: '#0A132C',
             color: '#fff',
-            fontSize: '12px',
+            fontSize: '15px',
             padding: '4px 8px',
             borderRadius: '4px',
             whiteSpace: 'nowrap',

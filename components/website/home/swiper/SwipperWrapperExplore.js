@@ -72,10 +72,10 @@ function SwipperWrapperExplore({ packageType }) {
                                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                 />
                             </div>
-                            <h5 className="text-dark mb-1 mt-1 text-truncate w-100" style={{ fontSize: '14px', lineHeight: '1.3' }}>
+                            <h5 className="text-dark mb-1 mt-1 text-truncate w-100" style={{ fontSize: '15px', lineHeight: '1.3' }}>
                                 {pkgType?.name}
                             </h5>
-                            <span className="text-primary d-inline-flex align-items-center gap-1" style={{ fontSize: '11px', color: '#0066cc' }}>
+                            <span className="text-primary d-inline-flex align-items-center gap-1" style={{ fontSize: '15px', color: '#0066cc' }}>
                                 Explore ➔
                             </span>
                         </Link>

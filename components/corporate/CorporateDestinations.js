@@ -113,7 +113,7 @@ export default function CorporateDestinations({ onRequestCall }) {
                 >
                   <span 
                     className="badge bg-white text-dark rounded-pill align-self-start shadow-sm"
-                    style={{ fontSize: '11px', padding: '6px 12px', fontWeight: 500 }}
+                    style={{ fontSize: '15px', padding: '6px 12px', fontWeight: 500 }}
                   >
                     {item.tag}
                   </span>
@@ -123,9 +123,9 @@ export default function CorporateDestinations({ onRequestCall }) {
                     </h4>
                     <span 
                       className="d-inline-flex align-items-center gap-1.5"
-                      style={{ fontSize: '12px', fontWeight: 500, color: '#93c5fd' }}
+                      style={{ fontSize: '15px', fontWeight: 500, color: '#93c5fd' }}
                     >
-                      Request Call <i className="fa-solid fa-chevron-right" style={{ fontSize: '10px' }}></i>
+                      Request Call <i className="fa-solid fa-chevron-right" style={{ fontSize: '15px' }}></i>
                     </span>
                   </div>
                 </div>

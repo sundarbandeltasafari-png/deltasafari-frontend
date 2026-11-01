@@ -127,38 +127,35 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
     <div className="sundarban-guide-container my-5 font-sans" id="tour-guide-section">
       
       {/* =========================================================================
-          SECTION 1: TWO-COLUMN TOUR GUIDE & HOW TO REACH (Light Logo Blue Theme)
+          SECTION 1: SINGLE-COLUMN TOUR GUIDE & HOW TO REACH (Scrollable UI, No Image)
           ========================================================================= */}
-      <section className="about_bg p-4 p-md-5 rounded-4 shadow-sm bg-white border mb-5">
-        <div className="row g-4 g-lg-5 align-items-start">
+      <section
+        className="about_bg p-4 p-md-5 rounded-4 bg-white mb-5 destination-about-card"
+        style={{
+          border: 'none',
+          background: '#ffffff',
+          boxShadow: 'none'
+        }}
+      >
+        <div
+          className="destination-about-scroll-box"
+          style={{
+            height: '280px',
+            maxHeight: '280px',
+            overflowY: 'auto',
+            paddingRight: '22px'
+          }}
+        >
+          <div className="row g-4 align-items-start m-0">
 
-          {/* LEFT COLUMN: HERO BANNER, GREAT HOLIDAYS, HOW TO MAKE TOUR COMFORTABLE & ROADMAP */}
-          <div className="col-lg-6">
-            <div className="about_left_wrap">
-              {/* Header Hero Image */}
-              <div className="mb-4 rounded-4 overflow-hidden shadow-sm position-relative" style={{ height: '240px' }}>
-                <img 
-                  src={bannerImageSrc} 
-                  alt={`${entityName} Tour Guide Banner`} 
-                  className="w-100 h-100 object-fit-cover transition-all hover-scale"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/assets/img/innerpages/universal-tour-guide-banner.jpg';
-                  }}
-                />
-                <div className="position-absolute bottom-0 start-0 end-0 p-3 bg-gradient-to-t from-dark to-transparent text-white">
-                  <span className="badge bg-primary text-white fw-bold px-2.5 py-1 rounded-pill text-2xs mb-1" style={{ background: 'linear-gradient(135deg, #0066cc 0%, #0088ee 100%)' }}>
-                    <i className="fa-solid fa-award me-1"></i> Since 2005
-                  </span>
-                  <h4 className="fw-bold mb-0 text-white text-sm">Direct Operator &amp; Forest Safari Experts</h4>
-                </div>
-              </div>
-
-              {/* Great Holidays Narrative */}
-              <h2 className="fw-extrabold text-dark h4 mb-2 d-flex align-items-center gap-2">
-                <span style={{ color: '#0066cc' }}><i className="fa-solid fa-compass"></i></span>
-                <span style={{ color: '#0f172a' }}>GREAT HOLIDAYS</span>
-              </h2>
+            {/* GREAT HOLIDAYS, HOW TO MAKE TOUR COMFORTABLE & ROADMAP */}
+            <div className="col-12 px-0">
+              <div className="about_left_wrap">
+                {/* Great Holidays Narrative */}
+                <h2 className="fw-extrabold text-dark h4 mb-2 d-flex align-items-center gap-2">
+                  <span style={{ color: '#0066cc' }}><i className="fa-solid fa-compass"></i></span>
+                  <span style={{ color: '#0f172a' }}>GREAT HOLIDAYS</span>
+                </h2>
 
               <p className="text-muted text-xs mb-3" style={{ lineHeight: '1.8' }}>
                 {overviewDesc}
@@ -181,10 +178,10 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
 
                 <div className="d-flex flex-column gap-3">
                   {waysToReach.map((way, idx) => (
-                    <div key={idx} className="roadmap-way-card p-3 rounded-3 shadow-2xs transition-all hover-lift position-relative">
+                    <div key={idx} className="roadmap-way-card p-3 rounded-3 transition-all hover-lift position-relative">
                       <div className="d-flex align-items-center justify-content-between mb-1.5">
                         <h4 className="h6 fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                          <span className="badge rounded-circle p-1" style={{ width: '22px', height: '22px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', background: '#0066cc', color: '#ffffff' }}>
+                          <span className="badge rounded-circle p-1" style={{ width: '22px', height: '22px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', background: '#0066cc', color: '#ffffff' }}>
                             {idx + 1}
                           </span>
                           <span>{way.title}</span>
@@ -205,16 +202,24 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: TOUR GUIDE, THINGS TO KNOW, BULLET POINTS & IMPORTANT LINKS */}
-          <div className="col-lg-6">
-            <div className="about_content p-3 p-md-4 rounded-4 bg-white border shadow-2xs h-100" style={{ borderColor: '#dbeafe' }}>
+          {/* TOUR GUIDE, THINGS TO KNOW, BULLET POINTS & IMPORTANT LINKS */}
+          <div className="col-12 px-0">
+            <div
+              className="about_content p-0 rounded-4 h-100"
+              style={{
+                borderColor: '#dbeafe',
+                boxShadow: 'none',
+                border: 'none',
+                background: 'transparent'
+              }}
+            >
               
               <div className="border-bottom pb-3 mb-3" style={{ borderColor: '#e0f2fe' }}>
                 <span className="badge fw-bold px-2.5 py-1 rounded-pill text-2xs mb-1.5 d-inline-block" style={{ background: '#e0f2fe', color: '#0066cc', border: '1px solid #bae6fd' }}>
                   <i className="fa-solid fa-circle-check me-1"></i> Verified Travel Advice
                 </span>
                 <h2 className="h4 fw-extrabold text-dark mb-1">{guideTitle}</h2>
-                <h3 className="h6 text-muted fw-semibold mb-0" style={{ fontSize: '0.85rem' }}>
+                <h3 className="h6 text-muted fw-semibold mb-0" style={{ fontSize: '15px' }}>
                   {guideSubtitle}
                 </h3>
               </div>
@@ -224,13 +229,13 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
                 {guidePoints.map((pt, idx) => (
                   <li key={idx} className="d-flex align-items-start gap-2.5">
                     <div 
-                      className="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center mt-0.5 shadow-xs"
-                      style={{ width: '28px', height: '28px', background: '#e0f2fe', color: '#0066cc', fontSize: '12px', border: '1px solid #bae6fd' }}
+                      className="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center mt-0.5"
+                      style={{ width: '28px', height: '28px', background: '#e0f2fe', color: '#0066cc', fontSize: '15px', border: '1px solid #bae6fd' }}
                     >
                       <i className={pt.icon || "fa-solid fa-check"}></i>
                     </div>
                     <div className="flex-grow-1">
-                      <h4 className="h6 fw-bold text-dark mb-0.5 d-inline-block" style={{ fontSize: '0.88rem' }}>
+                      <h4 className="h6 fw-bold text-dark mb-0.5 d-inline-block" style={{ fontSize: '15px' }}>
                         {pt.title}
                       </h4>
                       <span className="text-muted text-2xs ms-1" style={{ lineHeight: '1.65' }}>
@@ -243,7 +248,7 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
 
               {/* IMPORTANT INFORMATION TAGS & LINKS */}
               <div className="p-3 rounded-3 border mb-4" style={{ background: '#f0f7ff', borderColor: '#bae6fd' }}>
-                <h3 className="h6 fw-bold mb-2" style={{ fontSize: '0.85rem', color: '#0066cc' }}>
+                <h3 className="h6 fw-bold mb-2" style={{ fontSize: '15px', color: '#0066cc' }}>
                   <i className="fa-solid fa-info-circle me-1"></i> Click Here To Get Other Some Important Information:
                 </h3>
                 <p className="mb-0 text-2xs text-muted" style={{ lineHeight: '1.8' }}>
@@ -261,7 +266,7 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
               <div>
                 <Link 
                   href="/contact" 
-                  className="btn btn-logo-blue px-4 py-2.5 rounded-pill fw-bold text-white shadow-sm hover-lift text-xs text-uppercase tracking-wider d-inline-flex align-items-center gap-2"
+                  className="btn btn-logo-blue px-4 py-2.5 rounded-pill fw-bold text-white hover-lift text-xs text-uppercase tracking-wider d-inline-flex align-items-center gap-2"
                 >
                   <i className="fa-solid fa-circle-question"></i>
                   <span>Know More About {entityName}</span>
@@ -271,13 +276,21 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
             </div>
           </div>
 
+          </div>
         </div>
       </section>
 
       {/* =========================================================================
           SECTION 2: BEST SERVICES & FACILITIES GRID (Light Logo Blue Theme)
           ========================================================================= */}
-      <section className="amazing-tours text-center p-4 p-md-5 rounded-4 shadow-sm bg-white border mb-4" style={{ borderColor: '#dbeafe' }}>
+      <section
+        className="amazing-tours text-center p-4 p-md-5 rounded-4 mb-4"
+        style={{
+          border: 'none',
+          background: 'transparent',
+          boxShadow: 'none'
+        }}
+      >
         <div className="mb-4">
           <span className="badge fw-bold px-3 py-1 rounded-pill text-2xs mb-1.5 d-inline-block" style={{ background: '#e0f2fe', color: '#0066cc', border: '1px solid #bae6fd' }}>
             <i className="fa-solid fa-shield-heart me-1"></i> Top Hospitality
@@ -289,10 +302,10 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
         <div className="row g-3 g-md-4">
           {servicesList.map((svc, idx) => (
             <div key={idx} className="col-6 col-md-3">
-              <div className="service-matrix-card p-3.5 rounded-4 border h-100 text-center transition-all hover-lift shadow-2xs">
+              <div className="service-matrix-card p-3.5 rounded-4 border h-100 text-center transition-all hover-lift">
                 {/* Circular Icon Holder */}
                 <div 
-                  className="service-matrix-icon mx-auto rounded-circle d-flex align-items-center justify-content-center mb-2.5 shadow-sm"
+                  className="service-matrix-icon mx-auto rounded-circle d-flex align-items-center justify-content-center mb-2.5"
                   style={{ width: '48px', height: '48px', background: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)', color: '#0066cc', fontSize: '1.25rem', border: '1px solid #bae6fd' }}
                 >
                   <i className={svc.icon || "fa-solid fa-check"}></i>
@@ -312,11 +325,11 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
       {/* =========================================================================
           SECTION 3: 24X7 EXPERT NATURALIST ASSISTANCE STRIP (Logo Blue Gradient)
           ========================================================================= */}
-      <div className="assistance-banner p-4 p-md-5 rounded-4 text-white shadow-sm position-relative overflow-hidden">
+      <div className="assistance-banner p-4 p-md-5 rounded-4 text-white position-relative overflow-hidden">
         <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 text-start">
           <div className="d-flex align-items-center gap-3">
             <div 
-              className="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center shadow-md text-white"
+              className="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center text-white"
               style={{ width: '50px', height: '50px', background: 'rgba(255, 255, 255, 0.2)', backdropFilter: 'blur(10px)', fontSize: '1.35rem' }}
             >
               <i className="fa-solid fa-headset"></i>
@@ -330,10 +343,10 @@ export default function TouristGuideSection({ destinationInfo, cityInfo }) {
             </div>
           </div>
           <div className="d-flex align-items-center gap-2 flex-shrink-0">
-            <Link href="/contact" className="btn btn-light text-primary px-4 py-2.5 rounded-pill fw-bold text-nowrap shadow-sm hover-lift text-xs">
+            <Link href="/contact" className="btn btn-light text-primary px-4 py-2.5 rounded-pill fw-bold text-nowrap hover-lift text-xs">
               <i className="fa-solid fa-phone me-1.5"></i> Talk to Expert
             </Link>
-            <Link href="/contact" className="btn btn-outline-light px-3.5 py-2.5 rounded-pill fw-bold text-nowrap shadow-sm hover-lift text-xs bg-white text-dark">
+            <Link href="/contact" className="btn btn-outline-light px-3.5 py-2.5 rounded-pill fw-bold text-nowrap hover-lift text-xs bg-white text-dark">
               <i className="fa-brands fa-whatsapp text-success me-1"></i> WhatsApp
             </Link>
           </div>

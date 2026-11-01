@@ -117,7 +117,7 @@ export default function WithdrawPage() {
                         <p className="text-muted small mb-0">Direct IMPS / NEFT / UPI settlement in INR (₹) to your registered bank account</p>
                     </div>
                     <div className="p-2.5 bg-primary-subtle border border-primary-subtle rounded-3 text-end">
-                        <small className="text-muted d-block" style={{ fontSize: '11px' }}>Available Balance</small>
+                        <small className="text-muted d-block" style={{ fontSize: '15px' }}>Available Balance</small>
                         <strong className="text-primary fs-5">₹{walletBalance.toLocaleString('en-IN')}</strong>
                     </div>
                 </div>
@@ -125,7 +125,7 @@ export default function WithdrawPage() {
                 <div className="row g-4">
                     {/* Withdrawal Form */}
                     <div className="col-md-6 border-end-md">
-                        <h6 className="fw-bold text-primary text-uppercase mb-3" style={{ fontSize: '12px' }}>
+                        <h6 className="fw-bold text-primary text-uppercase mb-3" style={{ fontSize: '15px' }}>
                             1. Enter Payout Amount (₹)
                         </h6>
                         <form onSubmit={handleWithdraw}>
@@ -178,7 +178,7 @@ export default function WithdrawPage() {
 
                     {/* Bank Details Management */}
                     <div className="col-md-6">
-                        <h6 className="fw-bold text-primary text-uppercase mb-3" style={{ fontSize: '12px' }}>
+                        <h6 className="fw-bold text-primary text-uppercase mb-3" style={{ fontSize: '15px' }}>
                             2. Manage Indian Bank & UPI Details
                         </h6>
                         <form onSubmit={handleSaveBank}>

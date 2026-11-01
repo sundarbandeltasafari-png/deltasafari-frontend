@@ -150,14 +150,14 @@ function ChoicePill({ label, selected, onClick }) {
       }`}
       style={{
         cursor: "pointer",
-        fontSize: "13px",
+        fontSize: "15px",
         fontWeight: selected ? "600" : "500",
         backgroundColor: selected ? "#ff5c41" : "#ffffff",
         borderColor: selected ? "#ff5c41" : "#cbd5e1",
         color: selected ? "#ffffff" : "#334155"
       }}
     >
-      <i className={`fa-solid ${selected ? "fa-circle-check text-white" : "fa-circle text-muted"}`} style={{ fontSize: "12px" }} />
+      <i className={`fa-solid ${selected ? "fa-circle-check text-white" : "fa-circle text-muted"}`} style={{ fontSize: "15px" }} />
       <span>{label}</span>
     </div>
   );
@@ -373,7 +373,7 @@ export default function CustomPackageWizardForm({ isModal = false, onClose = nul
             <i className="fa-solid fa-check fs-2" />
           </div>
           <h4 className="fw-bold mb-2 text-dark">Custom Package Enquiry Received!</h4>
-          <p className="ds-lead mx-auto mb-3 text-secondary" style={{ maxWidth: 500, fontSize: '14px' }}>
+          <p className="ds-lead mx-auto mb-3 text-secondary" style={{ maxWidth: 500, fontSize: '15px' }}>
             Thank you <strong>{form.fullName}</strong>! Your custom package request for <strong>{form.destination}</strong> ({totalTravelersCount} Travelers, {form.durationDays} Days) has been received.
           </p>
 
@@ -446,7 +446,7 @@ export default function CustomPackageWizardForm({ isModal = false, onClose = nul
                     ? "bg-success text-white opacity-90"
                     : "bg-white bg-opacity-20 text-white opacity-50"
                 }`}
-                style={{ width: 28, height: 28, fontSize: '11px', cursor: isDone ? 'pointer' : 'default' }}
+                style={{ width: 28, height: 28, fontSize: '15px', cursor: isDone ? 'pointer' : 'default' }}
                 title={s.label}
               >
                 {isDone ? <i className="fa-solid fa-check" /> : <i className={s.icon} />}
@@ -484,7 +484,7 @@ export default function CustomPackageWizardForm({ isModal = false, onClose = nul
                             ? "bg-success text-white"
                             : "bg-white bg-opacity-10 text-white opacity-50"
                         }`}
-                        style={{ width: 36, height: 36, minWidth: 36, fontSize: '13px' }}
+                        style={{ width: 36, height: 36, minWidth: 36, fontSize: '15px' }}
                       >
                         {isDone ? <i className="fa-solid fa-check" /> : <i className={s.icon} />}
                       </div>

@@ -34,7 +34,7 @@ function PackageCard({ pkg }) {
                     <h5 className="text-white m-0 text-truncate fw-bold" style={{ fontSize: '18px', fontWeight: 700 }}>
                         {pkg?.name}
                     </h5>
-                    <span className="text-white-50" style={{ fontSize: '12px' }}>
+                    <span className="text-white-50" style={{ fontSize: '15px' }}>
                         {pkg?.showing_text || pkg?.show_text || 'Explore Packages ➔'}
                     </span>
                 </div>

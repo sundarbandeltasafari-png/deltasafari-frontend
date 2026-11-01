@@ -169,7 +169,7 @@ function Filter() {
                             style={{ zIndex: 1050, maxHeight: '420px', overflowY: 'auto', borderColor: '#e2e8f0' }}
                         >
                             {loading ? (
-                                <div className="p-3 text-center text-muted" style={{ fontSize: '13px' }}>
+                                <div className="p-3 text-center text-muted" style={{ fontSize: '15px' }}>
                                     <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
                                     Searching destinations & packages...
                                 </div>
@@ -178,7 +178,7 @@ function Filter() {
                                     {/* Grouped: Cities & Destinations */}
                                     {citiesAndDestinations.length > 0 && (
                                         <div className="mb-2">
-                                            <div className="px-3 py-1 text-muted" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                            <div className="px-3 py-1 text-muted" style={{ fontSize: '15px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                 Destinations & Cities
                                             </div>
                                             {citiesAndDestinations.map((item) => (
@@ -202,14 +202,14 @@ function Filter() {
                                                             <h6 className="mb-0 text-dark text-truncate fw-bold" style={{ fontSize: '15px', fontWeight: 700, lineHeight: '1.3' }}>
                                                                 {item.name || item.title}
                                                             </h6>
-                                                            <span className="text-muted text-capitalize" style={{ fontSize: '11px' }}>
+                                                            <span className="text-muted text-capitalize" style={{ fontSize: '15px' }}>
                                                                 {item.type === 'zone' ? 'Destination Zone' : 'City'}
                                                             </span>
                                                         </div>
                                                     </div>
                                                     <span
                                                         className="badge rounded-pill border px-2 py-1 flex-shrink-0 ms-2 text-capitalize"
-                                                        style={{ fontSize: '10px', backgroundColor: '#f1f5f9', color: '#475569', borderColor: '#cbd5e1' }}
+                                                        style={{ fontSize: '15px', backgroundColor: '#f1f5f9', color: '#475569', borderColor: '#cbd5e1' }}
                                                     >
                                                         {item.type}
                                                     </span>
@@ -221,7 +221,7 @@ function Filter() {
                                     {/* Grouped: Packages */}
                                     {packagesList.length > 0 && (
                                         <div className="mb-2">
-                                            <div className="px-3 py-1 text-muted" style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                            <div className="px-3 py-1 text-muted" style={{ fontSize: '15px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                 Holiday Packages
                                             </div>
                                             {packagesList.map((pkg) => (
@@ -242,17 +242,17 @@ function Filter() {
                                                             onError={(e) => { e.target.src = '/assets/images/noimage.jpg'; }}
                                                         />
                                                         <div className="text-truncate">
-                                                            <h6 className="mb-0 text-dark text-truncate" style={{ fontSize: '14px', lineHeight: '1.3' }}>
+                                                            <h6 className="mb-0 text-dark text-truncate" style={{ fontSize: '15px', lineHeight: '1.3' }}>
                                                                 {pkg.title || pkg.name}
                                                             </h6>
-                                                            <span className="text-muted text-capitalize" style={{ fontSize: '11px' }}>
+                                                            <span className="text-muted text-capitalize" style={{ fontSize: '15px' }}>
                                                                 {pkg.package_type_name || 'Holiday Package'}
                                                             </span>
                                                         </div>
                                                     </div>
                                                     <span
                                                         className="badge rounded-pill border px-2 py-1 flex-shrink-0 ms-2 text-capitalize"
-                                                        style={{ fontSize: '10px', backgroundColor: '#eff6ff', color: '#0066cc', borderColor: '#bfdbfe' }}
+                                                        style={{ fontSize: '15px', backgroundColor: '#eff6ff', color: '#0066cc', borderColor: '#bfdbfe' }}
                                                     >
                                                         Package
                                                     </span>
@@ -281,15 +281,15 @@ function Filter() {
                                                         onError={(e) => { e.target.src = '/assets/images/noimage.jpg'; }}
                                                     />
                                                     <div className="text-truncate">
-                                                        <h6 className="mb-0 text-dark text-truncate" style={{ fontSize: '14px', lineHeight: '1.3' }}>
+                                                        <h6 className="mb-0 text-dark text-truncate" style={{ fontSize: '15px', lineHeight: '1.3' }}>
                                                             {item.name || item.title}
                                                         </h6>
-                                                        <span className="text-muted text-capitalize" style={{ fontSize: '11px' }}>
+                                                        <span className="text-muted text-capitalize" style={{ fontSize: '15px' }}>
                                                             {item.type}
                                                         </span>
                                                     </div>
                                                 </div>
-                                                <span className="badge bg-light text-dark border text-capitalize" style={{ fontSize: '10px' }}>{item.type}</span>
+                                                <span className="badge bg-light text-dark border text-capitalize" style={{ fontSize: '15px' }}>{item.type}</span>
                                             </div>
                                         ))
                                     )}
@@ -297,13 +297,13 @@ function Filter() {
                                     <div
                                         onClick={handleSearch}
                                         className="p-2 text-center text-primary border-top bg-light cursor-pointer rounded-bottom-3"
-                                        style={{ cursor: 'pointer', fontSize: '13px' }}
+                                        style={{ cursor: 'pointer', fontSize: '15px' }}
                                     >
                                         See all results for "{searchText}" ➔
                                     </div>
                                 </div>
                             ) : (
-                                <div className="p-3 text-center text-muted" style={{ fontSize: '13px' }}>
+                                <div className="p-3 text-center text-muted" style={{ fontSize: '15px' }}>
                                     No destinations or packages found for "{searchText}"
                                 </div>
                             )}

@@ -296,12 +296,12 @@ async function page() {
                 <div className="accordion accordion-flush" id="accordionFlushExample">
                   {
                     faqs && faqs.length > 0 && faqs?.map((faq, index) => {
-                      return <div key={index} className="accordion-item wow animate fadeInDown" data-wow-delay="800ms" data-wow-duration="1500ms" style={{ visibility: 'visible', animationDuration: '1500ms', animationDelay: '800ms' }}>
+                      return <div key={index} className="accordion-item border-0 wow animate fadeInDown" data-wow-delay="800ms" data-wow-duration="1500ms" style={{ visibility: 'visible', animationDuration: '1500ms', animationDelay: '800ms' }}>
                         <h5 className="accordion-header" id={"flush-headingFour_" + faq?.id}>
-                          <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={"#flush-collapseFour_" + faq?.id} aria-expanded="false" aria-controls={"flush-collapseFour_" + faq?.id}>{faq?.question}</button>
+                          <button className="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target={"#flush-collapseFour_" + faq?.id} aria-expanded="false" aria-controls={"flush-collapseFour_" + faq?.id} style={{ fontSize: '18px' }}>{faq?.question}</button>
                         </h5>
-                        <div id={"flush-collapseFour_" + faq?.id} className="accordion-collapse collapse" aria-labelledby={"flush-headingFour_" + faq?.id} data-bs-parent="#accordionFlushExample">
-                          <div className="accordion-body">
+                        <div id={"flush-collapseFour_" + faq?.id} className="accordion-collapse collapse border-0" aria-labelledby={"flush-headingFour_" + faq?.id} data-bs-parent="#accordionFlushExample">
+                          <div className="accordion-body border-0">
                             {faq?.answer}
                           </div>
                         </div>

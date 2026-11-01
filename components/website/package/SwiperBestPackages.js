@@ -64,7 +64,7 @@ export default function SwiperBestPackages({ packagesList }) {
                                 </Link>
 
                                 {/* Location Badge (Top Start) */}
-                                <span className="position-absolute top-0 start-0 m-2 bg-dark bg-opacity-75 text-white px-2.5 py-1 rounded-3 d-flex align-items-center gap-1 shadow-xs fw-bold" style={{ zIndex: 10, fontWeight: 700, fontSize: '12px' }}>
+                                <span className="position-absolute top-0 start-0 m-2 bg-dark bg-opacity-75 text-white px-2.5 py-1 rounded-3 d-flex align-items-center gap-1 shadow-xs fw-bold" style={{ zIndex: 10, fontWeight: 700, fontSize: '15px' }}>
                                     <i className="fa-solid fa-location-dot text-danger me-0.5"></i>
                                     {destinationName}
                                 </span>
@@ -88,25 +88,20 @@ export default function SwiperBestPackages({ packagesList }) {
                             {/* Body & Details */}
                             <div className="card-body p-3 d-flex flex-column justify-content-between">
                                 <div>
-                                    <h3 className="h6 mb-1 text-dark text-truncate-2" style={{ minHeight: '38px', lineHeight: '1.35', fontFamily: "'Poppins', sans-serif", fontSize: '14px' }}>
+                                    <h3 className="h6 mb-1 text-dark text-truncate-2" style={{ minHeight: '38px', lineHeight: '1.35', fontFamily: "'Poppins', sans-serif", fontSize: '15px' }}>
                                         <Link href={detailsUrl} className="text-dark text-decoration-none hover-text-primary">
                                             {pkg.title}
                                         </Link>
                                     </h3>
-
-                                    <div className="d-flex align-items-center justify-content-between mb-2" style={{ fontSize: '12px' }}>
-                                        <span className="fw-bold text-dark"><i className="fa-solid fa-map-pin text-primary me-1"></i>{destinationName}</span>
-                                        <span className="badge bg-light text-secondary border text-3xs">{categoryName}</span>
-                                    </div>
                                 </div>
 
                                 {/* Footer Price & Action */}
                                 <div className="d-flex align-items-end justify-content-between pt-2 border-top mt-2">
                                     <div>
-                                        <span className="text-muted text-3xs d-block" style={{ fontSize: '10px', lineHeight: '12px' }}>Starting From</span>
+                                        <span className="text-muted text-3xs d-block" style={{ fontSize: '15px', lineHeight: '12px' }}>Starting From</span>
                                         <div className="d-flex align-items-baseline gap-1.5 flex-wrap">
                                             {mrpText && (
-                                                <span className="text-muted text-decoration-line-through text-nowrap" style={{ fontSize: '12px' }}>
+                                                <span className="text-muted text-decoration-line-through text-nowrap" style={{ fontSize: '15px' }}>
                                                     {mrpText}
                                                 </span>
                                             )}
