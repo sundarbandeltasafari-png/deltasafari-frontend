@@ -21,6 +21,8 @@ import React from 'react'
 import './package.css'
 import { fetchPageSeo } from '@/libs/seoHelper';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
   return await fetchPageSeo('package', '/package', {
     title: 'Explore All Tour Packages & Holiday Trips | Delta Safari',
@@ -74,6 +76,16 @@ async function page() {
         }
     }
 
+    const sortPackagesByOrder = (list) => {
+        if (!Array.isArray(list)) return [];
+        const getOrder = (pkg) => {
+            const val = Number(pkg?.sort_order);
+            return Number.isFinite(val) && val > 0 ? val : 999999;
+        };
+        return [...list].sort((a, b) => (getOrder(a) - getOrder(b)) || ((Number(b.id) || 0) - (Number(a.id) || 0)));
+    };
+    packagesList = sortPackagesByOrder(packagesList);
+
     return (
         <>
             <HomeBanner />
@@ -91,7 +103,7 @@ async function page() {
                     {/* Desktop View: Multi-column Grid */}
                     <div className="d-none d-md-flex row g-4">
                         {packagesList && packagesList.length > 0 ? (
-                            packagesList.slice(0, 6).map((pkg, index) => {
+                            packagesList.map((pkg, index) => {
                                 const imgUrl = pkg.path
                                     ? `${process.env.NEXT_PUBLIC_SERVER_URL}${pkg.path.replace(/\\/g, '/')}`
                                     : '/assets/images/noimage.jpg';
@@ -101,7 +113,7 @@ async function page() {
                                     : `${pkg.duration_days || 1} Days`;
                                 
                                 const actualPrice = pkg.actual_price ? Number(pkg.actual_price) : null;
-                                const mrpPrice = pkg.mrp_price ? Number(pkg.mrp_price) : (actualPrice ? Math.round(actualPrice * 1.25) : null);
+                                const mrpPrice = pkg.base_price ? Number(pkg.base_price) : (pkg.mrp_price ? Number(pkg.mrp_price) : null);
                                 const priceText = actualPrice ? `₹${actualPrice.toLocaleString('en-IN')}` : null;
                                 const mrpText = mrpPrice && mrpPrice > (actualPrice || 0) ? `₹${mrpPrice.toLocaleString('en-IN')}` : null;
                                 const discountPercent = (mrpPrice && actualPrice && mrpPrice > actualPrice) 
@@ -187,7 +199,7 @@ async function page() {
 
                     {/* Mobile View: Swiper Carousel */}
                     <div className="d-block d-md-none">
-                        <SwiperBestPackages packagesList={packagesList.slice(0, 6)} />
+                        <SwiperBestPackages packagesList={packagesList} />
                     </div>
                 </div>
             </div>

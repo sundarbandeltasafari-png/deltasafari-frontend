@@ -1,8 +1,31 @@
 import React from 'react'
+import axios from 'axios'
 import SwiperWraperTesimonial from './swiper/SwiperWraperTesimonial'
+import { getSiteSettingsUrl } from '@/routes/settingsRoute'
 
-function Testimonial() {
-    const googleReviewLink = "https://www.google.com/search?sca_esv=daf998d8db52a0ce&rlz=1C1VDKB_enIN1113IN1113&sxsrf=APpeQntp-t_yMMgAImxLsS2tuHfHW1MNeg:1785735587595&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_-FV_l4Qf9ZlDtQv7uS0PbVZ5NTsRwV5rY_L9DBfXAG2MtfNLX3REBrkwGzb_rg9tZSQq3v8SBGRNGhLBeRyKMsFVqOf&q=Delta+Safari+Reviews&sa=X&ved=2ahUKEwiC4_G634OWAxUljeEIHd_dI_QQ0bkNegQINxAH&biw=1536&bih=730&dpr=1.25";
+async function Testimonial() {
+    let googleReviewLink = '';
+    try {
+        const res = await axios.get(getSiteSettingsUrl, { timeout: 4000 });
+        const siteData = Array.isArray(res?.data?.siteSettings)
+            ? res.data.siteSettings[0]
+            : (res?.data?.siteSettings || res?.data?.settings || null);
+        const candidate = String(siteData?.google_business_profile_url || '').trim();
+        if (candidate && !candidate.includes('google.com/search')) {
+            googleReviewLink = candidate;
+        }
+    } catch (e) {}
+
+    if (!googleReviewLink) {
+        try {
+            const baseUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3002/').replace(/\/+$/, '');
+            const sunRes = await axios.get(`${baseUrl}/sundarban/settings`, { timeout: 4000 });
+            const candidate = String(sunRes?.data?.settings?.google_business_profile_url || '').trim();
+            if (candidate && !candidate.includes('google.com/search')) {
+                googleReviewLink = candidate;
+            }
+        } catch (e) {}
+    }
 
     const testimonialData = [
         {
@@ -60,7 +83,7 @@ function Testimonial() {
         {
             "id": 5,
             "title": "Hardworking & Reliable Service",
-            "description": "Before starting his own travel business, he worked as an employee at Sundarban Bubai Travels. When he left to start his own venture, I initially had some doubts about whether he would be able to organize tours professionally. However, after referring several guests to him, I received excellent feedback from all of them regarding his service, planning, and hospitality.\n\nDuring his time at our organization, he played a major role in organizing many successful trips. Based on my experience, he is hardworking, reliable, and capable of managing tours smoothly. I would confidently recommend his services to anyone looking for a well-organized and memorable travel experience.",
+            "description": "Before starting his own travel business, he worked as an employee at Sandip Halder. When he left to start his own venture, I initially had some doubts about whether he would be able to organize tours professionally. However, after referring several guests to him, I received excellent feedback from all of them regarding his service, planning, and hospitality.\n\nDuring his time at our organization, he played a major role in organizing many successful trips. Based on my experience, he is hardworking, reliable, and capable of managing tours smoothly. I would confidently recommend his services to anyone looking for a well-organized and memorable travel experience.",
             "rating": 5,
             "date": "05 May 2026",
             "googleReviewUrl": googleReviewLink,
@@ -98,25 +121,27 @@ function Testimonial() {
                                     dreams!</p>
                             </div>
                         </div>
-                        <div className="col-xl-6 col-lg-4 d-flex justify-content-lg-end mt-3 mt-lg-0">
-                            <a 
-                                href={googleReviewLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-sm"
-                                style={{ 
-                                    textDecoration: 'none', 
-                                    fontWeight: '600', 
-                                    backgroundColor: '#ffffff', 
-                                    border: '1px solid #2196f3', 
-                                    color: '#2196f3',
-                                    transition: 'all 0.2s ease-in-out'
-                                }}
-                            >
-                                <img src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google" style={{ width: '20px', height: '20px' }} />
-                                <span>View Google Reviews</span>
-                            </a>
-                        </div>
+                        {googleReviewLink && (
+                            <div className="col-xl-6 col-lg-4 d-flex justify-content-lg-end mt-3 mt-lg-0">
+                                <a 
+                                    href={googleReviewLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-sm"
+                                    style={{ 
+                                        textDecoration: 'none', 
+                                        fontWeight: '600', 
+                                        backgroundColor: '#ffffff', 
+                                        border: '1px solid #2196f3', 
+                                        color: '#2196f3',
+                                        transition: 'all 0.2s ease-in-out'
+                                    }}
+                                >
+                                    <img src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google" style={{ width: '20px', height: '20px' }} />
+                                    <span>View Google Reviews</span>
+                                </a>
+                            </div>
+                        )}
                     </div>
                     <div className="row mb-40">
                         <div className="col-lg-12">

@@ -321,10 +321,17 @@ export default function TravelPackageListPage() {
       result = result.filter(pkg => pkg.package_type_name?.toLowerCase().includes('group') || pkg.package_type === 1);
     }
 
+    const getSortOrder = (pkg) => {
+      const val = Number(pkg?.sort_order);
+      return Number.isFinite(val) && val > 0 ? val : 999999;
+    };
+
     if (sortBy === 'PriceLowHigh') {
-      result.sort((a, b) => (a.actual_price || 0) - (b.actual_price || 0));
+      result.sort((a, b) => ((a.actual_price || 0) - (b.actual_price || 0)) || (getSortOrder(a) - getSortOrder(b)));
     } else if (sortBy === 'PriceHighLow') {
-      result.sort((a, b) => (b.actual_price || 0) - (a.actual_price || 0));
+      result.sort((a, b) => ((b.actual_price || 0) - (a.actual_price || 0)) || (getSortOrder(a) - getSortOrder(b)));
+    } else {
+      result.sort((a, b) => (getSortOrder(a) - getSortOrder(b)) || ((Number(b.id) || 0) - (Number(a.id) || 0)));
     }
 
     return result;

@@ -1,6 +1,10 @@
 import Faq from '@/components/website/home/Faq'
 import React from 'react'
+import Link from 'next/link'
 import { fetchPageSeo } from '@/libs/seoHelper';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata() {
   return await fetchPageSeo('hotel', '/hotel', {
@@ -10,7 +14,43 @@ export async function generateMetadata() {
   });
 }
 
-function page() {
+async function fetchPartnerHotels() {
+  const serverBase = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3002/').replace(/\/+$/, '');
+  try {
+    const res = await fetch(`${serverBase}/service/getHotels`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.hotels) ? data.hotels : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+async function page() {
+    const partnerHotels = await fetchPartnerHotels();
+    const serverBase = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3002/').replace(/\/+$/, '');
+    const resolveHotelImage = (hotel) => {
+        const resolveOne = (raw) => {
+            if (!raw || typeof raw !== 'string') return null;
+            const norm = raw.trim().replace(/\\/g, '/');
+            if (!norm) return null;
+            if (norm.startsWith('http://') || norm.startsWith('https://')) return norm;
+            if (norm.startsWith('/assets/')) return norm;
+            return `${serverBase}/${norm.replace(/^\/+/, '')}`;
+        };
+        const gallery = Array.isArray(hotel?.images) ? hotel.images.filter(Boolean) : [];
+        const mainRaw = typeof hotel?.main_image === 'string' ? hotel.main_image.trim().replace(/\\/g, '/') : '';
+        const isPlaceholder = !mainRaw || mainRaw.replace(/^\/+/, '').startsWith('assets/img/innerpages/hotel-dt-gallery');
+        if (!isPlaceholder) {
+            const r = resolveOne(mainRaw);
+            if (r) return r;
+        }
+        if (gallery.length > 0) {
+            const g = resolveOne(gallery[0]);
+            if (g) return g;
+        }
+        return resolveOne(mainRaw) || '/assets/img/innerpages/hotel-dt-gallery-img1.jpg';
+    };
     const hotelChain = [
         {
             "name": "Amritara",
@@ -470,6 +510,55 @@ function page() {
             </div>
             <div className="destination-dt-travel-season-section mb-100 mt-5" style={{ top: "100px", position: "relative" }} id="scroll-section">
                 <div className="container">
+                    {partnerHotels.length > 0 && (
+                        <div className="mb-5">
+                            <h2 className='mt-4 mb-3'>Featured Partner Hotels &amp; Eco Resorts</h2>
+                            <div className="row g-4">
+                                {partnerHotels.map((hotel) => (
+                                    <div key={hotel.id} className="col-12 col-md-6 col-lg-4">
+                                        <div className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                            <Link href={`/hotel/${hotel.slug || hotel.id}`} className="d-block position-relative" style={{ height: '210px', backgroundColor: '#f1f5f9' }}>
+                                                <img
+                                                    src={resolveHotelImage(hotel)}
+                                                    alt={hotel.name}
+                                                    className="w-100 h-100 object-fit-cover"
+                                                />
+                                                <span className="badge bg-warning text-dark fw-bold position-absolute top-0 start-0 m-3 rounded-pill px-3 py-1">
+                                                    ★ {hotel.star_rating || 4} Star
+                                                </span>
+                                                <span className="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-3 rounded-pill px-3 py-1">
+                                                    {hotel.hotel_type || 'Resort'}
+                                                </span>
+                                            </Link>
+                                            <div className="card-body d-flex flex-column justify-content-between">
+                                                <div>
+                                                    <h5 className="fw-bold text-dark mb-1">
+                                                        <Link href={`/hotel/${hotel.slug || hotel.id}`} className="text-dark text-decoration-none">
+                                                            {hotel.name}
+                                                        </Link>
+                                                    </h5>
+                                                    <p className="text-muted small mb-2">
+                                                        {hotel.address || hotel.city_name || hotel.zone_name || 'Sundarban'}
+                                                    </p>
+                                                </div>
+                                                <div className="d-flex align-items-center justify-content-between pt-2 border-top">
+                                                    <div>
+                                                        <span className="fw-bold text-primary">
+                                                            ₹{hotel.starting_price ? Number(hotel.starting_price).toLocaleString('en-IN') : '2,800'}
+                                                        </span>
+                                                        <small className="text-muted"> / night</small>
+                                                    </div>
+                                                    <Link href={`/hotel/${hotel.slug || hotel.id}`} className="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                                                        View Details
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                     <h2 className='mt-4 mb-3'>Book Hotels At Popular Destinations</h2>
                     <div className="row g-1">
                         {hotelCities.map((city, index) => {

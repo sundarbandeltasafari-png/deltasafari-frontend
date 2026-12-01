@@ -24,26 +24,37 @@ export default function HotelDetailsModal({ hotel, isOpen, onClose, onEnquire })
     if (!isOpen || !hotel) return null;
 
     // Compile all images (main_image + gallery images)
+    const serverBase = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3002/').replace(/\/+$/, '');
+    const resolveHotelImageUrl = (raw) => {
+        if (!raw || typeof raw !== 'string') return null;
+        const normalized = raw.trim().replace(/\\/g, '/');
+        if (!normalized) return null;
+        if (normalized.startsWith('http://') || normalized.startsWith('https://')) return normalized;
+        if (normalized.startsWith('/assets/')) return normalized;
+        const clean = normalized.replace(/^\/+/, '');
+        return `${serverBase}/${clean}`;
+    };
+
+    const rawGallery = Array.isArray(hotel.images)
+        ? hotel.images
+        : (typeof hotel.images === 'string' ? (() => { try { const p = JSON.parse(hotel.images); return Array.isArray(p) ? p : []; } catch (e) { return []; } })() : []);
+
+    const mainRaw = typeof hotel.main_image === 'string' ? hotel.main_image.trim().replace(/\\/g, '/') : '';
+    const isPlaceholderMain = !mainRaw || mainRaw.replace(/^\/+/, '').startsWith('assets/img/innerpages/hotel-dt-gallery');
+
     const allImages = [];
-    if (hotel.main_image) {
-        allImages.push(hotel.main_image.startsWith('http') || hotel.main_image.startsWith('/')
-            ? hotel.main_image
-            : `${process.env.NEXT_PUBLIC_SERVER_URL}${hotel.main_image}`);
+    if (mainRaw && !(isPlaceholderMain && rawGallery.length > 0)) {
+        const mainResolved = resolveHotelImageUrl(mainRaw);
+        if (mainResolved) allImages.push(mainResolved);
     }
-    if (Array.isArray(hotel.images)) {
-        hotel.images.forEach(img => {
-            if (img) {
-                const src = img.startsWith('http') || img.startsWith('/')
-                    ? img
-                    : `${process.env.NEXT_PUBLIC_SERVER_URL}${img}`;
-                if (!allImages.includes(src)) {
-                    allImages.push(src);
-                }
-            }
-        });
-    }
+    rawGallery.forEach(img => {
+        const src = resolveHotelImageUrl(img);
+        if (src && !allImages.includes(src)) {
+            allImages.push(src);
+        }
+    });
     if (allImages.length === 0) {
-        allImages.push('/assets/img/innerpages/hotel-dt-gallery-img1.jpg');
+        allImages.push(resolveHotelImageUrl(mainRaw) || '/assets/img/innerpages/hotel-dt-gallery-img1.jpg');
     }
 
     const amenitiesList = Array.isArray(hotel.amenities)

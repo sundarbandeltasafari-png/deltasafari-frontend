@@ -63,6 +63,31 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
         ? referenceHotels
         : defaultHotels;
 
+    const serverBase = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3002/').replace(/\/+$/, '');
+    const resolveHotelImageUrl = (raw) => {
+        if (!raw || typeof raw !== 'string') return null;
+        const normalized = raw.trim().replace(/\\/g, '/');
+        if (!normalized) return null;
+        if (normalized.startsWith('http://') || normalized.startsWith('https://')) return normalized;
+        if (normalized.startsWith('/assets/')) return normalized;
+        const clean = normalized.replace(/^\/+/, '');
+        return `${serverBase}/${clean}`;
+    };
+
+    const parseGallery = (imgs) => {
+        if (!imgs) return [];
+        if (Array.isArray(imgs)) return imgs.filter(Boolean);
+        if (typeof imgs === 'string') {
+            try {
+                const parsed = JSON.parse(imgs);
+                return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+        return [];
+    };
+
     const getAmenityIcon = (amenity) => {
         const lower = (amenity || '').toLowerCase();
         if (lower.includes('wifi') || lower.includes('wi-fi')) return 'bi-wifi text-primary';
@@ -100,11 +125,14 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                 {displayHotels.map((hotel, index) => {
                     const hotelTargetUrl = `/hotel/${hotel.slug || urlEncode(hotel.id)}`;
 
-                    const imgSrc = hotel.main_image
-                        ? (hotel.main_image.startsWith('http') || hotel.main_image.startsWith('/')
-                            ? hotel.main_image
-                            : `${process.env.NEXT_PUBLIC_SERVER_URL}${hotel.main_image}`)
-                        : "/assets/img/innerpages/hotel-dt-gallery-img1.jpg";
+                    const galleryList = parseGallery(hotel.images);
+                    const mainRaw = typeof hotel.main_image === 'string' ? hotel.main_image.trim().replace(/\\/g, '/') : '';
+                    const isPlaceholderMain = !mainRaw || mainRaw.replace(/^\/+/, '').startsWith('assets/img/innerpages/hotel-dt-gallery');
+
+                    const imgSrc = (!isPlaceholderMain && resolveHotelImageUrl(mainRaw))
+                        || (galleryList.length > 0 && resolveHotelImageUrl(galleryList[0]))
+                        || resolveHotelImageUrl(mainRaw)
+                        || "/assets/img/innerpages/hotel-dt-gallery-img1.jpg";
 
                     const amenitiesList = Array.isArray(hotel.amenities)
                         ? hotel.amenities

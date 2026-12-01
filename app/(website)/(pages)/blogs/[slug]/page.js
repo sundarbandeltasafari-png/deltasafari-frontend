@@ -11,6 +11,8 @@ import BlogSearch from '@/components/blog/BlogSearch';
 import BlogSearchResults from '@/components/blog/BlogSearchResults';
 import BlogShareCard from '@/components/blog/BlogShareCard';
 
+export const dynamic = 'force-dynamic';
+
 const getPostData = cache(async (slug) => {
     let particularBlog = null;
     let postId = null
@@ -43,27 +45,30 @@ export async function generateMetadata({ params }) {
     if (particularBlog) {
         const cleanImagePath = particularBlog.featured_image ? particularBlog.featured_image.replace(/\\/g, '/') : '';
         const imageUrl = cleanImagePath ? `${process.env.NEXT_PUBLIC_SERVER_URL}${cleanImagePath}` : `${siteUrl}/assets/images/fav-icon.png`;
-        const cleanSummary = particularBlog.summary ? particularBlog.summary.replace(/\r\n/g, ' ') : '';
-        const blogCanonical = `${siteUrl}/blogs/${encodeURI(particularBlog?.slug + "-" + urlEncode(particularBlog?.id))}`;
+        const cleanSummary = (particularBlog.meta_description || particularBlog.summary || '').replace(/\r\n/g, ' ').trim();
+        const seoTitle = particularBlog.meta_title || `${particularBlog.title} | Delta Safari`;
+        const ogTitle = particularBlog.og_title || seoTitle;
+        const ogDesc = particularBlog.og_description || cleanSummary;
+        const blogCanonical = particularBlog.canonical_url || `${siteUrl}/blogs/${encodeURI(particularBlog?.slug + "-" + urlEncode(particularBlog?.id))}`;
 
         return {
-            title: `${particularBlog.title} | Delta Safari`,
+            title: seoTitle,
             description: cleanSummary,
-            keywords: particularBlog.post_tags,
+            keywords: particularBlog.meta_keywords || particularBlog.post_tags,
             alternates: {
                 canonical: blogCanonical,
             },
             openGraph: {
-                title: particularBlog.title,
-                description: cleanSummary,
+                title: ogTitle,
+                description: ogDesc,
                 url: blogCanonical,
                 images: [{ url: imageUrl, width: 1200, height: 630 }],
                 type: 'article',
             },
             twitter: {
                 card: 'summary_large_image',
-                title: particularBlog.title,
-                description: cleanSummary,
+                title: ogTitle,
+                description: ogDesc,
                 images: [imageUrl],
             },
         };

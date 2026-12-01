@@ -1,24 +1,16 @@
 import React from 'react'
 
-const DEFAULT_GOOGLE_REVIEW_URL = "https://www.google.com/search?sca_esv=daf998d8db52a0ce&rlz=1C1VDKB_enIN1113IN1113&sxsrf=APpeQntp-t_yMMgAImxLsS2tuHfHW1MNeg:1785735587595&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_-FV_l4Qf9ZlDtQv7uS0PbVZ5NTsRwV5rY_L9DBfXAG2MtfNLX3REBrkwGzb_rg9tZSQq3v8SBGRNGhLBeRyKMsFVqOf&q=Delta+Safari+Reviews&sa=X&ved=2ahUKEwiC4_G634OWAxUljeEIHd_dI_QQ0bkNegQINxAH&biw=1536&bih=730&dpr=1.25";
-
 function TestmonialCard({ pkg }) {
-    const googleReviewUrl = pkg?.googleReviewUrl || DEFAULT_GOOGLE_REVIEW_URL;
+    const rawUrl = String(pkg?.googleReviewUrl || '').trim();
+    const googleReviewUrl = (rawUrl && !rawUrl.includes('google.com/search')) ? rawUrl : '';
 
     const maxLen = 145;
     const descriptionText = pkg?.description || "";
     const isLong = descriptionText.length > maxLen;
     const displayText = isLong ? descriptionText.substring(0, maxLen).trim() + "..." : descriptionText;
 
-    return (
-        <a 
-            href={googleReviewUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="testimonial-card-link"
-            style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}
-        >
-            <div className="testimonial-card three" style={{ cursor: 'pointer', height: '100%', display: 'flex', flexDirection: 'column' }}>
+    const cardInner = (
+            <div className="testimonial-card three" style={{ cursor: googleReviewUrl ? 'pointer' : 'default', height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <div className='d-flex justify-content-between align-items-center'>
                     <div className="author-area mt-0 mb-1">
                         <div className="author-img">
@@ -52,13 +44,32 @@ function TestmonialCard({ pkg }) {
                 </ul>
                 <div style={{ flex: 1 }}>
                     <p style={{ margin: 0, lineHeight: '1.5', fontSize: '15px', color: '#4b5563' }}>
-                        {displayText}{' '}
-                        <span style={{ color: '#0066cc', fontSize: '15px', display: 'inline', fontWeight: 500 }}>
-                            read more ➔
-                        </span>
+                        {displayText}{googleReviewUrl && (
+                            <>
+                                {' '}
+                                <span style={{ color: '#0066cc', fontSize: '15px', display: 'inline', fontWeight: 500 }}>
+                                    read more ➔
+                                </span>
+                            </>
+                        )}
                     </p>
                 </div>
             </div>
+    );
+
+    if (!googleReviewUrl) {
+        return <div className="testimonial-card-link" style={{ color: 'inherit', display: 'block', height: '100%' }}>{cardInner}</div>;
+    }
+
+    return (
+        <a 
+            href={googleReviewUrl} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="testimonial-card-link"
+            style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}
+        >
+            {cardInner}
         </a>
     )
 }

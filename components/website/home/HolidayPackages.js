@@ -6,11 +6,19 @@ import { getHomePackagesUrl } from '@/routes/settingsRoute';
 async function HolidayPackages() {
     let international = [];
     let domestic = [];
+    const sortPackagesByOrder = (list) => {
+        if (!Array.isArray(list)) return [];
+        const getOrder = (pkg) => {
+            const val = Number(pkg?.sort_order);
+            return Number.isFinite(val) && val > 0 ? val : 999999;
+        };
+        return [...list].sort((a, b) => (getOrder(a) - getOrder(b)) || ((Number(b.id) || 0) - (Number(a.id) || 0)));
+    };
     try {
         const response = await axios.get(getHomePackagesUrl);
         if (response.data?.status) {
-            domestic = response.data?.domestic
-            international = response.data?.international
+            domestic = sortPackagesByOrder(response.data?.domestic);
+            international = sortPackagesByOrder(response.data?.international);
         }
     } catch (error) {
         international = [];

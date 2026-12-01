@@ -16,6 +16,8 @@ import { homeDestinationURL } from '@/routes/homeRoutes'
 import Filter from '@/components/website/home/Filter'
 import { fetchPageSeo } from '@/libs/seoHelper';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
   return await fetchPageSeo('home', '/');
 }

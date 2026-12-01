@@ -14,6 +14,9 @@ import {
   parseSafeJSON 
 } from '@/libs/packageHelper';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function PackageDetailsPage({ params }) {
   const resolvedParams = await params;
   const slug = resolvedParams?.slug;

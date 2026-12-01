@@ -10,6 +10,8 @@ import BlogSearch from '@/components/blog/BlogSearch';
 import BlogSearchResults from '@/components/blog/BlogSearchResults';
 import { fetchPageSeo } from '@/libs/seoHelper';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
   return await fetchPageSeo('blogs', '/blogs', {
     title: 'Travel Inspiration & Guides | Delta Safari Blog',
@@ -65,10 +67,19 @@ export default async function page() {
           {/* LEFT: Blog Post Feed List */}
           <div className="col-lg-8">
             <div className="d-flex flex-column gap-5">
-              {updatedBlogs.map((blog, index) => (
-                <BlogCard blog={blog} key={index} />
-              ))}
-              {updatedBlogs.length > 0 && <InfiniteScrollBlogComponent blogs={nextBlogs} />}
+              {updatedBlogs.length > 0 ? (
+                <>
+                  {updatedBlogs.map((blog, index) => (
+                    <BlogCard blog={blog} key={index} />
+                  ))}
+                  <InfiniteScrollBlogComponent blogs={nextBlogs} />
+                </>
+              ) : (
+                <div className="card border-0 shadow-sm p-5 text-center bg-white rounded-4">
+                  <h4 className="fw-bold mb-2">No Delta Safari Blogs Published Yet</h4>
+                  <p className="text-muted mb-0">Check back soon for fresh travel inspiration, tips, and destination guides.</p>
+                </div>
+              )}
             </div>
           </div>
 
