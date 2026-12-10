@@ -3,52 +3,115 @@
 import React, { useState } from 'react';
 import { parseSafeJSON } from '@/libs/packageHelper';
 
+const DEFAULT_POLICIES = [
+  {
+    title: 'Cancellation & Refund Policy',
+    bullets: [
+      'Full refund (minus minimal payment gateway fees) for cancellations made 7+ days before departure.',
+      '50% refund for cancellations made between 3 and 7 days prior to the travel date.',
+      'No refund for cancellations made within 72 hours of departure or no-shows.',
+    ],
+  },
+  {
+    title: 'Booking & Payment Terms',
+    bullets: [
+      'Confirm your reservation instantly online or reserve via enquiry with our travel coordinator.',
+      'All applicable GST, permits, and package taxes are transparently communicated upfront.',
+    ],
+  },
+  {
+    title: 'Important Travel Guidelines',
+    bullets: [
+      'Valid government-issued photo ID (Aadhaar, Passport, Voter ID, or Driving License) is mandatory for hotel check-in and regional permits.',
+      'Itinerary timings may adjust slightly due to local weather, traffic, or authority regulations to ensure traveler safety.',
+    ],
+  },
+];
+
 export default function PackagePoliciesSection({ policies = [] }) {
-  const [openFaq, setOpenFaq] = useState(0);
+  const displayPolicies = Array.isArray(policies) && policies.length > 0 ? policies : DEFAULT_POLICIES;
+
+  const [openMap, setOpenMap] = useState({ 0: true });
+  const allExpanded = displayPolicies.every((_, idx) => !!openMap[idx]);
+
+  const togglePolicy = (idx) => {
+    setOpenMap((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const handleToggleAll = () => {
+    const next = !allExpanded;
+    const updated = {};
+    displayPolicies.forEach((_, idx) => {
+      updated[idx] = next;
+    });
+    setOpenMap(updated);
+  };
 
   return (
-    <div id="policies" className="card border-0 shadow-sm bg-white rounded-4 p-4 mb-4 scroll-margin-top">
-      <h3 className="h5 fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-        <i className="bi bi-shield-lock-fill text-danger"></i> Terms, Cancellation & Policies
-      </h3>
+    <section id="policies" className="dsp-card dsp-section-anchor">
+      <div className="dsp-section-head">
+        <div>
+          <h2 className="dsp-section-title">Terms, Cancellation &amp; Policies</h2>
+          <p className="dsp-section-sub">
+            Clear booking terms, refund rules, and essential traveler guidelines
+          </p>
+        </div>
 
-      <div className="accordion accordion-flush" id="policyAccordion">
-        {policies && policies.length > 0 ? (
-          policies.map((policy, index) => (
-            <div key={index} className="accordion-item border rounded-3 mb-2 overflow-hidden">
-              <h2 className="accordion-header" id={`heading${index}`}>
-                <button
-                  className={`accordion-button text-dark fw-bold text-xs ${openFaq === index ? '' : 'collapsed'}`}
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
-                >
-                  {policy.title}
-                </button>
-              </h2>
-              <div className={`accordion-collapse collapse ${openFaq === index ? 'show' : ''}`}>
-                <div className="accordion-body text-xs text-secondary bg-light">
-                  <ul className="ps-3 mb-0">
-                    {parseSafeJSON(policy.bullets).map((bullet, idx) => (
-                      <li key={idx} className="mb-1">{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          ))
-        ) : (
-          <>
-            <div className="border rounded-3 p-3 bg-light mb-2">
-              <h5 className="fw-bold text-dark text-xs mb-1">Cancellation &amp; Refund Policy</h5>
-              <p className="text-secondary text-2xs mb-0">Full refund available up to 7 days prior to departure date. 50% refund between 3 to 7 days.</p>
-            </div>
-            <div className="border rounded-3 p-3 bg-light">
-              <h5 className="fw-bold text-dark text-xs mb-1">Important Travel Guidelines</h5>
-              <p className="text-secondary text-2xs mb-0">Government photo ID proof (Aadhaar / Voter ID / Passport) is mandatory for boat safari permits.</p>
-            </div>
-          </>
+        {displayPolicies.length > 1 && (
+          <button
+            type="button"
+            onClick={handleToggleAll}
+            className="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold"
+            style={{
+              border: '1px solid #cbd5e1',
+              background: '#f8fafc',
+              color: '#0b1d3a',
+              fontSize: '13px',
+            }}
+          >
+            {allExpanded ? 'Collapse All' : 'Expand All'}
+          </button>
         )}
       </div>
-    </div>
+
+      <div className="dsp-itn-list">
+        {displayPolicies.map((policy, index) => {
+          const isOpen = !!openMap[index];
+          const bullets = parseSafeJSON(policy.bullets);
+
+          return (
+            <div key={index} className={`dsp-itn-card ${isOpen ? 'is-open' : ''}`}>
+              <button
+                type="button"
+                className="dsp-itn-trigger"
+                onClick={() => togglePolicy(index)}
+                aria-expanded={isOpen}
+              >
+                <h3 className="dsp-itn-title">{policy.title}</h3>
+                <span className="dsp-itn-chevron" aria-hidden="true">
+                  <i className="fa-solid fa-chevron-down"></i>
+                </span>
+              </button>
+
+              {isOpen && (
+                <div className="dsp-itn-body">
+                  {bullets.length > 0 ? (
+                    <ul className="ps-3 mb-0 d-flex flex-column gap-2" style={{ fontSize: '14.5px', color: '#475569', lineHeight: '1.65' }}>
+                      {bullets.map((bullet, idx) => (
+                        <li key={idx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : policy.description ? (
+                    <p className="mb-0" style={{ fontSize: '14.5px', color: '#475569', lineHeight: '1.65' }}>
+                      {policy.description}
+                    </p>
+                  ) : null}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }

@@ -1,24 +1,65 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 
-const TABS = [
-  { id: 'overview', label: 'Overview', icon: 'bi-info-circle' },
-  { id: 'itinerary', label: 'Day wise Itinerary', icon: 'bi-calendar3' },
-  { id: 'inclusions', label: 'Inclusions & Exclusions', icon: 'bi-check2-circle' },
-  { id: 'hotels', label: 'Hotels & Stay', icon: 'bi-house-door' },
-  { id: 'policies', label: 'Policies & FAQs', icon: 'bi-file-text' },
+const BASE_TABS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'itinerary', label: 'Day-Wise Itinerary' },
+  { id: 'inclusions', label: 'Inclusions & Exclusions' },
+  { id: 'hotels', label: 'Hotels & Stay' },
+  { id: 'policies', label: 'Policies' },
+  { id: 'faqs', label: 'FAQs' },
 ];
 
-export default function PackageStickyNav() {
-  const [activeTab, setActiveTab] = useState('overview');
+export default function PackageStickyNav({ hasGallery = false }) {
+  const tabs = useMemo(
+    () => (hasGallery ? [{ id: 'gallery', label: 'Photos' }, ...BASE_TABS] : BASE_TABS),
+    [hasGallery]
+  );
+
+  const [activeTab, setActiveTab] = useState(tabs[0].id);
+  const [isStuck, setIsStuck] = useState(false);
+  const sentinelRef = useRef(null);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+    const stuckObserver = new IntersectionObserver(
+      ([entry]) => {
+        setIsStuck(!entry.isIntersecting && entry.boundingClientRect.top <= 72);
+      },
+      { root: null, rootMargin: '-70px 0px 0px 0px', threshold: 0 }
+    );
+    stuckObserver.observe(sentinel);
+    return () => stuckObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 170;
+      let current = tabs[0].id;
+      for (const tab of tabs) {
+        const el = document.getElementById(tab.id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = tab.id;
+        }
+      }
+      setActiveTab(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [tabs]);
 
   const scrollToSection = (sectionId) => {
     setActiveTab(sectionId);
     if (typeof window !== 'undefined') {
       const element = document.getElementById(sectionId);
       if (element) {
-        const yOffset = -90;
+        const yOffset = -140;
         const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
@@ -26,25 +67,25 @@ export default function PackageStickyNav() {
   };
 
   return (
-    <div className="card border-0 shadow-sm bg-white rounded-4 mb-4 position-sticky" style={{ top: '80px', zIndex: 100 }}>
-      <div className="d-flex overflow-auto text-nowrap px-3 py-2 gap-2 border-bottom">
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => scrollToSection(tab.id)}
-            className={`btn btn-sm rounded-pill px-3 py-2 text-xs fw-bold transition-all border-0 ${
-              activeTab === tab.id ? 'text-white' : 'text-secondary hover-bg-light'
-            }`}
-            style={{
-              backgroundColor: activeTab === tab.id ? '#ff5c41' : 'transparent',
-            }}
-          >
-            <i className={`bi ${tab.icon} me-1`}></i>
-            {tab.label}
-          </button>
-        ))}
-      </div>
-    </div>
+    <>
+      <div ref={sentinelRef} aria-hidden="true" style={{ height: '1px', width: '100%' }} />
+      <nav
+        aria-label="Package sections"
+        className={`dsp-sticky-nav-wrap ${isStuck ? 'is-stuck' : ''}`}
+      >
+        <div className="dsp-sticky-tabs">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => scrollToSection(tab.id)}
+              className={`dsp-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+    </>
   );
 }

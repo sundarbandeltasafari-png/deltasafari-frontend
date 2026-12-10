@@ -1,0 +1,722 @@
+/* =========================================================================
+   DELTA SAFARI — PACKAGE DETAILS REDESIGN (.dsp-*)
+   Theme: Deep Navy (#0b1d3a), Ocean Blue (#0066cc), Sunset Orange (#ef6614)
+   ========================================================================= */
+
+.dsp-page-wrapper {
+  background-color: #f4f7fb;
+  font-family: var(--font-poppins), 'Poppins', system-ui, -apple-system, sans-serif;
+  color: #0f172a;
+}
+
+/* ---------- 1. IMMERSIVE FULL-BLEED SWIPER HERO ---------- */
+.dsp-hero {
+  position: relative;
+  background-color: #111111;
+  color: #ffffff;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 0 38px;
+  overflow: hidden;
+}
+
+.dsp-hero-swiper-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.dsp-hero-swiper,
+.dsp-hero-swiper .swiper-slide,
+.dsp-hero-slide-media {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.dsp-hero-slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dsp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.28) 55%,
+    rgba(0, 0, 0, 0.50) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dsp-hero-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  min-height: 298px;
+}
+
+.dsp-hero-top-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.dsp-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 14px;
+}
+
+.dsp-breadcrumb a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.dsp-breadcrumb a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.dsp-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #ef6614;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.dsp-hero-title {
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.dsp-hero-subtitle {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 680px;
+  margin-bottom: 20px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
+}
+
+.dsp-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dsp-hero-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.dsp-hero-stat-pill i {
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.dsp-hero-actions-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* ---------- 2. STICKY SECTION NAVIGATION ---------- */
+.dsp-sticky-nav-wrap {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 70px;
+  z-index: 400;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dsp-sticky-nav-wrap.is-stuck {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 26px rgba(11, 29, 58, 0.12);
+}
+
+.dsp-sticky-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dsp-sticky-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.dsp-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.dsp-tab-btn:hover {
+  background: #eff6ff;
+  color: #0066cc;
+}
+
+.dsp-tab-btn.active {
+  background: #0066cc;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.28);
+}
+
+/* ---------- 3. SHARED CONTENT CARDS & SECTION HEADINGS ---------- */
+.dsp-card {
+  background: #ffffff;
+  border: 1px solid #e6edf5;
+  border-radius: 18px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.dsp-section-anchor {
+  scroll-margin-top: 145px;
+}
+
+.dsp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dsp-section-title {
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0b1d3a;
+  margin: 0;
+  padding-left: 13px;
+  border-left: 4px solid #0066cc;
+  line-height: 1.3;
+}
+
+.dsp-section-sub {
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0 0 17px;
+}
+
+/* ---------- 4. AT-A-GLANCE HIGHLIGHTS STRIP ---------- */
+.dsp-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dsp-glance-tile {
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dsp-glance-tile:hover {
+  transform: translateY(-2px);
+  border-color: #0066cc;
+}
+
+.dsp-glance-tile i {
+  font-size: 18px;
+  color: #0066cc;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.dsp-glance-tile span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b1d3a;
+}
+
+/* ---------- 5. INTERACTIVE DAY-WISE ITINERARY ---------- */
+.dsp-day-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.dsp-day-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.dsp-day-pill {
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dsp-day-pill:hover {
+  border-color: #0066cc;
+  color: #0066cc;
+  background: #f0f7ff;
+}
+
+.dsp-day-pill.active {
+  background: #0b1d3a;
+  border-color: #0b1d3a;
+  color: #ffffff;
+}
+
+.dsp-itn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dsp-itn-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dsp-itn-card.is-open {
+  border-color: #bfdbfe;
+  box-shadow: 0 6px 18px rgba(0, 102, 204, 0.07);
+}
+
+.dsp-itn-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsp-itn-trigger:hover {
+  background: #f8fbff;
+}
+
+.dsp-day-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0066cc;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.dsp-itn-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0b1d3a;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.dsp-itn-chevron {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #0b1d3a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.dsp-itn-card.is-open .dsp-itn-chevron {
+  transform: rotate(180deg);
+  background: #0066cc;
+  color: #ffffff;
+}
+
+.dsp-itn-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+}
+
+.dsp-roadmap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f0f7ff;
+  color: #0052a3;
+  border: 1px solid #dbeafe;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- 6. INCLUSIONS & EXCLUSIONS SPLIT CARDS ---------- */
+.dsp-inc-box {
+  border-radius: 14px;
+  border: 1px solid #d1fae5;
+  overflow: hidden;
+  height: 100%;
+  background: #ffffff;
+}
+
+.dsp-inc-header {
+  background: #ecfdf5;
+  color: #047857;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #d1fae5;
+}
+
+.dsp-exc-box {
+  border-radius: 14px;
+  border: 1px solid #fee2e2;
+  overflow: hidden;
+  height: 100%;
+  background: #ffffff;
+}
+
+.dsp-exc-header {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #fee2e2;
+}
+
+.dsp-check-list {
+  list-style: none;
+  padding: 16px 18px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dsp-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+/* ---------- 7. RIGHT BOOKING SIDEBAR ---------- */
+.dsp-main-row {
+  align-items: stretch !important;
+}
+
+.dsp-sidebar-col {
+  position: relative;
+}
+
+.dsp-sidebar-sticky {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 84px !important;
+  z-index: 25 !important;
+}
+
+.dsp-book-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(11, 29, 58, 0.08);
+  margin-bottom: 14px;
+}
+
+.dsp-book-header {
+  background: linear-gradient(135deg, #0b1d3a 0%, #0052a3 100%);
+  color: #ffffff;
+  padding: 16px 20px;
+}
+
+.dsp-discount-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #ef6614;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+}
+
+.dsp-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 4px 6px;
+  background: #ffffff;
+}
+
+.dsp-stepper-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: #f1f5f9;
+  color: #0b1d3a;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dsp-stepper-btn:hover {
+  background: #0066cc;
+  color: #ffffff;
+}
+
+.dsp-cta-primary {
+  background: linear-gradient(135deg, #ef6614 0%, #d95409 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  width: 100%;
+  box-shadow: 0 6px 18px rgba(239, 102, 20, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dsp-cta-primary:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(239, 102, 20, 0.42);
+}
+
+.dsp-cta-secondary {
+  background: #ffffff;
+  color: #0066cc;
+  border: 1.5px solid #0066cc;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  width: 100%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dsp-cta-secondary:hover {
+  background: #eff6ff;
+  color: #0052a3;
+}
+
+.dsp-trust-card {
+  background: #ffffff;
+  border: 1px solid #e6edf5;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.dsp-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.dsp-trust-item i {
+  color: #0066cc;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ---------- 8. BOTTOM FULL-WIDTH CTA BANNER ---------- */
+.dsp-bottom-cta {
+  background: linear-gradient(135deg, #0b1d3a 0%, #0052a3 60%, #0066cc 100%);
+  border-radius: 22px;
+  padding: 36px 32px;
+  color: #ffffff;
+  margin-top: 12px;
+  box-shadow: 0 14px 36px rgba(11, 29, 58, 0.16);
+}
+
+/* ---------- 9. LINK STYLING IN RICH HTML ---------- */
+.dsp-page-wrapper .package-description-content a,
+.dsp-page-wrapper .editor-content a {
+  color: #0066cc !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.dsp-page-wrapper .package-description-content a:hover,
+.dsp-page-wrapper .editor-content a:hover {
+  color: #0b1d3a !important;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991.98px) {
+  .dsp-hero {
+    min-height: 290px;
+    padding: 18px 0 28px;
+  }
+
+  .dsp-hero-inner {
+    min-height: 244px;
+  }
+
+  .dsp-hero-top-actions {
+    justify-content: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .dsp-sticky-nav-wrap {
+    top: 70px;
+    padding: 6px 10px;
+  }
+
+  .dsp-card {
+    padding: 18px 16px;
+  }
+
+  .dsp-glance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dsp-page-wrapper {
+    padding-bottom: 84px !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .dsp-page-wrapper,
+  .dsp-page-wrapper * {
+    visibility: visible;
+  }
+  .dsp-page-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+  }
+  .btn,
+  button,
+  .dsp-sticky-nav-wrap,
+  .dsp-bottom-cta,
+  .modal-backdrop-custom {
+    display: none !important;
+  }
+}

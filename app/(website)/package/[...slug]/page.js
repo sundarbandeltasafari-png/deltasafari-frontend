@@ -1,21 +1,48 @@
 import React from 'react';
 import Link from 'next/link';
-import PackageBanner from '@/components/website/packages/PackageBanner';
+import PackageHeroSwiper from '@/components/website/package/PackageHeroSwiper';
 import ReferenceHotelsSection from '@/components/website/package/ReferenceHotelsSection';
-import PackageHeaderActions from '@/components/website/package/PackageHeaderActions';
 import PackageStickyNav from '@/components/website/package/PackageStickyNav';
+import PackageItinerarySection from '@/components/website/package/PackageItinerarySection';
 import PackagePoliciesSection from '@/components/website/package/PackagePoliciesSection';
+import PackageFaqSection from '@/components/website/package/PackageFaqSection';
 import PackageBookingSidebar from '@/components/website/package/PackageBookingSidebar';
-import { 
-  fetchPackageDetails, 
-  getOgImageUrl, 
-  getFormattedDescription, 
-  getItineraryDays, 
-  parseSafeJSON 
+import './package-details.css';
+import {
+  fetchPackageDetails,
+  getOgImageUrl,
+  resolveFullImageUrl,
+  getFormattedDescription,
+  getItineraryDays,
+  parseSafeJSON,
 } from '@/libs/packageHelper';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+function decodeItineraryHtml(itinerary) {
+  if (itinerary?.details) {
+    if (
+      typeof itinerary.details === 'object' &&
+      itinerary.details?.type === 'Buffer' &&
+      Array.isArray(itinerary.details?.data)
+    ) {
+      return Buffer.from(itinerary.details.data).toString('utf8');
+    }
+    if (Buffer.isBuffer(itinerary.details)) {
+      return itinerary.details.toString('utf8');
+    }
+    return String(itinerary.details);
+  }
+  return itinerary?.description || itinerary?.itinararyDescription || '';
+}
+
+function stripHtmlForSummary(htmlStr, maxLen = 190) {
+  if (!htmlStr || typeof htmlStr !== 'string') return '';
+  const plain = htmlStr.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (plain.length <= maxLen) return plain;
+  return `${plain.slice(0, maxLen).trim()}...`;
+}
 
 export default async function PackageDetailsPage({ params }) {
   const resolvedParams = await params;
@@ -41,14 +68,18 @@ export default async function PackageDetailsPage({ params }) {
       <div className="container py-5 my-5 text-center">
         <div className="card border-0 shadow-sm rounded-4 p-5 mx-auto" style={{ maxWidth: '600px' }}>
           <div className="mb-3">
-            <i className="bi bi-compass text-danger display-1"></i>
+            <i className="bi bi-compass display-1" style={{ color: '#0066cc' }}></i>
           </div>
           <h2 className="h4 fw-bold text-dark mb-2">Tour Package Not Found</h2>
           <p className="text-secondary text-sm mb-4">
             The package you are looking for may have been moved, updated, or is temporarily unavailable.
           </p>
-          <div className="d-flex justify-content-center gap-3">
-            <Link href="/package" className="btn btn-danger rounded-pill px-4 py-2 text-xs fw-bold" style={{ backgroundColor: '#ff5c41' }}>
+          <div className="d-flex justify-content-center gap-3 flex-wrap">
+            <Link
+              href="/package"
+              className="btn text-white rounded-pill px-4 py-2 text-xs fw-bold"
+              style={{ backgroundColor: '#ef6614' }}
+            >
               Explore All Packages
             </Link>
             <Link href="/" className="btn btn-outline-secondary rounded-pill px-4 py-2 text-xs fw-bold">
@@ -62,65 +93,94 @@ export default async function PackageDetailsPage({ params }) {
 
   const ogImageUrl = getOgImageUrl(packageDetails, serverUrl, siteUrl);
   const formattedDescription = getFormattedDescription(packageDetails.description);
-  const itineraryDays = getItineraryDays(packageDetails);
+  const rawItineraryDays = getItineraryDays(packageDetails);
+  const preparedItineraryDays = rawItineraryDays.map((itinerary, index) => ({
+    dayNumber: itinerary.dayNumber || index + 1,
+    title: itinerary.title || `Day ${itinerary.dayNumber || index + 1}`,
+    roadmap: Array.isArray(itinerary?.roadmap)
+      ? itinerary.roadmap
+      : itinerary?.roadmap
+      ? parseSafeJSON(itinerary.roadmap)
+      : [],
+    detailsHtml: decodeItineraryHtml(itinerary),
+  }));
+
   const inclusions = parseSafeJSON(packageDetails.inclusions);
   const exclusions = parseSafeJSON(packageDetails.exclusions);
+  const durationDays = Number(packageDetails.duration_days) || 3;
+  const durationNights = Number(packageDetails.duration_nights) || Math.max(1, durationDays - 1);
+  const destinationName =
+    packageDetails.to_destination_name || packageDetails.from_destination_name || 'India';
+  const routeLabel =
+    packageDetails.from_destination_name && packageDetails.to_destination_name
+      ? `${packageDetails.from_destination_name} to ${packageDetails.to_destination_name}`
+      : destinationName;
+  const heroExcerpt =
+    packageDetails.meta_description ||
+    stripHtmlForSummary(formattedDescription) ||
+    `Explore ${destinationName} with curated stays, guided sightseeing, and transparent pricing from Delta Safari.`;
+
+  // Build deduplicated banner slide image URLs from package gallery + featured image
+  const heroSlides = [];
+  if (Array.isArray(packageDetails.assets)) {
+    packageDetails.assets.forEach((asset) => {
+      if (asset?.path) {
+        const resolved = resolveFullImageUrl(asset.path, serverUrl, siteUrl);
+        if (resolved && !heroSlides.includes(resolved)) {
+          heroSlides.push(resolved);
+        }
+      }
+    });
+  }
+  if (heroSlides.length === 0 && ogImageUrl) {
+    heroSlides.push(ogImageUrl);
+  }
 
   const jsonLdTrip = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     name: packageDetails.title,
-    description: packageDetails.meta_description || packageDetails.description?.substring(0, 250),
-    touristType: [packageDetails.package_type_name || 'Holiday Package', 'Wildlife Tour', 'Eco Tourism'],
+    description: packageDetails.meta_description || stripHtmlForSummary(formattedDescription, 250),
+    touristType: [packageDetails.package_type_name || 'Holiday Package', 'Domestic Tour', 'Customized Travel'],
     offers: {
       '@type': 'Offer',
       price: packageDetails.actual_price || packageDetails.price || 0,
       priceCurrency: packageDetails.currency || 'INR',
       availability: 'https://schema.org/InStock',
-      url: `${siteUrl}/package/${packageDetails.slug}`
+      url: `${siteUrl}/package/${packageDetails.slug}`,
     },
     provider: {
       '@type': 'Organization',
-      name: 'Sundarban Delta Safari',
+      name: 'Delta Safari',
       url: siteUrl,
-      logo: `${siteUrl}/assets/img/logo_DS.png`
+      logo: `${siteUrl}/assets/img/logo_DS.png`,
     },
-    itinerary: itineraryDays.map((day, idx) => ({
+    itinerary: preparedItineraryDays.map((day, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: day.title || `Day ${day.dayNumber || idx + 1}`,
-      description: day.description || day.itinararyDescription || ''
-    }))
+      description: stripHtmlForSummary(day.detailsHtml, 300),
+    })),
   };
 
   const jsonLdBreadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteUrl
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Holidays',
-        item: `${siteUrl}/package`
-      },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Holidays', item: `${siteUrl}/package` },
       {
         '@type': 'ListItem',
         position: 3,
         name: packageDetails.title,
-        item: `${siteUrl}/package/${packageDetails.slug}`
-      }
-    ]
+        item: `${siteUrl}/package/${packageDetails.slug}`,
+      },
+    ],
   };
 
   return (
     <>
-      {/* JSON-LD Structured Data for Google Rich Snippets */}
+      {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdTrip) }}
@@ -130,294 +190,262 @@ export default async function PackageDetailsPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumbs) }}
       />
 
-      <div className="emt-package-details-wrapper bg-light pb-5 pt-3" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-        <div className="container">
+      <div className="dsp-page-wrapper pb-5">
+        {/* =========================================================================
+            1. IMMERSIVE FULL-BLEED PACKAGE BANNER SWIPER
+            ========================================================================= */}
+        <PackageHeroSwiper
+          packageDetails={packageDetails}
+          slides={heroSlides}
+          siteUrl={siteUrl}
+          routeLabel={routeLabel}
+          durationDays={durationDays}
+          durationNights={durationNights}
+          heroExcerpt={heroExcerpt}
+        />
 
-          {/* TITLE & QUICK ACTIONS HEADER */}
-          <div className="card border-0 shadow-sm bg-white px-3.5 py-3 rounded-4 mb-3">
-            <div className="row align-items-center g-3">
-              <div className="col-lg-7">
-                <div className="d-flex flex-wrap align-items-center gap-2 mb-1.5">
-                  <span className="badge px-2.5 py-1 rounded-pill text-uppercase text-2xs fw-bold" style={{ backgroundColor: '#ef6614', color: '#fff' }}>
-                    {packageDetails.package_type_name || 'Group Special'}
-                  </span>
-                  <span className="badge bg-light text-dark border px-2.5 py-1 rounded-pill text-2xs fw-semibold">
-                    <i className="bi bi-clock text-danger me-1"></i>
-                    {packageDetails.duration_nights || (packageDetails.duration_days - 1)} Nights / {packageDetails.duration_days} Days
-                  </span>
-                  <span className="badge bg-warning bg-opacity-10 text-dark border border-warning border-opacity-25 px-2.5 py-1 rounded-pill text-2xs fw-bold">
-                    <i className="bi bi-star-fill text-warning me-1"></i> 4.9 Superb (340+ reviews)
-                  </span>
+        {/* =========================================================================
+            2. MAIN CONTENT & STICKY BOOKING SIDEBAR
+            ========================================================================= */}
+        <div className="container pt-4">
+          <div className="row g-4 dsp-main-row">
+            {/* LEFT CONTENT COLUMN */}
+            <div className="col-lg-8">
+              {/* Scroll-Spy Sticky Section Navigation */}
+              <PackageStickyNav hasGallery={false} />
+
+              {/* OVERVIEW SECTION */}
+              <section id="overview" className="dsp-card dsp-section-anchor">
+                <div className="dsp-section-head">
+                  <div>
+                    <h2 className="dsp-section-title">About This Package</h2>
+                    <p className="dsp-section-sub">
+                      Highlights, experiences, and what makes this {destinationName} trip special
+                    </p>
+                  </div>
                 </div>
 
-                <h1 className="mb-0 text-dark" style={{ fontWeight: 600, fontSize: '24px', color: '#1c2b46', lineHeight: '1.3', fontFamily: "'Poppins', sans-serif" }}>
-                  {packageDetails.title}
-                </h1>
-              </div>
+                {/* At-a-Glance Highlights Strip */}
+                <div className="dsp-glance-grid">
+                  <div className="dsp-glance-tile">
+                    <i className="fa-solid fa-hotel"></i>
+                    <span>Verified Stays</span>
+                  </div>
+                  <div className="dsp-glance-tile">
+                    <i className="fa-solid fa-camera"></i>
+                    <span>Sightseeing</span>
+                  </div>
+                  <div className="dsp-glance-tile">
+                    <i className="fa-solid fa-car-side"></i>
+                    <span>Transfers</span>
+                  </div>
+                  <div className="dsp-glance-tile">
+                    <i className="fa-solid fa-utensils"></i>
+                    <span>Curated Meals</span>
+                  </div>
+                </div>
 
-              <div className="col-lg-5 text-lg-end">
-                <PackageHeaderActions packageDetails={packageDetails} siteUrl={siteUrl} />
-              </div>
-            </div>
-          </div>
-
-          {/* MAIN CONTENT GRID */}
-          <div className="row g-4">
-
-            {/* LEFT CONTENT COLUMN: PACKAGE DETAILS SIDE (SSR) */}
-            <div className="col-lg-8">
-              {/* Image Gallery Banner */}
-              <PackageBanner packageDetails={packageDetails} />
-
-              {/* Sticky Navigation Tabs */}
-              <PackageStickyNav />
-
-              {/* SECTION 1: OVERVIEW */}
-              <div id="overview" className="card border-0 shadow-sm bg-white rounded-4 p-4 mb-4 scroll-margin-top">
-                <h3 className="h5 fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-                  <i className="bi bi-card-text text-danger"></i> Package Overview
-                </h3>
                 <div
-                  className="text-secondary text-sm leading-relaxed mb-4 package-description-content"
-                  style={{ lineHeight: '1.8' }}
+                  className="text-secondary package-description-content"
+                  style={{ fontSize: '15px', lineHeight: '1.8' }}
                   dangerouslySetInnerHTML={{ __html: formattedDescription }}
                 />
 
                 {packageDetails.tags && (
-                  <div className="border-top pt-3">
-                    <h4 className="text-xs text-uppercase text-muted fw-bold mb-2">Package Highlights &amp; Themes:</h4>
+                  <div className="border-top pt-3 mt-4">
+                    <div
+                      className="text-uppercase text-muted fw-bold mb-2"
+                      style={{ fontSize: '12px', letterSpacing: '0.5px' }}
+                    >
+                      Package Highlights &amp; Themes
+                    </div>
                     <div className="d-flex flex-wrap gap-2">
                       {packageDetails.tags.split(',').map((tag, i) => (
-                        <span key={i} className="badge bg-light text-secondary border px-3 py-2 rounded-pill text-xs fw-medium">
+                        <span
+                          key={i}
+                          className="badge rounded-pill px-3 py-2 fw-medium"
+                          style={{
+                            background: '#f1f5f9',
+                            color: '#334155',
+                            border: '1px solid #e2e8f0',
+                            fontSize: '13px',
+                          }}
+                        >
                           #{tag.trim()}
                         </span>
                       ))}
                     </div>
                   </div>
                 )}
-              </div>
+              </section>
 
-              {/* SECTION 2: DAY WISE ITINERARY */}
-              <div id="itinerary" className="card border-0 shadow-sm bg-white rounded-4 p-4 mb-4 scroll-margin-top">
-                <div className="d-flex align-items-center justify-content-between mb-4">
+              {/* INTERACTIVE DAY-WISE ITINERARY SECTION */}
+              <PackageItinerarySection
+                days={preparedItineraryDays}
+                durationDays={durationDays}
+                durationNights={durationNights}
+              />
+
+              {/* SPLIT INCLUSIONS & EXCLUSIONS SECTION */}
+              <section id="inclusions" className="dsp-card dsp-section-anchor">
+                <div className="dsp-section-head">
                   <div>
-                    <h3 className="h5 fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                      <i className="bi bi-calendar-range-fill text-danger"></i> Day Wise Itinerary
-                    </h3>
-                    <p className="text-secondary text-xs mb-0">Carefully curated schedule to maximize your wildlife sightings &amp; comfort</p>
+                    <h2 className="dsp-section-title">Inclusions &amp; Exclusions</h2>
+                    <p className="dsp-section-sub">
+                      Complete transparency on everything covered in your holiday package
+                    </p>
                   </div>
-                  <span className="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-3 py-2 rounded-pill text-xs fw-bold">
-                    {packageDetails.duration_days} Days / {packageDetails.duration_nights || (packageDetails.duration_days - 1)} Nights
-                  </span>
                 </div>
 
-                <div className="package-itinerary-timeline">
-                  {itineraryDays && itineraryDays.length > 0 ? (
-                    itineraryDays.map((itinerary, index) => {
-                      let detailsHtml = '';
-                      if (itinerary?.details) {
-                        if (typeof itinerary.details === 'object' && itinerary.details?.type === 'Buffer' && Array.isArray(itinerary.details?.data)) {
-                          detailsHtml = Buffer.from(itinerary.details.data).toString('utf8');
-                        } else if (Buffer.isBuffer(itinerary.details)) {
-                          detailsHtml = itinerary.details.toString('utf8');
-                        } else {
-                          detailsHtml = String(itinerary.details);
-                        }
-                      } else {
-                        detailsHtml = itinerary?.description || itinerary?.itinararyDescription || '';
-                      }
-
-                      const roadmap = Array.isArray(itinerary?.roadmap)
-                        ? itinerary.roadmap
-                        : (itinerary?.roadmap ? parseSafeJSON(itinerary.roadmap) : []);
-
-                      return (
-                        <div key={index} className="timeline-item mb-4 pb-2 border-bottom position-relative">
-                          <div className="d-flex align-items-center gap-2 mb-2">
-                            <span className="badge bg-primary text-white rounded-pill px-3 py-1 text-xs fw-bold">
-                              Day {itinerary.dayNumber || index + 1}
-                            </span>
-                            <h4 className="h6 fw-bold text-dark mb-0">{itinerary.title}</h4>
-                          </div>
-
-                          {roadmap && roadmap.length > 0 && (
-                            <div className="d-flex flex-wrap gap-2 my-2 py-1">
-                              {roadmap.map((point, rIdx) => (
-                                <span key={rIdx} className="badge bg-light text-secondary border px-2 py-1 text-2xs rounded-pill">
-                                  <i className="bi bi-geo-alt me-1 text-primary"></i>{point}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-
-                          <div
-                            className="text-secondary text-xs mt-2 leading-relaxed package-description-content editor-content"
-                            dangerouslySetInnerHTML={{ __html: detailsHtml }}
-                          />
-                        </div>
-                      );
-                    })
-                  ) : (
-                    <p className="text-secondary text-xs">Standard daily wildlife safari schedule with boat cruise, jungle watchtowers and village cultural tours.</p>
-                  )}
-                </div>
-              </div>
-
-              {/* SECTION 3: INCLUSIONS & EXCLUSIONS */}
-              <div id="inclusions" className="card border-0 shadow-sm bg-white rounded-4 p-4 mb-4 scroll-margin-top">
-                <h3 className="h5 fw-bold text-dark mb-4 d-flex align-items-center gap-2">
-                  <i className="bi bi-card-checklist text-danger"></i> Inclusions &amp; Exclusions
-                </h3>
-
-                <div className="row g-4">
-                  {/* Inclusions Column */}
+                <div className="row g-3 g-md-4">
+                  {/* What's Included */}
                   <div className="col-md-6">
-                    <div className="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25 h-100">
-                      <h4 className="h6 fw-bold text-success mb-3 d-flex align-items-center gap-2">
-                        <i className="bi bi-check-circle-fill"></i> What is Included
-                      </h4>
-                      <ul className="list-unstyled d-flex flex-column gap-2 mb-0 text-xs text-dark">
+                    <div className="dsp-inc-box">
+                      <div className="dsp-inc-header">
+                        <i className="bi bi-check-circle-fill"></i>
+                        <span>What&apos;s Included</span>
+                      </div>
+                      <ul className="dsp-check-list">
                         {inclusions && inclusions.length > 0 ? (
                           inclusions.map((inc, i) => (
-                            <li key={i} className="d-flex align-items-start gap-2">
-                              <i className="bi bi-check-lg text-success fw-bold fs-6"></i>
+                            <li key={i}>
+                              <i className="bi bi-check-lg text-success fw-bold"></i>
                               <span>{inc}</span>
                             </li>
                           ))
                         ) : (
                           <>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-check-lg text-success fw-bold fs-6"></i> AC accommodation in Eco Resort / Cottage</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-check-lg text-success fw-bold fs-6"></i> All meals (Breakfast, Lunch, Dinner, Evening Snacks)</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-check-lg text-success fw-bold fs-6"></i> Guided Jungle Boat Safari with Govt. Forest Guide</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-check-lg text-success fw-bold fs-6"></i> Watchtower entries and Forest Department entry permits</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-check-lg text-success fw-bold fs-6"></i> Evening Baul folk dance and cultural show</li>
+                            <li>
+                              <i className="bi bi-check-lg text-success fw-bold"></i>
+                              <span>Comfortable hotel or resort accommodation on sharing basis</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-check-lg text-success fw-bold"></i>
+                              <span>Daily meals as mentioned in the selected itinerary</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-check-lg text-success fw-bold"></i>
+                              <span>All scheduled sightseeing tours &amp; local transfers</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-check-lg text-success fw-bold"></i>
+                              <span>Required regional entry permits &amp; guided experiences</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-check-lg text-success fw-bold"></i>
+                              <span>24/7 Delta Safari trip coordinator support</span>
+                            </li>
                           </>
                         )}
                       </ul>
                     </div>
                   </div>
 
-                  {/* Exclusions Column */}
+                  {/* What's Not Included */}
                   <div className="col-md-6">
-                    <div className="p-3 bg-danger bg-opacity-10 rounded-3 border border-danger border-opacity-25 h-100">
-                      <h4 className="h6 fw-bold text-danger mb-3 d-flex align-items-center gap-2">
-                        <i className="bi bi-x-circle-fill"></i> What is Not Included
-                      </h4>
-                      <ul className="list-unstyled d-flex flex-column gap-2 mb-0 text-xs text-dark">
+                    <div className="dsp-exc-box">
+                      <div className="dsp-exc-header">
+                        <i className="bi bi-x-circle-fill"></i>
+                        <span>What&apos;s Not Included</span>
+                      </div>
+                      <ul className="dsp-check-list">
                         {exclusions && exclusions.length > 0 ? (
                           exclusions.map((exc, i) => (
-                            <li key={i} className="d-flex align-items-start gap-2">
-                              <i className="bi bi-x text-danger fw-bold fs-6"></i>
+                            <li key={i}>
+                              <i className="bi bi-x-lg text-danger fw-bold"></i>
                               <span>{exc}</span>
                             </li>
                           ))
                         ) : (
                           <>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-x text-danger fw-bold fs-6"></i> Any transport not mentioned in itinerary</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-x text-danger fw-bold fs-6"></i> Personal expenses (Laundry, Camera Fees)</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-x text-danger fw-bold fs-6"></i> Any optional activity or video camera charges</li>
-                            <li className="d-flex align-items-start gap-2"><i className="bi bi-x text-danger fw-bold fs-6"></i> Anything not mentioned in inclusions</li>
+                            <li>
+                              <i className="bi bi-x-lg text-danger fw-bold"></i>
+                              <span>Flights, train tickets, or transport not mentioned in itinerary</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-x-lg text-danger fw-bold"></i>
+                              <span>Personal expenses such as laundry, tips, and camera fees</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-x-lg text-danger fw-bold"></i>
+                              <span>Optional adventure activities or monument tickets not listed</span>
+                            </li>
+                            <li>
+                              <i className="bi bi-x-lg text-danger fw-bold"></i>
+                              <span>Anything not explicitly mentioned under inclusions</span>
+                            </li>
                           </>
                         )}
                       </ul>
                     </div>
                   </div>
                 </div>
-              </div>
+              </section>
 
-              {/* SECTION 4: REFERENCE HOTELS & STAYS */}
+              {/* RECOMMENDED HOTELS & STAYS */}
               <ReferenceHotelsSection
                 referenceHotels={packageDetails.reference_hotels}
-                destinationName={packageDetails.to_destination_name || packageDetails.from_destination_name || 'Sundarban'}
+                destinationName={destinationName}
               />
 
-              {/* SECTION 5: POLICIES & ACCORDION FAQS */}
+              {/* TERMS & POLICIES WITH EXPAND ALL */}
               <PackagePoliciesSection policies={packageDetails.policies} />
 
+              {/* PACKAGE FAQS */}
+              <PackageFaqSection
+                destinationName={destinationName}
+                packageTitle={packageDetails.title}
+              />
             </div>
 
-            {/* RIGHT COLUMN: BOOKING SIDE (CSR) */}
-            <div className="col-lg-4">
+            {/* RIGHT STICKY BOOKING SIDEBAR */}
+            <div className="col-lg-4 dsp-sidebar-col">
               <PackageBookingSidebar
                 packageDetails={packageDetails}
                 ogImageUrl={ogImageUrl}
                 siteUrl={siteUrl}
               />
             </div>
-
           </div>
 
+          {/* =========================================================================
+              3. BOTTOM FULL-WIDTH CTA BANNER
+              ========================================================================= */}
+          <section className="dsp-bottom-cta">
+            <div className="row align-items-center g-4">
+              <div className="col-lg-8">
+                <span
+                  className="badge rounded-pill px-3 py-1.5 fw-bold mb-2 d-inline-block"
+                  style={{ background: 'rgba(255, 255, 255, 0.16)', color: '#fbbf24', fontSize: '12.5px' }}
+                >
+                  Tailored Holiday Experience
+                </span>
+                <h2 className="h3 fw-bold text-white mb-2">
+                  Ready for an Unforgettable {destinationName} Holiday?
+                </h2>
+                <p className="text-white text-opacity-75 mb-0" style={{ fontSize: '15px', maxWidth: '640px' }}>
+                  Want to adjust the duration, upgrade your resort, or plan a private family or group departure? Our Delta Safari specialists will craft the ideal itinerary for your budget.
+                </p>
+              </div>
+              <div className="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2.5">
+                <Link
+                  href="/customized-package"
+                  className="btn rounded-pill px-4 py-2.5 fw-bold text-white border-0 shadow-sm"
+                  style={{ background: '#ef6614', fontSize: '14px' }}
+                >
+                  Customize This Package
+                </Link>
+                <Link
+                  href="/contact"
+                  className="btn btn-light rounded-pill px-4 py-2.5 fw-bold"
+                  style={{ color: '#0b1d3a', fontSize: '14px' }}
+                >
+                  Talk to Expert
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
-
-        {/* STYLESHEET OVERRIDES FOR SCOPED UTILITIES */}
-        <style dangerouslySetInnerHTML={{ __html: `
-          .scroll-margin-top {
-            scroll-margin-top: 100px;
-          }
-          .hover-lift {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-          }
-          .hover-lift:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
-          }
-          .text-2xs {
-            font-size: 15px;
-          }
-          .text-3xs {
-            font-size: 15px;
-          }
-          .package-description-content a,
-          .package-itinerary-timeline a,
-          .editor-content a {
-            color: #0d6efd !important;
-            font-weight: 600 !important;
-            text-decoration: underline !important;
-            text-decoration-thickness: 1.5px !important;
-            text-underline-offset: 3px !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            border: none !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            display: inline !important;
-            cursor: pointer !important;
-            transition: color 0.15s ease-in-out, text-decoration-color 0.15s ease-in-out !important;
-          }
-          .package-description-content a:hover,
-          .package-itinerary-timeline a:hover,
-          .editor-content a:hover {
-            color: #0a58ca !important;
-            text-decoration: underline !important;
-            text-decoration-thickness: 2px !important;
-            background: transparent !important;
-          }
-          .package-description-content a:active,
-          .package-itinerary-timeline a:active,
-          .editor-content a:active {
-            color: #084298 !important;
-          }
-          @media print {
-            body * {
-              visibility: hidden;
-            }
-            .emt-package-details-wrapper, .emt-package-details-wrapper * {
-              visibility: visible;
-            }
-            .emt-package-details-wrapper {
-              position: absolute;
-              left: 0;
-              top: 0;
-              width: 100%;
-            }
-            .btn, button, .modal-backdrop-custom {
-              display: none !important;
-            }
-          }
-        `}} />
-
       </div>
     </>
   );

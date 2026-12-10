@@ -102,21 +102,18 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
     };
 
     return (
-        <div id="hotels" className="card border-0 shadow-sm bg-white rounded-4 p-4 mb-4 scroll-margin-top">
+        <section id="hotels" className="dsp-card dsp-section-anchor">
 
             {/* SECTION HEADER */}
-            <div className="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <div className="dsp-section-head">
                 <div>
-                    <h3 className="h5 fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                        <i className="bi bi-house-door-fill text-danger"></i>
-                        <span>Accommodation & Reference Stays</span>
-                    </h3>
-                    <p className="text-secondary text-xs mb-0">
-                        Handpicked verified eco-resorts, river lodges and premium jungle retreats included in your tour package
+                    <h2 className="dsp-section-title">Recommended Hotels &amp; Stays</h2>
+                    <p className="dsp-section-sub">
+                        Handpicked verified partner resorts, hotels, and comfortable stays included in your tour plan
                     </p>
                 </div>
-                <span className="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill text-xs fw-bold d-inline-flex align-items-center gap-1">
-                    <i className="bi bi-patch-check-fill text-success"></i> Verified Partner Stays
+                <span className="badge rounded-pill px-3 py-1.5 fw-semibold" style={{ background: '#eff6ff', color: '#0066cc', border: '1px solid #bfdbfe', fontSize: '12.5px' }}>
+                    Verified Partner Stays
                 </span>
             </div>
 
@@ -227,7 +224,7 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                                                 <span
                                                     key={aIdx}
                                                     className="badge bg-light text-dark border px-2 py-1 d-inline-flex align-items-center gap-1"
-                                                    style={{ fontSize: '15px' }}
+                                                    style={{ fontSize: '12.5px', fontWeight: 500 }}
                                                 >
                                                     <i className={`bi ${getAmenityIcon(amenity)}`}></i>
                                                     <span>{amenity}</span>
@@ -235,8 +232,8 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                                             ))}
                                             {amenitiesList.length > 4 && (
                                                 <span
-                                                    className="badge bg-primary bg-opacity-10 text-primary px-1.5 py-1"
-                                                    style={{ fontSize: '15px' }}
+                                                    className="badge px-2 py-1"
+                                                    style={{ fontSize: '12.5px', background: '#eff6ff', color: '#0066cc', fontWeight: 600 }}
                                                 >
                                                     +{amenitiesList.length - 4} more
                                                 </span>
@@ -281,6 +278,6 @@ export default function ReferenceHotelsSection({ referenceHotels = [], destinati
                 })}
             </div>
 
-        </div>
+        </section>
     );
 }

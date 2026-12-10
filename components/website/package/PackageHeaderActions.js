@@ -77,52 +77,54 @@ export default function PackageHeaderActions({ packageDetails, siteUrl }) {
       <button 
         type="button"
         onClick={handleDownloadPdf} 
-        className="btn btn-outline-warning rounded-pill text-xs fw-bold d-inline-flex align-items-center justify-content-center gap-1 shadow-2xs hover-lift" 
+        className="btn rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 hover-lift" 
         style={{ 
-          color: '#EF9720', 
-          borderColor: '#EF9720', 
-          backgroundColor: '#fffaf4',
-          height: '36px',
+          color: '#ffffff', 
+          border: '1px solid rgba(255, 255, 255, 0.32)', 
+          backgroundColor: 'rgba(255, 255, 255, 0.14)',
+          backdropFilter: 'blur(8px)',
+          height: '38px',
           padding: '0 16px',
-          fontSize: '15px'
+          fontSize: '13.5px'
         }}
       >
-        <i className="bi bi-file-earmark-pdf text-danger fs-6"></i> Download PDF
+        <i className="bi bi-file-earmark-pdf text-warning"></i> Download PDF
       </button>
 
       <button 
         type="button"
         onClick={handleToggleSave}
         disabled={savingLoading}
-        className={`btn rounded-pill text-xs fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 shadow-2xs hover-lift transition-all ${
-          isSaved 
-            ? 'btn-danger text-white border-danger' 
-            : 'btn-outline-danger'
-        }`}
+        className="btn rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 hover-lift transition-all"
         style={{ 
-          height: '36px',
+          color: '#ffffff',
+          border: isSaved ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.32)',
+          backgroundColor: isSaved ? '#ef4444' : 'rgba(255, 255, 255, 0.14)',
+          backdropFilter: 'blur(8px)',
+          height: '38px',
           padding: '0 16px',
-          fontSize: '15px'
+          fontSize: '13.5px'
         }}
         title={isSaved ? "Saved in your Wishlist & Account Dashboard" : "Save Package to Wishlist"}
       >
-        <i className={`fa-heart ${isSaved ? 'fa-solid text-white' : 'fa-regular text-danger'}`}></i>
-        <span>{isSaved ? 'Saved' : 'Save Package'}</span>
+        <i className={`fa-heart ${isSaved ? 'fa-solid text-white' : 'fa-regular text-white'}`}></i>
+        <span>{isSaved ? 'Saved' : 'Save'}</span>
       </button>
 
       <ShareButton
         title={packageDetails?.title}
         text={packageDetails?.meta_description}
         url={"/package/" + packageDetails?.slug}
-        wrapperStyle={{ display: 'inline-flex', height: '36px' }}
-        className="btn btn-outline-warning rounded-pill text-xs fw-bold d-inline-flex align-items-center justify-content-center gap-1 shadow-2xs hover-lift"
+        wrapperStyle={{ display: 'inline-flex', height: '38px' }}
+        className="btn rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center gap-1.5 hover-lift"
         style={{ 
-          color: '#EF9720', 
-          borderColor: '#EF9720', 
-          backgroundColor: '#fffaf4',
-          height: '36px',
+          color: '#ffffff', 
+          border: '1px solid rgba(255, 255, 255, 0.32)', 
+          backgroundColor: 'rgba(255, 255, 255, 0.14)',
+          backdropFilter: 'blur(8px)',
+          height: '38px',
           padding: '0 16px',
-          fontSize: '15px'
+          fontSize: '13.5px'
         }}
       />
     </div>

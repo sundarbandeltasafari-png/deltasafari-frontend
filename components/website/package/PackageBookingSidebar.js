@@ -337,135 +337,225 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
 
   if (!packageDetails) return null;
 
+  const currencySymbol = packageDetails.currency === 'USD' ? '$' : '₹';
+  const unitPrice = Number(packageDetails.actual_price || 0);
+  const basePrice = Number(packageDetails.base_price || 0);
+  const discountPercent =
+    basePrice > unitPrice && unitPrice > 0
+      ? Math.round(((basePrice - unitPrice) / basePrice) * 100)
+      : 0;
+  const routeText =
+    packageDetails.from_destination_name && packageDetails.to_destination_name
+      ? `${packageDetails.from_destination_name} ➔ ${packageDetails.to_destination_name}`
+      : packageDetails.to_destination_name || packageDetails.from_destination_name || 'All-India Holiday';
+
   return (
     <>
-      <div ref={sidebarRef} className="position-sticky sticky-top-sidebar" style={{ top: '80px', zIndex: 10 }}>
+      <div ref={sidebarRef} className="dsp-sidebar-sticky">
 
-        {/* PRICING CARD */}
-        <div className="card border-0 shadow-sm bg-white rounded-4 overflow-hidden mb-4">
+        {/* PRICING & INTERACTIVE BOOKING CARD */}
+        <div className="dsp-book-card">
 
           {/* HEADER PRICE BLOCK */}
-          <div
-            className="p-4 border-bottom text-white position-relative overflow-hidden"
-            style={{
-              background: 'linear-gradient(135deg, #2e266d 0%, #17123d 100%)'
-            }}
-          >
+          <div className="dsp-book-header">
             {isAgent ? (
               <>
-                <span className="badge bg-warning text-dark text-uppercase px-2.5 py-1 fw-bold rounded-pill mb-2" style={{ fontSize: '15px' }}>
+                <span className="badge bg-warning text-dark text-uppercase px-2.5 py-1 fw-bold rounded-pill mb-2" style={{ fontSize: '12px' }}>
                   <i className="fa-solid fa-user-shield me-1"></i> Certified Agent B2B Rate
                 </span>
-                <span className="text-uppercase text-xs text-light opacity-75 fw-bold d-block mb-1">Agent Net Rate</span>
-                <div className="d-flex align-items-baseline gap-2">
+                <span className="text-uppercase text-light opacity-75 fw-semibold d-block mb-1" style={{ fontSize: '12px', letterSpacing: '0.5px' }}>
+                  Agent Net Rate
+                </span>
+                <div className="d-flex align-items-baseline gap-2 flex-wrap">
                   <h2 className="h2 fw-extrabold text-warning mb-0 package-price" style={{ fontWeight: 800 }}>
-                    ₹{Number(packageDetails.agent_actual_price || packageDetails.actual_price).toLocaleString('en-IN')}
+                    ₹{Number(packageDetails.agent_actual_price || unitPrice).toLocaleString('en-IN')}
                   </h2>
-                  <del className="text-light opacity-50 text-sm fw-normal">
-                    ₹{Number(packageDetails.base_price || packageDetails.actual_price).toLocaleString('en-IN')}
+                  <del className="text-light opacity-50 fw-normal" style={{ fontSize: '15px' }}>
+                    ₹{Number(basePrice || unitPrice).toLocaleString('en-IN')}
                   </del>
                 </div>
-                <div className="mt-2 p-2 rounded-3 bg-white bg-opacity-20 border border-white border-opacity-25 d-flex align-items-center justify-content-between">
-                  <span className="text-white text-2xs fw-bold">
-                    <i className="fa-solid fa-gift text-warning me-1"></i> Your Commission:
+                <div className="mt-2.5 p-2 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-25 d-flex align-items-center justify-content-between">
+                  <span className="text-white fw-semibold" style={{ fontSize: '13px' }}>
+                    Your Commission:
                   </span>
-                  <span className="badge bg-warning text-dark fw-bold px-2 py-0.5" style={{ fontSize: '15px' }}>
-                    ₹{Math.max(0, (packageDetails.base_price || 0) - (packageDetails.agent_actual_price || packageDetails.actual_price || 0)).toLocaleString('en-IN')} / pax
+                  <span className="badge bg-warning text-dark fw-bold px-2.5 py-1" style={{ fontSize: '13px' }}>
+                    ₹{Math.max(0, basePrice - (packageDetails.agent_actual_price || unitPrice)).toLocaleString('en-IN')} / pax
                   </span>
                 </div>
               </>
             ) : (
               <>
-                <span className="text-uppercase text-xs text-light opacity-75 fw-bold d-block mb-1">Starting From</span>
-                <div className="d-flex align-items-baseline gap-2">
-                  <h2 className="h2 fw-extrabold text-warning mb-0 package-price" style={{ fontWeight: 800 }}>
-                    {packageDetails.currency === 'INR' ? '₹' : '$'}{Number(packageDetails.actual_price).toLocaleString('en-IN')}
+                <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
+                  <span className="text-uppercase text-light opacity-75 fw-semibold" style={{ fontSize: '12px', letterSpacing: '0.6px' }}>
+                    Starting From
+                  </span>
+                  {discountPercent > 0 && (
+                    <span className="dsp-discount-pill">{discountPercent}% OFF</span>
+                  )}
+                </div>
+                <div className="d-flex align-items-baseline gap-2 flex-wrap">
+                  <h2 className="h2 fw-extrabold text-white mb-0 package-price" style={{ fontWeight: 800 }}>
+                    {currencySymbol}{unitPrice.toLocaleString('en-IN')}
                   </h2>
-                  {packageDetails.base_price && (
-                    <del className="text-light opacity-50 text-sm fw-normal">
-                      {packageDetails.currency === 'INR' ? '₹' : '$'}{Number(packageDetails.base_price).toLocaleString('en-IN')}
+                  {basePrice > unitPrice && (
+                    <del className="text-light opacity-50 fw-normal" style={{ fontSize: '15px' }}>
+                      {currencySymbol}{basePrice.toLocaleString('en-IN')}
                     </del>
                   )}
                 </div>
-                <small className="text-light opacity-75 text-3xs d-block mt-1">
-                  Per Person on twin sharing basis (Taxes included)
+                <small className="text-light opacity-75 d-block mt-1" style={{ fontSize: '12.5px' }}>
+                  Per person on twin sharing • Transparent pricing
                 </small>
               </>
             )}
           </div>
 
-          {/* BOOKING ACTION BLOCK */}
-          <div className="card-body p-4">
-            <div className="d-flex flex-column gap-3">
+          {/* INTERACTIVE BOOKING BODY */}
+          <div className="p-3.5">
+            <div className="d-flex flex-column gap-2.5">
 
-              {/* PACKAGE INCLUDES ICON MATRIX & ROUTE DETAILS */}
-              <div>
-                <small className="text-2xs text-uppercase text-muted fw-bold d-block mb-2">Package Includes:</small>
-                <div className="d-flex justify-content-between text-center text-muted border-top border-bottom py-2.5 mb-2.5" style={{ fontSize: '15px' }}>
-                  <div><i className="fa-solid fa-hotel fs-5 text-primary d-block mb-1"></i>Hotel</div>
-                  <div><i className="fa-solid fa-camera fs-5 text-primary d-block mb-1"></i>Sightseeing</div>
-                  <div><i className="fa-solid fa-bus fs-5 text-primary d-block mb-1"></i>Transfer</div>
-                  <div><i className="fa-solid fa-utensils fs-5 text-primary d-block mb-1"></i>Meals</div>
+              {/* ROUTE & CONFIRMATION SUMMARY */}
+              <div className="p-2.5 rounded-3 border" style={{ background: '#f8fbff', borderColor: '#dbeafe' }}>
+                <div className="text-dark fw-semibold mb-1" style={{ fontSize: '13.5px' }}>
+                  <i className="bi bi-geo-alt-fill me-1" style={{ color: '#0066cc' }}></i>
+                  <strong>Route:</strong> {routeText}
                 </div>
-
-                {/* ROUTE & INSTANT CONFIRMATION INFO */}
-                <div className="bg-light p-2.5 rounded-3 border mb-1">
-                  <div className="text-2xs text-dark fw-semibold mb-1">
-                    <i className="bi bi-geo-alt-fill text-danger me-1"></i>
-                    <strong>Route:</strong> {packageDetails.from_destination_name || 'Kolkata'} ➔ {packageDetails.to_destination_name || 'Sundarban'} ➔ {packageDetails.from_destination_name || 'Kolkata'}
-                  </div>
-                  <div className="text-3xs text-success fw-bold">
-                    <i className="bi bi-check-circle-fill me-1"></i> Instant Booking Confirmation Available
-                  </div>
+                <div className="text-success fw-semibold" style={{ fontSize: '12.5px' }}>
+                  <i className="bi bi-check-circle-fill me-1"></i> Instant Confirmation &amp; Free Customization
                 </div>
               </div>
 
-              {/* CTA BUTTONS */}
+              {/* INLINE QUICK DATE & GUESTS CALCULATOR (REGULAR TRAVELERS) */}
+              {!isAgent && (
+                <div className="d-flex flex-column gap-2.5">
+                  <div>
+                    <label className="fw-semibold text-dark mb-1 d-block" style={{ fontSize: '13px' }}>
+                      Preferred Travel Date
+                    </label>
+                    <input
+                      type="date"
+                      className="form-control py-2 px-3 rounded-3"
+                      style={{ fontSize: '13.5px', borderColor: '#cbd5e1' }}
+                      value={departure}
+                      onChange={(e) => setDeparture(e.target.value)}
+                      min={new Date().toISOString().split('T')[0]}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="fw-semibold text-dark mb-1 d-block" style={{ fontSize: '13px' }}>
+                      Number of Travelers
+                    </label>
+                    <div className="dsp-stepper">
+                      <button
+                        type="button"
+                        className="dsp-stepper-btn"
+                        onClick={() => handleGuestsCountChange(guestsCount - 1)}
+                        aria-label="Decrease travelers"
+                      >
+                        &minus;
+                      </button>
+                      <span className="fw-bold text-dark" style={{ fontSize: '14.5px' }}>
+                        {guestsCount} {guestsCount === 1 ? 'Traveler' : 'Travelers'}
+                      </span>
+                      <button
+                        type="button"
+                        className="dsp-stepper-btn"
+                        onClick={() => handleGuestsCountChange(guestsCount + 1)}
+                        aria-label="Increase travelers"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  {unitPrice > 0 && (
+                    <div className="d-flex align-items-center justify-content-between pt-2 border-top">
+                      <span className="text-muted fw-medium" style={{ fontSize: '13.5px' }}>
+                        Estimated Total ({guestsCount} {guestsCount === 1 ? 'Guest' : 'Guests'})
+                      </span>
+                      <strong className="fw-bold" style={{ fontSize: '18px', color: '#0b1d3a' }}>
+                        {currencySymbol}{(unitPrice * guestsCount).toLocaleString('en-IN')}
+                      </strong>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* PRIMARY & SECONDARY CTAS */}
               {isAgent ? (
                 <button
                   type="button"
                   onClick={() => setIsAgentModalOpen(true)}
-                  className="btn btn-primary w-100 py-3 text-sm fw-bold rounded-3 shadow-sm hover-lift text-uppercase tracking-wider border-0 d-flex align-items-center justify-content-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #2e266d 0%, #1d184f 100%)' }}
+                  className="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm hover-lift text-uppercase border-0 d-flex align-items-center justify-content-center gap-2"
+                  style={{ background: 'linear-gradient(135deg, #0b1d3a 0%, #0066cc 100%)', fontSize: '14px' }}
                 >
                   <i className="fa-solid fa-user-plus"></i>
-                  <span>Book for Client (B2B Multi-Traveler)</span>
+                  <span>Book for Client (B2B)</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => openBookingModal('pay')}
-                  className="btn btn-danger w-100 py-3 text-sm fw-bold rounded-3 shadow-sm hover-lift text-uppercase tracking-wider border-0"
-                  style={{ backgroundColor: '#ff5c41' }}
+                  className="btn dsp-cta-primary text-uppercase"
                 >
-                  <i className="bi bi-lightning-charge-fill me-1"></i> Book Now
+                  Book Now
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => openBookingModal('enquiry')}
-                className="btn btn-outline-dark w-100 py-2.5 text-xs fw-bold rounded-3"
+                className="btn dsp-cta-secondary"
               >
-                <i className="bi bi-envelope me-1"></i> Send Free Inquiry
+                Send Free Inquiry / Customize
               </button>
 
             </div>
           </div>
-
         </div>
 
-        {/* HELP & SUPPORT BOX */}
-        <div className="card border-0 shadow-sm bg-white rounded-4 p-3">
+        {/* WHY CHOOSE DELTA SAFARI TRUST CARD */}
+        <div className="dsp-trust-card">
+          <h4 className="fw-bold mb-3" style={{ fontSize: '15.5px', color: '#0b1d3a' }}>
+            Why Book With Delta Safari?
+          </h4>
+          <div className="d-flex flex-column gap-2.5">
+            <div className="dsp-trust-item">
+              <i className="bi bi-patch-check-fill"></i>
+              <span><strong>Verified Stays &amp; Transfers:</strong> Handpicked hotels and comfortable vehicles.</span>
+            </div>
+            <div className="dsp-trust-item">
+              <i className="bi bi-tag-fill"></i>
+              <span><strong>Transparent Pricing:</strong> No hidden fees or surprise charges.</span>
+            </div>
+            <div className="dsp-trust-item">
+              <i className="bi bi-sliders"></i>
+              <span><strong>Flexible Itineraries:</strong> Custom dates, room upgrades &amp; group rates.</span>
+            </div>
+            <div className="dsp-trust-item">
+              <i className="bi bi-headset"></i>
+              <span><strong>24/7 Trip Assistance:</strong> Dedicated human support throughout your trip.</span>
+            </div>
+          </div>
+        </div>
+
+        {/* DIRECT EXPERT SUPPORT BOX */}
+        <div className="dsp-trust-card mb-0">
           <div className="d-flex align-items-center gap-3">
-            <div className="bg-danger bg-opacity-10 p-3 rounded-circle text-danger">
-              <i className="bi bi-headset fs-3"></i>
+            <div
+              className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+              style={{ width: '46px', height: '46px', background: '#eff6ff', color: '#0066cc' }}
+            >
+              <i className="bi bi-telephone-fill fs-5"></i>
             </div>
             <div>
-              <h5 className="fw-bold text-dark text-xs mb-1">Need Expert Assistance?</h5>
-              <p className="text-secondary text-2xs mb-1">Speak directly with our Sundarban Tour Specialist.</p>
-              <a href="tel:+919876543210" className="text-danger fw-bold text-xs text-decoration-none d-block">
-                <i className="bi bi-telephone-fill me-1"></i> +91 98765 43210 / 033-2410-0000
+              <h5 className="fw-bold text-dark mb-0.5" style={{ fontSize: '14.5px' }}>Need Expert Help?</h5>
+              <p className="text-secondary mb-1" style={{ fontSize: '13px' }}>
+                Speak with a Delta Safari holiday specialist.
+              </p>
+              <a href="tel:+919876543210" className="fw-bold text-decoration-none d-block" style={{ fontSize: '13.5px', color: '#0066cc' }}>
+                +91 98765 43210 / 033-2410-0000
               </a>
             </div>
           </div>
@@ -474,23 +564,33 @@ export default function PackageBookingSidebar({ packageDetails, ogImageUrl, site
       </div>
 
       {/* MOBILE BOTTOM FLOATING STICKY BOOKING BAR */}
-      <div className="d-block d-lg-none position-fixed bottom-0 start-0 w-100 bg-white border-top shadow-lg p-3" style={{ zIndex: 9999 }}>
-        <div className="d-flex align-items-center justify-content-between">
+      <div className="d-block d-lg-none position-fixed bottom-0 start-0 w-100 bg-white border-top shadow-lg px-3 py-2.5" style={{ zIndex: 999 }}>
+        <div className="d-flex align-items-center justify-content-between gap-2">
           <div>
-            <span className="text-3xs text-muted d-block">Starting from</span>
-            <strong className="h5 fw-bold text-danger mb-0 package-price" style={{ fontWeight: 700 }}>
-              {packageDetails.currency === 'INR' ? '₹' : '$'}{Number(packageDetails.actual_price).toLocaleString('en-IN')}
+            <span className="text-muted d-block" style={{ fontSize: '11.5px', lineHeight: '1.1' }}>Starting from</span>
+            <strong className="fw-bold mb-0 package-price" style={{ fontWeight: 800, fontSize: '19px', color: '#0b1d3a' }}>
+              {currencySymbol}{unitPrice.toLocaleString('en-IN')}
             </strong>
-            <span className="text-3xs text-muted d-block">/ person</span>
+            <span className="text-muted ms-1" style={{ fontSize: '12px' }}>/ person</span>
           </div>
-          <button
-            type="button"
-            onClick={() => openBookingModal('pay')}
-            className="btn btn-danger px-4 py-2 text-xs fw-bold rounded-pill shadow-sm"
-            style={{ backgroundColor: '#ff5c41' }}
-          >
-            Book Now
-          </button>
+          <div className="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openBookingModal('enquiry')}
+              className="btn rounded-pill px-3 py-2 fw-bold"
+              style={{ border: '1.5px solid #0066cc', color: '#0066cc', background: '#ffffff', fontSize: '13px' }}
+            >
+              Enquire
+            </button>
+            <button
+              type="button"
+              onClick={() => openBookingModal('pay')}
+              className="btn text-white px-4 py-2 fw-bold rounded-pill shadow-sm border-0"
+              style={{ background: '#ef6614', fontSize: '13px' }}
+            >
+              Book Now
+            </button>
+          </div>
         </div>
       </div>
 
