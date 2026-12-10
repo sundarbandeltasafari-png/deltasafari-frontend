@@ -73,9 +73,6 @@ export default function PackageCategories() {
               Explore Packages By Travel Style
             </h2>
           </div>
-          <div className="text-muted text-xs d-none d-md-block">
-            Tailored itineraries designed for every traveler type and mood
-          </div>
         </div>
 
         <div className="row g-4">
@@ -92,27 +89,16 @@ export default function PackageCategories() {
                     className="w-100 h-100 object-fit-cover travel-style-img" 
                   />
                   <div
-                    className="position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-between text-white travel-style-overlay"
+                    className="position-absolute top-0 start-0 w-100 h-100 p-4 d-flex flex-column justify-content-end text-white travel-style-overlay"
                     style={{ 
-                      background: 'linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.45) 50%, rgba(15, 23, 42, 0.2) 100%)' 
+                      background: 'linear-gradient(to top, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.22) 45%, rgba(15, 23, 42, 0) 75%)' 
                     }}
                   >
-                    <div className="d-flex align-items-center justify-content-start">
-                      {cat.tag && (
-                        <span 
-                          className="badge rounded-pill px-2.5 py-1 text-3xs fw-bold text-uppercase shadow-sm"
-                          style={{ backgroundColor: cat.color, color: '#ffffff', letterSpacing: '0.4px' }}
-                        >
-                          {cat.tag}
-                        </span>
-                      )}
-                    </div>
-
                     <div>
-                      <h3 className="h5 fw-bold text-white mb-1.5" style={{ fontFamily: "'Poppins', sans-serif", fontSize: '1.25rem' }}>
+                      <h3 className="h5 fw-bold text-white mb-1.5" style={{ fontFamily: "'Poppins', sans-serif", fontSize: '1.25rem', textShadow: '0 1px 3px rgba(0, 0, 0, 0.45)' }}>
                         {cat.title}
                       </h3>
-                      <p className="text-white text-xs mb-0" style={{ color: '#ffffff' }}>
+                      <p className="text-white text-xs mb-0" style={{ color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.45)' }}>
                         <span className="text-white" style={{ color: '#ffffff' }}>{cat.subtitle}</span>
                       </p>
                     </div>
@@ -150,7 +136,7 @@ export default function PackageCategories() {
           transform: translateX(3px);
         }
         .travel-style-card-link:hover .travel-style-overlay {
-          background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.5) 50%, rgba(15, 23, 42, 0.25) 100%) !important;
+          background: linear-gradient(to top, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.26) 45%, rgba(15, 23, 42, 0) 75%) !important;
         }
       `}</style>
     </section>

@@ -45,8 +45,14 @@ body {
     z-index: 20 !important;
 }
 
+.ds-hero-banner {
+    padding-bottom: 58px !important;
+}
+
 .filter-wrapper.bottom-card {
-    margin-top: 30px !important;
+    position: relative !important;
+    margin-top: -32px !important;
+    z-index: 55 !important;
 }
 
 @media (max-width: 991px) {
@@ -63,8 +69,16 @@ body {
         padding-bottom: 65px !important;
     }
 
+    .ds-hero-banner {
+        padding-bottom: 48px !important;
+    }
+
     .filter-wrapper {
         margin-top: -90px !important;
+    }
+
+    .filter-wrapper.bottom-card {
+        margin-top: -28px !important;
     }
 }
 

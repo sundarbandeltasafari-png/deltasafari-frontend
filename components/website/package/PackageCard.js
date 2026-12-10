@@ -129,11 +129,6 @@ export default function PackageCard({ pkg, onSaveChange, initialSaved = false })
                         {destinationName}
                     </span>
 
-                    {/* Category Badge (Top End) */}
-                    <span className="position-absolute top-0 end-0 m-2.5 badge text-white text-uppercase text-3xs px-2.5 py-1 rounded-2 shadow-xs" style={{ backgroundColor: '#0066cc', zIndex: 10, fontWeight: 500 }}>
-                        {categoryName}
-                    </span>
-
                     {/* Duration & Discount Overlay Banner */}
                     <div className="position-absolute bottom-0 start-0 w-100 bg-dark bg-opacity-75 text-white px-3 py-1.5 text-xs d-flex align-items-center justify-content-between" style={{ zIndex: 10, fontWeight: 500 }}>
                         <span><i className="fa-solid fa-clock text-warning me-1"></i>{durationText}</span>

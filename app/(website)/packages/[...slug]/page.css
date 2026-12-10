@@ -94,6 +94,31 @@ body {
   display: none;
 }
 
+/* Sticky Package List Filter Bar */
+.packages-list-sticky-scope {
+  position: relative;
+  overflow: visible;
+}
+
+.packages-sticky-filter-bar {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 70px !important;
+  z-index: 500 !important;
+  overflow: visible !important;
+  box-shadow: none;
+  border: 1px solid transparent !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.packages-sticky-filter-bar.is-stuck {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1) !important;
+}
+
 /* EaseMyTrip Style Package Card */
 .emt-card-horizontal {
   background: #ffffff;
@@ -532,4 +557,10 @@ body {
   background: linear-gradient(135deg, #0055b3 0%, #0066cc 100%) !important;
   box-shadow: 0 8px 20px rgba(0, 102, 204, 0.35);
   transform: translateY(-2px);
+}
+
+/* Compact FAQ section spacing inside Package List page */
+.packages-archive-wrapper .home4-faq-section {
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
 }

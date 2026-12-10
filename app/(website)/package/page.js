@@ -11,6 +11,7 @@ import BookYourDestinations from '@/components/website/package/BookYourDestinati
 import PackageCategories from '@/components/website/package/PackageCategories';
 import Testimonial from '@/components/website/home/Testimonial';
 import PackageJourneyPriority from '@/components/website/package/PackageJourneyPriority';
+import PackageWishlistButton from '@/components/website/package/PackageWishlistButton';
 import { getCitiesUrl, getFilterPackages, getDiscountedPackagesUrl, getAllCitiesUrl } from '@/routes/packageRoutes';
 import { urlEncode } from '@/libs/urlHelper';
 import axios from 'axios';
@@ -118,18 +119,19 @@ async function page() {
                                     : 0;
 
                                 const destinationName = pkg.to_destination_name || pkg.destination_name || 'Sundarban';
-                                const categoryName = pkg.package_type_name || pkg.category_name || 'Holiday Tour';
 
                                 return (
                                     <div key={pkg.id || index} className="col-12 col-md-6 col-lg-4 wow animate fadeInDown" data-wow-delay={`${((index % 3) + 1) * 200}ms`} data-wow-duration="1500ms" style={{ visibility: "visible", animationDuration: "1500ms" }}>
                                         <div className="card h-100 border-0 shadow-sm bg-white rounded-4 overflow-hidden position-relative hover-lift transition-all">
                                             {/* Media Banner */}
-                                            <Link href={detailsUrl} className="position-relative overflow-hidden" style={{ height: '200px' }}>
-                                                <img 
-                                                    src={imgUrl} 
-                                                    alt={pkg.title ? `${pkg.title} - Delta Safari Tour Package` : 'Sundarban Tour Package'} 
-                                                    className="w-100 h-100 object-fit-cover"
-                                                />
+                                            <div className="position-relative overflow-hidden" style={{ height: '200px' }}>
+                                                <Link href={detailsUrl} className="d-block w-100 h-100">
+                                                    <img 
+                                                        src={imgUrl} 
+                                                        alt={pkg.title ? `${pkg.title} - Delta Safari Tour Package` : 'Delta Safari Tour Package'} 
+                                                        className="w-100 h-100 object-fit-cover"
+                                                    />
+                                                </Link>
 
                                                 {/* Location Badge (Top Start) */}
                                                 <span className="position-absolute top-0 start-0 m-2.5 bg-dark bg-opacity-75 text-white px-2.5 py-1 rounded-3 d-flex align-items-center gap-1 shadow-xs fw-bold" style={{ zIndex: 10, fontWeight: 700, fontSize: '15px' }}>
@@ -137,10 +139,8 @@ async function page() {
                                                     {destinationName}
                                                 </span>
 
-                                                {/* Category Badge (Top End) */}
-                                                <span className="position-absolute top-0 end-0 m-2.5 badge text-white text-uppercase text-3xs px-2.5 py-1 rounded-2 shadow-xs" style={{ backgroundColor: '#0066cc', zIndex: 10, fontWeight: 500 }}>
-                                                    {categoryName}
-                                                </span>
+                                                {/* Wishlist Save Button (Top End) */}
+                                                <PackageWishlistButton packageId={pkg.id} />
 
                                                 {/* Duration & Discount Overlay Banner */}
                                                 <div className="position-absolute bottom-0 start-0 w-100 bg-dark bg-opacity-75 text-white px-3 py-1.5 text-xs d-flex align-items-center justify-content-between" style={{ zIndex: 10, fontWeight: 500 }}>
@@ -151,7 +151,7 @@ async function page() {
                                                         </span>
                                                     )}
                                                 </div>
-                                            </Link>
+                                            </div>
 
                                             {/* Body & Details */}
                                             <div className="card-body p-3.5 d-flex flex-column justify-content-between">

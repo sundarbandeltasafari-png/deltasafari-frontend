@@ -276,8 +276,8 @@
 
  .filter-wrapper.bottom-card {
      position: relative !important;
-     margin-top: 28px !important;
-     z-index: 9 !important;
+     margin-top: -32px !important;
+     z-index: 55 !important;
  }
 
  .filter-wrapper.bottom-card div {

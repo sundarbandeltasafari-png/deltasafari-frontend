@@ -3,6 +3,7 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import Link from 'next/link';
 import { urlEncode } from '@/libs/urlHelper';
+import PackageWishlistButton from './PackageWishlistButton';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -48,7 +49,6 @@ export default function SwiperBestPackages({ packagesList }) {
                     : 0;
 
                 const destinationName = pkg.to_destination_name || pkg.destination_name || 'Sundarban';
-                const categoryName = pkg.package_type_name || pkg.category_name || 'Holiday Tour';
 
                 return (
                     <SwiperSlide key={pkg.id || index}>
@@ -69,10 +69,8 @@ export default function SwiperBestPackages({ packagesList }) {
                                     {destinationName}
                                 </span>
 
-                                {/* Category Badge (Top End) */}
-                                <span className="position-absolute top-0 end-0 m-2 badge text-white text-uppercase text-3xs px-2 py-0.5 rounded-2 shadow-xs" style={{ backgroundColor: '#0066cc', zIndex: 10, fontWeight: 500 }}>
-                                    {categoryName}
-                                </span>
+                                {/* Wishlist Save Button (Top End) */}
+                                <PackageWishlistButton packageId={pkg.id} className="m-2" />
 
                                 {/* Duration & Discount Overlay Banner */}
                                 <div className="position-absolute bottom-0 start-0 w-100 bg-dark bg-opacity-75 text-white px-2.5 py-1 text-2xs d-flex align-items-center justify-content-between" style={{ zIndex: 10, fontWeight: 500 }}>

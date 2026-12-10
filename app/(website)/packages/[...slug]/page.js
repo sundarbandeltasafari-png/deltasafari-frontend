@@ -98,7 +98,9 @@ export default function TravelPackageListPage() {
 
   // --- DROPDOWN CONTROL STATE ---
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [isFilterSticky, setIsFilterSticky] = useState(false);
   const filterBarRef = useRef(null);
+  const filterSentinelRef = useRef(null);
 
   const toggleDropdown = (name) => {
     setOpenDropdown(prev => prev === name ? null : name);
@@ -117,6 +119,25 @@ export default function TravelPackageListPage() {
   // --- COMPARE STATES ---
   const [compareIds, setCompareIds] = useState([]);
   const [isComparing, setIsComparing] = useState(false);
+
+  useEffect(() => {
+    const sentinel = filterSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsFilterSticky(!entry.isIntersecting && entry.boundingClientRect.top <= 72);
+      },
+      {
+        root: null,
+        rootMargin: '-70px 0px 0px 0px',
+        threshold: 0,
+      }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [isComparing]);
 
   const { ref, inView } = useInView({ threshold: 0.1 });
 
@@ -542,9 +563,15 @@ export default function TravelPackageListPage() {
     <div className="packages-archive-wrapper font-sans">
       <HomeBanner />
 
-      <div className="container px-3 px-md-5 my-4">
-        {/* INTERACTIVE CATEGORY & FILTER BAR */}
-        <div className="card border-0 px-3 py-2 bg-white rounded-4 mb-3 position-relative" style={{ zIndex: 500, overflow: 'visible', boxShadow: 'none' }} ref={filterBarRef}>
+      <div className="container px-3 px-md-5 my-3">
+        <div className="packages-list-sticky-scope">
+          <div ref={filterSentinelRef} aria-hidden="true" style={{ height: '1px', width: '100%' }} />
+
+          {/* INTERACTIVE CATEGORY & FILTER BAR */}
+          <div
+            className={`card border-0 px-3 py-2 bg-white rounded-4 mb-3 packages-sticky-filter-bar ${isFilterSticky ? 'is-stuck' : ''}`}
+            ref={filterBarRef}
+          >
           <div className="d-flex align-items-center justify-content-between gap-2">
 
             {/* Single-row horizontal scrolling container for filter pills */}
@@ -613,13 +640,6 @@ export default function TravelPackageListPage() {
                 </button>
               )}
 
-            </div>
-
-            {/* Package Counter Badge */}
-            <div className="d-none d-md-flex align-items-center gap-1 flex-shrink-0">
-              <span className="badge bg-primary bg-opacity-10 text-primary text-xs px-3 py-2 rounded-pill fw-bold border border-primary border-opacity-20">
-                {filteredPackages.length} Packages Found
-              </span>
             </div>
 
           </div>
@@ -859,24 +879,33 @@ export default function TravelPackageListPage() {
             })}
           </div>
         )}
+        </div>
 
         {/* SUNDARBAN & DESTINATION TOURIST GUIDE SECTION */}
         <TouristGuideSection destinationInfo={destinationInfo} cityInfo={cityInfo} />
 
         {/* HOW WE ARE DIFFERENT FROM OTHERS SECTION */}
         <section
-          className="different-section-card p-4 p-md-5 my-5 rounded-4"
+          className="different-section-card py-3 px-0 my-3 rounded-4"
           style={{
             border: 'none',
             background: 'transparent',
             boxShadow: 'none'
           }}
         >
-          <div className="text-center mb-4">
+          <div className="text-center mb-3">
             <span className="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1.5 rounded-pill text-xs mb-2 d-inline-block">
-              <i className="fa-solid fa-gem text-warning me-1.5"></i> Why Delta Safari
+              Why Delta Safari
             </span>
-            <h2 className="fw-extrabold text-dark display-6 mb-2" style={{ letterSpacing: '-0.5px' }}>
+            <h2
+              className="fw-bold text-dark mb-2"
+              style={{
+                fontWeight: 800,
+                fontSize: 'clamp(1.65rem, 2.5vw, 2.15rem)',
+                letterSpacing: '-0.5px',
+                fontFamily: "'Poppins', sans-serif"
+              }}
+            >
               How We Are Different From Others
             </h2>
             <p className="text-muted text-sm mx-auto mb-0" style={{ maxWidth: '680px', lineHeight: '1.7' }}>
@@ -884,24 +913,18 @@ export default function TravelPackageListPage() {
             </p>
           </div>
 
-          <div className="row g-4 align-items-stretch">
+          <div className="row g-3 g-md-4 align-items-stretch">
             {/* Left Feature Column */}
             <div className="col-lg-4 col-md-6 d-flex flex-column gap-3">
               <div className="different-feature-card h-100">
-                <div className="different-feature-icon">
-                  <i className="fa-solid fa-ship"></i>
-                </div>
-                <h5 className="fw-bold text-dark text-sm mb-1">Own Solar &amp; Luxury Safari Vessels</h5>
+                <h5 className="fw-bold text-dark text-sm mb-1" style={{ fontWeight: 700 }}>Own Solar &amp; Luxury Safari Vessels</h5>
                 <p className="text-muted text-xs mb-0" style={{ lineHeight: '1.6' }}>
                   We operate our own fleet of eco-friendly, solar-powered safari houseboats with 360-degree viewing decks, clean washrooms, and life jackets for all guests.
                 </p>
               </div>
 
               <div className="different-feature-card h-100">
-                <div className="different-feature-icon">
-                  <i className="fa-solid fa-tree"></i>
-                </div>
-                <h5 className="fw-bold text-dark text-sm mb-1">Govt. Certified Forest Naturalists</h5>
+                <h5 className="fw-bold text-dark text-sm mb-1" style={{ fontWeight: 700 }}>Govt. Certified Forest Naturalists</h5>
                 <p className="text-muted text-xs mb-0" style={{ lineHeight: '1.6' }}>
                   Every wildlife tour is guided by licensed Forest Department naturalists who have intimate knowledge of animal movement, bird tracks, and tidal waters.
                 </p>
@@ -911,20 +934,14 @@ export default function TravelPackageListPage() {
             {/* Middle Feature Column */}
             <div className="col-lg-4 col-md-6 d-flex flex-column gap-3">
               <div className="different-feature-card h-100">
-                <div className="different-feature-icon">
-                  <i className="fa-solid fa-utensils"></i>
-                </div>
-                <h5 className="fw-bold text-dark text-sm mb-1">Freshly Cooked Regional Meals</h5>
+                <h5 className="fw-bold text-dark text-sm mb-1" style={{ fontWeight: 700 }}>Freshly Cooked Regional Meals</h5>
                 <p className="text-muted text-xs mb-0" style={{ lineHeight: '1.6' }}>
                   Authentic local cuisine cooked hot onboard with fresh prawns, crabs, and river fish, plus customized vegetarian and Jain meal options upon request.
                 </p>
               </div>
 
               <div className="different-feature-card h-100">
-                <div className="different-feature-icon">
-                  <i className="fa-solid fa-shield-halved"></i>
-                </div>
-                <h5 className="fw-bold text-dark text-sm mb-1">100% Verified Resorts &amp; Safety</h5>
+                <h5 className="fw-bold text-dark text-sm mb-1" style={{ fontWeight: 700 }}>100% Verified Resorts &amp; Safety</h5>
                 <p className="text-muted text-xs mb-0" style={{ lineHeight: '1.6' }}>
                   Carefully vetted eco-resorts with 24x7 electricity, CCTV security, hot water, and medical emergency backup on call.
                 </p>
@@ -933,7 +950,7 @@ export default function TravelPackageListPage() {
 
             {/* Right Banner / Quality Guarantee Column */}
             <div className="col-lg-4 col-md-12">
-              <div className="different-banner-wrap h-100 position-relative overflow-hidden rounded-4" style={{ minHeight: '260px', boxShadow: 'none' }}>
+              <div className="different-banner-wrap h-100 position-relative overflow-hidden rounded-4" style={{ minHeight: '240px', boxShadow: 'none' }}>
                 <img
                   src={`${process.env.NEXT_PUBLIC_PUBLIC_URL || ''}assets/img/innerpages/sundarban-different-banner.jpg`}
                   alt="Delta Safari Excellence"
@@ -945,15 +962,14 @@ export default function TravelPackageListPage() {
                 />
                 <div className="different-banner-overlay p-4 d-flex flex-column justify-content-end text-white">
                   <span className="badge bg-warning text-dark fw-bold px-2.5 py-1 rounded-pill text-3xs mb-2 d-inline-block align-self-start">
-                    <i className="fa-solid fa-star me-1"></i> Direct Operator
+                    Direct Operator
                   </span>
-                  <h4 className="fw-bold text-white mb-1 h5">Zero Middlemen. Best Rates.</h4>
+                  <h4 className="fw-bold text-white mb-1 h5" style={{ fontWeight: 700 }}>Zero Middlemen. Best Rates.</h4>
                   <p className="text-white text-opacity-80 text-xs mb-3" style={{ lineHeight: '1.5' }}>
                     Transparent pricing with all forest permits, boat charters, meals, and pickup included without hidden fees.
                   </p>
-                  <Link href="/contact" className="btn btn-warning text-dark fw-bold text-xs py-2 px-3.5 rounded-pill d-inline-flex align-items-center gap-1.5 align-self-start shadow-sm">
+                  <Link href="/contact" className="btn btn-warning text-dark fw-bold text-xs py-2 px-3.5 rounded-pill d-inline-flex align-items-center align-self-start shadow-sm">
                     <span>Contact Direct Operator</span>
-                    <i className="fa-solid fa-arrow-right text-3xs"></i>
                   </Link>
                 </div>
               </div>
@@ -962,7 +978,7 @@ export default function TravelPackageListPage() {
         </section>
 
         {/* FREQUENTLY ASKED QUESTIONS SECTION AT THE END */}
-        <div className="mt-5">
+        <div className="mt-2">
           <Faq />
         </div>
 
