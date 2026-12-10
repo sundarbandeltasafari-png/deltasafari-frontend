@@ -21,27 +21,41 @@ function SwiperWrapperTopTrending({ data }) {
             // Modules must be defined here
             modules={[Autoplay]}
 
-            // Settings from your JS snippet
+            // Settings matching Best Holiday Packages slider
             slidesPerView={5}
             speed={1500}
             spaceBetween={24}
-            loop={data.lngth > 5} // Usually recommended for autoplay sliders
+            loop={data?.length > 4}
 
             // Autoplay Configuration
             autoplay={false}
             
-            // Responsive Breakpoints (Updated to match your JS counts)
+            // Responsive Breakpoints matching Best Holiday Packages
             breakpoints={{
-                280: { slidesPerView: 1.1 },
-                386: { slidesPerView: 1.3 },
-                576: { slidesPerView: 2.2 },
-                768: {
-                    slidesPerView: 3, // Matches your JS
-                    spaceBetween: 15,
+                0: {
+                    slidesPerView: 1.3,
+                    spaceBetween: 14,
                 },
-                992: { slidesPerView: 4 },
-                1200: { slidesPerView: 4 },
-                1400: { slidesPerView: 4 }, // Matches your JS
+                430: {
+                    slidesPerView: 1.45,
+                    spaceBetween: 16,
+                },
+                576: {
+                    slidesPerView: 2.2,
+                    spaceBetween: 16,
+                },
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 18,
+                },
+                992: {
+                    slidesPerView: 4,
+                    spaceBetween: 20,
+                },
+                1400: {
+                    slidesPerView: 4,
+                    spaceBetween: 24,
+                },
             }}
 
             // Fix for Next.js navigation issues

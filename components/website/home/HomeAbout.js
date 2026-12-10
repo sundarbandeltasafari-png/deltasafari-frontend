@@ -30,14 +30,14 @@ function HomeAbout() {
                         <div className="about-img-grp">
                             <div className="single-grp">
                                 <div className="single-img">
-                                    <img src="assets/img/home9/about-img1.jpg" alt="Delta Safari Sundarban Boat Cruise & Mangrove Exploration"/>
+                                    <img src="/assets/img/home9/about-img1.jpg?v=2" alt="Delta Safari Sundarban Boat Cruise & Mangrove Exploration"/>
                                 </div>
                                 <div className="single-img two">
-                                    <img src="assets/img/home9/about-img2.jpg" alt="Royal Bengal Tiger Safari & Wildlife Watching - Delta Safari"/>
+                                    <img src="/assets/img/home9/about-img2.jpg?v=2" alt="Royal Bengal Tiger Safari & Wildlife Watching - Delta Safari"/>
                                 </div>
                             </div>
                             <div className="last-img">
-                                <img src="assets/img/home9/about-img3.jpg" alt="Sundarban Watchtower & Scenic Delta Viewpoint - Delta Safari"/>
+                                <img src="/assets/img/home9/about-img3.jpg?v=2" alt="Sundarban Watchtower & Scenic Delta Viewpoint - Delta Safari"/>
                             </div>
                         </div>
                         <div className="icon">

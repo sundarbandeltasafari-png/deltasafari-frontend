@@ -9,7 +9,7 @@ const SwiperWrapperTopTrending = dynamic(
 function TopTrending({ topTrending }) {
     return (
         <>
-            <div className="home2-package-slider-section mb-0 pb-0 pt-5 m-0 mt-5">
+            <div className="home2-package-slider-section mb-0 pb-0 pt-4 m-0">
                 <div className="container">
                     <div className="row justify-content-start mb-3 wow animate fadeInDown" data-wow-delay="200ms"
                         data-wow-duration="1500ms">

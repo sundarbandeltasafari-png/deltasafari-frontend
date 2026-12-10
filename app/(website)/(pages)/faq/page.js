@@ -98,7 +98,7 @@ async function Page({ params }) {
                       const collapseId = "flush-collapse_" + (faq?.id || index);
                       const headingId = "flush-heading_" + (faq?.id || index);
                       return (
-                        <div key={index} className="accordion-item mb-3 border-0 rounded-3 shadow-sm overflow-hidden">
+                        <div key={index} className="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
                           <h5 className="accordion-header" id={headingId}>
                             <button 
                               className={`accordion-button ${index === 0 ? '' : 'collapsed'} fw-semibold text-dark border-0`} 

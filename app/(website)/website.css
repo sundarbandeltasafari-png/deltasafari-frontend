@@ -243,10 +243,13 @@
      transition: all 0.5s ease-out;
  }
 
- .home2-package-slider-section {
+ body .home2-package-slider-section {
      background: none;
      position: relative !important;
      z-index: 2 !important;
+     margin-top: 0 !important;
+     padding-top: 24px !important;
+     top: 0 !important;
  }
 
  .section-title h2 {
@@ -272,9 +275,9 @@
  }
 
  .filter-wrapper.bottom-card {
-     position: relative;
-     margin-top: 55px;
-     z-index: 9;
+     position: relative !important;
+     margin-top: 28px !important;
+     z-index: 9 !important;
  }
 
  .filter-wrapper.bottom-card div {
@@ -1331,4 +1334,454 @@
      position: sticky !important;
      top: 80px !important;
      z-index: 10 !important;
+ }
+
+ /* =========================================================
+    Reference-Matched Split Hero Banner + Interactive Swiper
+    (Inspired by sundarbandeltasafari.com)
+    ========================================================= */
+ .ds-hero-banner {
+     position: relative !important;
+     min-height: 48vh !important;
+     display: flex !important;
+     align-items: center !important;
+     padding: 36px 0 40px !important;
+     z-index: 50 !important;
+     overflow: visible !important;
+     background-color: #0b192c;
+ }
+
+ .ds-hero-swiper-layer {
+     position: absolute !important;
+     inset: 0 !important;
+     width: 100% !important;
+     height: 100% !important;
+     z-index: 1 !important;
+     overflow: hidden !important;
+ }
+
+ .ds-hero-swiper {
+     width: 100% !important;
+     height: 100% !important;
+ }
+
+ .ds-hero-swiper .swiper-slide {
+     width: 100% !important;
+     height: 100% !important;
+     position: relative !important;
+     overflow: hidden !important;
+ }
+
+ .ds-hero-slide-bg {
+     position: relative;
+     width: 100%;
+     height: 100%;
+ }
+
+ .ds-hero-slide-bg::before {
+     content: "";
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(180deg, rgba(10, 20, 15, 0.28) 0%, rgba(10, 20, 15, 0.52) 100%);
+     z-index: 1;
+     pointer-events: none;
+ }
+
+ .ds-hero-slide-bg img {
+     position: absolute !important;
+     inset: 0 !important;
+     width: 100% !important;
+     height: 100% !important;
+     object-fit: cover !important;
+     object-position: center center !important;
+     z-index: 0 !important;
+     user-select: none;
+     -webkit-user-drag: none;
+ }
+
+ /* Foreground overlay lets drags/swipes pass through to the Swiper,
+    while interactive controls & search card re-enable pointer events */
+ .ds-hero-foreground {
+     position: relative !important;
+     z-index: 20 !important;
+     pointer-events: none !important;
+ }
+
+ .ds-hero-heading {
+     position: relative;
+     z-index: 25;
+     user-select: none;
+ }
+
+ .ds-hero-title {
+     font-family: var(--font-poppins), 'Poppins', sans-serif !important;
+     font-size: clamp(28px, 3.8vw, 46px) !important;
+     font-weight: 800 !important;
+     line-height: 1.2 !important;
+     color: #ffffff !important;
+     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6) !important;
+     letter-spacing: -0.015em !important;
+ }
+
+ .ds-hero-desc p {
+     font-family: var(--font-poppins), 'Poppins', sans-serif !important;
+     font-size: clamp(14.5px, 1.35vw, 16.5px) !important;
+     max-width: 620px !important;
+     line-height: 1.55 !important;
+     color: #ffffff !important;
+     opacity: 0.95 !important;
+     font-weight: 400 !important;
+     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7) !important;
+ }
+
+ /* Slide Entrance Animations */
+ .ds-hero-slide-text.active .ds-hero-anim-title {
+     animation: dsHeroTitleSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+     animation-delay: 0.12s;
+ }
+
+ .ds-hero-slide-text.active .ds-hero-anim-desc {
+     animation: dsHeroDescSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+     animation-delay: 0.24s;
+ }
+
+ @keyframes dsHeroTitleSlideUp {
+     0% {
+         opacity: 0;
+         transform: translateY(28px);
+     }
+     100% {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ @keyframes dsHeroDescSlideUp {
+     0% {
+         opacity: 0;
+         transform: translateY(20px);
+     }
+     100% {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ /* Swiper Interactive Controls (Arrows + Pill Dots) */
+ .ds-hero-controls {
+     pointer-events: auto !important;
+ }
+
+ .ds-hero-arrow-btn {
+     width: 34px !important;
+     height: 34px !important;
+     border-radius: 50% !important;
+     border: 1px solid rgba(255, 255, 255, 0.35) !important;
+     background: rgba(15, 23, 42, 0.42) !important;
+     backdrop-filter: blur(6px);
+     -webkit-backdrop-filter: blur(6px);
+     color: #ffffff !important;
+     display: inline-flex !important;
+     align-items: center !important;
+     justify-content: center !important;
+     font-size: 12px !important;
+     padding: 0 !important;
+     transition: all 0.25s ease !important;
+ }
+
+ .ds-hero-arrow-btn:hover {
+     background: #0066cc !important;
+     border-color: #0066cc !important;
+     transform: scale(1.06);
+ }
+
+ .ds-hero-dots {
+     display: inline-flex;
+     align-items: center;
+     gap: 7px;
+     padding: 6px 12px;
+     border-radius: 999px;
+     background: rgba(15, 23, 42, 0.36);
+     backdrop-filter: blur(6px);
+     -webkit-backdrop-filter: blur(6px);
+     border: 1px solid rgba(255, 255, 255, 0.2);
+ }
+
+ .ds-hero-dot {
+     width: 8px !important;
+     height: 8px !important;
+     padding: 0 !important;
+     border: none !important;
+     border-radius: 999px !important;
+     background: rgba(255, 255, 255, 0.5) !important;
+     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+ }
+
+ .ds-hero-dot.active {
+     width: 24px !important;
+     background: #ffffff !important;
+     box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+ }
+
+ /* Right Side: Clean & Simple Hero Search Box */
+ .ds-hero-search-wrap {
+     position: relative !important;
+     z-index: 60 !important;
+     overflow: visible !important;
+     pointer-events: auto !important;
+ }
+
+ .ds-hero-search-box {
+     max-width: 400px !important;
+     background: rgba(255, 255, 255, 0.96) !important;
+     backdrop-filter: blur(10px);
+     -webkit-backdrop-filter: blur(10px);
+     border: none !important;
+     border-top: 4px solid #0066cc !important;
+     border-radius: 16px !important;
+     padding: 20px 22px !important;
+     box-shadow: 0 18px 40px rgba(8, 25, 48, 0.28) !important;
+     position: relative !important;
+     z-index: 70 !important;
+     overflow: visible !important;
+ }
+
+ .ds-hero-search-title {
+     font-size: 17px !important;
+     font-weight: 700 !important;
+     color: #0f172a !important;
+     line-height: 1.25 !important;
+     display: flex;
+     align-items: center;
+ }
+
+ .ds-hero-search-title i {
+     color: #0066cc !important;
+     font-size: 16px !important;
+ }
+
+ .ds-hero-label {
+     display: block !important;
+     margin-bottom: 5px !important;
+     font-size: 12px !important;
+     font-weight: 600 !important;
+     color: #475569 !important;
+     line-height: 1.25 !important;
+ }
+
+ .ds-hero-icon-field {
+     position: relative !important;
+     display: flex;
+     align-items: center;
+ }
+
+ .ds-hero-field-icon {
+     position: absolute !important;
+     left: 12px !important;
+     top: 50% !important;
+     transform: translateY(-50%) !important;
+     color: #0066cc !important;
+     font-size: 13px !important;
+     pointer-events: none;
+     z-index: 2;
+ }
+
+ .ds-hero-search-box .ds-hero-input,
+ .ds-hero-search-box .ds-hero-select {
+     height: 42px !important;
+     background-color: #f8fafc !important;
+     border: 1px solid #e2e8f0 !important;
+     border-radius: 10px !important;
+     font-size: 13.5px !important;
+     font-weight: 500 !important;
+     color: #0f172a !important;
+     padding: 0 12px !important;
+     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+     box-shadow: none !important;
+ }
+
+ .ds-hero-search-box .ds-hero-input-has-icon {
+     padding-left: 34px !important;
+ }
+
+ .ds-hero-search-box .ds-hero-date-input {
+     padding-right: 8px !important;
+     font-size: 13px !important;
+ }
+
+ .ds-hero-search-box .ds-hero-input::placeholder {
+     color: #94a3b8 !important;
+     font-weight: 400 !important;
+     font-size: 13px !important;
+ }
+
+ .ds-hero-search-box .ds-hero-select {
+     padding-right: 30px !important;
+     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+     background-repeat: no-repeat !important;
+     background-position: right 10px center !important;
+     background-size: 11px 9px !important;
+ }
+
+ .ds-hero-search-box .ds-hero-input:focus,
+ .ds-hero-search-box .ds-hero-select:focus {
+     background-color: #ffffff !important;
+     border-color: #0066cc !important;
+     box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14) !important;
+     outline: none !important;
+ }
+
+ .ds-hero-clear-btn {
+     position: absolute;
+     right: 10px;
+     top: 50%;
+     transform: translateY(-50%);
+     background: transparent !important;
+     border: none !important;
+     color: #64748b !important;
+     padding: 2px 6px !important;
+     font-size: 13px !important;
+     z-index: 3;
+ }
+
+ .ds-hero-clear-btn:hover {
+     color: #0f172a !important;
+ }
+
+ .ds-hero-submit-btn {
+     height: 44px !important;
+     background: linear-gradient(135deg, #0066cc 0%, #0b4182 100%) !important;
+     border: none !important;
+     border-radius: 10px !important;
+     color: #ffffff !important;
+     font-weight: 600 !important;
+     font-size: 14px !important;
+     display: flex !important;
+     align-items: center !important;
+     justify-content: center !important;
+     box-shadow: 0 6px 16px rgba(0, 102, 204, 0.32) !important;
+     transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+ }
+
+ .ds-hero-submit-btn:hover {
+     background: linear-gradient(135deg, #0056b3 0%, #083266 100%) !important;
+     transform: translateY(-1px) !important;
+     box-shadow: 0 10px 22px rgba(0, 102, 204, 0.44) !important;
+     color: #ffffff !important;
+ }
+
+ .ds-hero-submit-btn:active {
+     transform: translateY(0) !important;
+ }
+
+ /* Hero Search Autocomplete Dropdown */
+ .ds-hero-autocomplete-dropdown {
+     position: absolute;
+     left: 0;
+     right: 0;
+     top: calc(100% + 6px);
+     background: #ffffff;
+     border-radius: 12px;
+     border: 1px solid #e2e8f0;
+     box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+     z-index: 1050;
+     max-height: 320px;
+     overflow-y: auto;
+ }
+
+ .ds-ac-group-title {
+     font-size: 11px !important;
+     font-weight: 700 !important;
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+     color: #64748b !important;
+ }
+
+ .ds-ac-item {
+     cursor: pointer;
+     transition: background-color 0.15s ease;
+ }
+
+ .ds-ac-item:hover {
+     background-color: #eff6ff;
+ }
+
+ .ds-ac-thumb {
+     width: 36px;
+     height: 36px;
+     object-fit: cover;
+ }
+
+ .ds-ac-item-title {
+     font-size: 13.5px !important;
+     font-weight: 600 !important;
+     color: #0f172a !important;
+     line-height: 1.3;
+ }
+
+ .ds-ac-item-sub {
+     font-size: 11.5px !important;
+     color: #64748b !important;
+     line-height: 1.25;
+ }
+
+ .ds-ac-tag {
+     font-size: 11px !important;
+     font-weight: 600 !important;
+     padding: 2px 8px;
+     border-radius: 999px;
+     background: #f1f5f9;
+     color: #475569;
+     border: 1px solid #cbd5e1;
+ }
+
+ .ds-ac-tag-pkg {
+     background: #ebf5ff;
+     color: #0066cc;
+     border-color: #bfdbfe;
+ }
+
+ .ds-ac-see-all {
+     cursor: pointer;
+     font-size: 13px !important;
+     font-weight: 600 !important;
+     color: #0066cc !important;
+     border-top: 1px solid #f1f5f9;
+     padding-bottom: 4px;
+ }
+
+ .ds-ac-status {
+     font-size: 13px !important;
+ }
+
+ /* Responsive Breakpoints for Hero Banner */
+ @media (max-width: 991px) {
+     .ds-hero-banner {
+         min-height: auto !important;
+         padding: 28px 0 32px !important;
+     }
+
+     .ds-hero-search-wrap {
+         margin-top: 16px !important;
+     }
+
+     .ds-hero-search-box {
+         max-width: 480px !important;
+     }
+ }
+
+ @media (max-width: 575px) {
+     .ds-hero-banner {
+         min-height: auto !important;
+         padding: 22px 0 28px !important;
+     }
+
+     .ds-hero-search-box {
+         padding: 16px !important;
+         border-radius: 14px !important;
+     }
+
+     .ds-hero-title {
+         font-size: 26px !important;
+     }
  }

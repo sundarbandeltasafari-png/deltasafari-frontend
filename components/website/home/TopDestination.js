@@ -56,7 +56,7 @@ function TopDestination({ topDesination }) {
                     </div>
                     <div className="destination-content-wrap">
                       <div className="destination-content">
-                        <h5 className="fw-bold" style={{ color: '#fff', fontSize: '22px', fontWeight: 700 }}>
+                        <h5 className="fw-bold" style={{ color: '#fff', fontSize: '18px', fontWeight: 700, lineHeight: 1.25 }}>
                           {elem?.name}
                         </h5>
                         <span>{elem?.showing_text || elem?.show_text}</span>

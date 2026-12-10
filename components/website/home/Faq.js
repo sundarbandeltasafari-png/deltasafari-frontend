@@ -46,7 +46,7 @@ function Faq({ faqs, faqText = "Find quick answers to common questions about our
                                 {list.map((faq, index) => {
                                     const itemId = faq.id || index;
                                     return (
-                                        <div key={itemId} className="accordion-item border-0 rounded-3 mb-2 overflow-hidden shadow-2xs">
+                                        <div key={itemId} className="accordion-item border-0 rounded-3 mb-2 overflow-hidden">
                                             <h5 className="accordion-header" id={"flush-heading_" + itemId}>
                                                 <button 
                                                     className="accordion-button collapsed text-dark py-3 px-4 border-0" 

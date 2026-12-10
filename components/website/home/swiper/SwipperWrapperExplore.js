@@ -49,20 +49,20 @@ function SwipperWrapperExplore({ packageType }) {
             // Fix for Next.js navigation issues
             observer={true}
             observeParents={true}
-            className="home1-trip-slider"
+            className="home1-trip-slider py-2 px-1"
             observeSlideChildren={true}
         >
 
             {packageType.map((pkgType, index) => {
                 return (
-                    <SwiperSlide key={index} style={{ height: 'stretch' }}>
+                    <SwiperSlide key={index} style={{ height: 'auto' }}>
                         <Link 
                             href={'/packages/category-' + pkgType?.slug} 
-                            className="d-flex flex-column align-items-center justify-content-center p-3 rounded-4 bg-white border text-decoration-none shadow-xs hover-lift h-100 text-center"
-                            style={{ borderColor: '#eef2f6', transition: 'all 0.2s ease', minHeight: '140px' }}
+                            className="d-flex flex-column align-items-center justify-content-center rounded-4 bg-white border text-decoration-none shadow-sm hover-lift h-100 text-center"
+                            style={{ borderColor: '#eef2f6', transition: 'all 0.2s ease', padding: '24px 18px', minHeight: '165px' }}
                         >
                             <div 
-                                className="d-flex align-items-center justify-content-center rounded-circle mb-2"
+                                className="d-flex align-items-center justify-content-center rounded-circle mb-3"
                                 style={{ width: '60px', height: '60px', backgroundColor: '#f0f7ff' }}
                             >
                                 <img 
@@ -72,7 +72,7 @@ function SwipperWrapperExplore({ packageType }) {
                                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                 />
                             </div>
-                            <h5 className="text-dark mb-1 mt-1 text-truncate w-100" style={{ fontSize: '15px', lineHeight: '1.3' }}>
+                            <h5 className="text-dark mb-2 text-truncate w-100" style={{ fontSize: '15px', lineHeight: '1.3' }}>
                                 {pkgType?.name}
                             </h5>
                             <span className="text-primary d-inline-flex align-items-center gap-1" style={{ fontSize: '15px', color: '#0066cc' }}>

@@ -6,6 +6,7 @@ import { ToastContainer } from "react-toastify";
 import Header from "@/components/website/Header";
 import Footer from "@/components/website/Footer";
 import CustomPackageWidget from "@/components/website/CustomPackageWidget";
+import GlobalImageFallback from "@/components/common/GlobalImageFallback";
 import axios from "axios";
 import { getSiteSettingsUrl } from "@/routes/settingsRoute";
 import { getSiteBaseUrl } from "@/libs/seoHelper";
@@ -28,7 +29,7 @@ export const revalidate = 0;
 
 async function getSiteSettings() {
   try {
-    const response = await axios.get(getSiteSettingsUrl);
+    const response = await axios.get(getSiteSettingsUrl, { timeout: 5000 });
     if (response.data?.status) {
       const resData = response.data?.siteSettings;
       const s = Array.isArray(resData) ? resData[0] : resData;
@@ -106,7 +107,8 @@ export default async function RootLayout({ children }) {
           <ToastContainer />
           {children}
           <Footer siteSettings={siteSettings} />
-          <CustomPackageWidget />
+          <CustomPackageWidget siteSettings={siteSettings} />
+          <GlobalImageFallback />
         </ProviderStore>
       </body>
 

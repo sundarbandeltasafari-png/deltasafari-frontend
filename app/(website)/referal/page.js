@@ -360,7 +360,7 @@ export default function ReferralPage() {
             <div className="col-lg-8">
               <div className="accordion" id="referralFaqAccordion">
                 {faqs.map((faq, idx) => (
-                  <div key={faq.id} className="accordion-item border-0 rounded-3 p-1 bg-white shadow-sm mb-3">
+                  <div key={faq.id} className="accordion-item border-0 rounded-3 p-1 bg-white mb-3">
                     <h3 className="accordion-header" id={`heading-${faq.id}`}>
                       <button
                         className={`accordion-button ${idx !== 0 ? 'collapsed' : ''} bg-transparent text-dark shadow-none border-0`}

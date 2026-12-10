@@ -1,0 +1,45 @@
+/* Compact Footer Height */
+.footer-section .footer-menu-wrap {
+  padding: 36px 0 24px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-logo-and-addition-info .footer-logo img {
+  max-height: 58px;
+  width: auto;
+}
+
+.footer-section .footer-menu-wrap .footer-logo-and-addition-info .address-area {
+  margin-top: 14px !important;
+  margin-bottom: 16px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-logo-and-addition-info .social-list {
+  margin-bottom: 0 !important;
+}
+
+.footer-section .footer-menu-wrap .footer-widget .widget-title {
+  margin-bottom: 14px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-widget .widget-list li {
+  margin-bottom: 10px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-widget .widget-list li:last-child {
+  margin-bottom: 0 !important;
+}
+
+.footer-section .footer-bottom {
+  padding: 12px 0 !important;
+  margin-top: 16px !important;
+}
+
+@media (max-width: 767px) {
+  .footer-section .footer-menu-wrap {
+    padding: 28px 0 18px !important;
+  }
+
+  .footer-section .footer-menu-wrap .footer-widget .widget-list li {
+    margin-bottom: 9px !important;
+  }
+}

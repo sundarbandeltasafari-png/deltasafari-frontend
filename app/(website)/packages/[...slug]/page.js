@@ -6,9 +6,8 @@ import { axiosNormalPost } from '@/libs/axiosHelper';
 import { getFilterPackages, getAllCitiesUrl } from '@/routes/packageRoutes';
 import { getDestinationsUrl } from '@/routes/serviceRoutes';
 import './page.css';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import HomeBanner from '@/components/website/home/HomeBanner';
-import Filter from '@/components/website/home/Filter';
 import Faq from '@/components/website/home/Faq';
 import TouristGuideSection from '@/components/website/packages/TouristGuideSection';
 import Link from 'next/link';
@@ -19,7 +18,7 @@ function parseRouteSlug(slugs) {
   const slugArray = Array.isArray(slugs) ? slugs : [slugs];
   const primarySlug = slugArray[0] ? decodeURIComponent(slugArray[0]).trim() : '';
 
-  if (!primarySlug) return { type: 'all' };
+  if (!primarySlug || primarySlug.toLowerCase() === 'all') return { type: 'all' };
 
   // 1. Category filter: e.g. category-boat-tour
   if (primarySlug.toLowerCase().startsWith('category-')) {
@@ -64,6 +63,7 @@ function parseRouteSlug(slugs) {
 
 export default function TravelPackageListPage() {
   const params = useParams();
+  const searchParams = useSearchParams();
 
   // --- DATA STATES ---
   const [dbPackages, setDbPackages] = useState([]);
@@ -84,6 +84,15 @@ export default function TravelPackageListPage() {
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(50000);
   const [durationFilter, setDurationFilter] = useState('All');
+
+  useEffect(() => {
+    const durationParam = searchParams.get('duration');
+    if (durationParam && ['1-3', '4-7', '8+'].includes(durationParam)) {
+      setDurationFilter(durationParam);
+    } else if (!durationParam) {
+      setDurationFilter('All');
+    }
+  }, [searchParams]);
   const [activeTab, setActiveTab] = useState('All Packages');
   const [sortBy, setSortBy] = useState('Default');
 
@@ -532,7 +541,6 @@ export default function TravelPackageListPage() {
   return (
     <div className="packages-archive-wrapper font-sans">
       <HomeBanner />
-      <Filter />
 
       <div className="container px-3 px-md-5 my-4">
         {/* INTERACTIVE CATEGORY & FILTER BAR */}

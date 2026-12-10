@@ -3,6 +3,7 @@ import axios from 'axios';
 import Link from 'next/link';
 import React, { useState } from 'react';
 import CorporateWizardForm from '@/components/corporate/CorporateWizardForm';
+import './Footer.css';
 
 function Footer({ siteSettings }) {
   const [isCorporateModalOpen, setIsCorporateModalOpen] = useState(false);
@@ -23,7 +24,7 @@ function Footer({ siteSettings }) {
       <footer className="footer-section">
         <div className="container">
           <div className="footer-menu-wrap pb-0">
-            <div className="row gy-md-4 gy-5">
+            <div className="row gy-3">
 
               {/* Column 1: Info & Logo */}
               <div className="col-lg-3 col-md-6 col-6">
@@ -119,7 +120,7 @@ function Footer({ siteSettings }) {
         </div>
 
         {/* Footer Bottom */}
-        <div className="footer-bottom mt-5">
+        <div className="footer-bottom mt-3">
           <div className="container">
             <div className="copyright-and-payment-method-area">
               <p>Copyright 2026 <a href="/">Delta Safari</a> | All Rights Reserved.</p>

@@ -5,13 +5,11 @@ import HomeBanner from '@/components/website/home/HomeBanner';
 import SwiperWrapperPackage from '@/components/website/package/SwiperWrapperPackage';
 import SwiperCities from '@/components/website/package/SwiperCities';
 import SwiperBestPackages from '@/components/website/package/SwiperBestPackages';
-import Filter from '@/components/website/home/Filter';
 import FilterBottomCard from '@/components/website/packages/FilterBottomCard';
 import PackageDestinations from '@/components/website/packages/PackageDestinations';
 import BookYourDestinations from '@/components/website/package/BookYourDestinations';
 import PackageCategories from '@/components/website/package/PackageCategories';
 import Testimonial from '@/components/website/home/Testimonial';
-import PackageOfferBanner from '@/components/website/package/PackageOfferBanner';
 import PackageJourneyPriority from '@/components/website/package/PackageJourneyPriority';
 import { getCitiesUrl, getFilterPackages, getDiscountedPackagesUrl, getAllCitiesUrl } from '@/routes/packageRoutes';
 import { urlEncode } from '@/libs/urlHelper';
@@ -89,7 +87,6 @@ async function page() {
     return (
         <>
             <HomeBanner />
-            <Filter />
             <FilterBottomCard />
             <PackageDestinations />
             <BookYourDestinations cities={cities} />
@@ -209,10 +206,6 @@ async function page() {
 
             {/* NEW SECTION 1: Explore Packages By Travel Style */}
             <PackageCategories />
-
-
-            {/* Special Holiday Offer & Newsletter Discount */}
-            <PackageOfferBanner />
 
             {/* Trending & Featured Discounted Packages Carousel */}
             <div className="destination-dt-trip-slider-section mb-5">

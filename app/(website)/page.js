@@ -13,7 +13,6 @@ import HolidaysByTheme from '@/components/website/home/HolidaysByTheme'
 import HomeAbout from '@/components/website/home/HomeAbout'
 import axios from 'axios'
 import { homeDestinationURL } from '@/routes/homeRoutes'
-import Filter from '@/components/website/home/Filter'
 import { fetchPageSeo } from '@/libs/seoHelper';
 
 export const dynamic = 'force-dynamic';
@@ -42,7 +41,6 @@ async function page() {
     return (
         <>
             <HomeBanner />
-            <Filter />
             {topTrending && <TopTrending topTrending={topTrending} />}
             {topDesination && <TopDestination topDesination={topDesination} />}
             <HolidayPackages />

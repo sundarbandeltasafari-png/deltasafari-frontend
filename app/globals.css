@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../public";
 
 :root {
   --background: #ffffff;
@@ -126,7 +127,7 @@ table, th, td, blockquote, small, b:not(.package-price), strong:not(.package-pri
 }
 
 /* Medium weight for interactive buttons, nav links, form labels for crisp legibility */
-.nav-link, .menu-list a, .btn, .primary-btn1, .dropdown-item, .ds-form-label, .filter-chip, .login-btn, .nav-item span {
+.nav-link, .menu-list a, .menu-list a span, .btn, .primary-btn1, .dropdown-item, .ds-form-label, .filter-chip, .login-btn, .nav-item span {
   font-weight: 500 !important;
 }
 
@@ -325,11 +326,12 @@ sub, sup {
 }
 
 
-/* Top Destination */
+/* Top Destination (Unbeatable Travel Deals Mosaic Grid) */
 .destination-mosaic-grid {
   display: grid;
-  gap: 20px;
-  grid-auto-rows: 240px;
+  gap: 14px;
+  grid-template-rows: repeat(2, 155px);
+  grid-auto-rows: 155px;
   /* 24-column template for ultra-precise horizontal balancing */
   grid-template-columns: repeat(24, 1fr);
   grid-template-areas:
@@ -362,61 +364,39 @@ sub, sup {
   grid-area: malaysia;
 }
 
-/* .mosaic-item :global(.destination-card2) {
+.destination-mosaic-grid .mosaic-item {
+  min-height: 0 !important;
   height: 100% !important;
-} */
-
-/* Screen sizes smaller than 991px collapse smoothly into a clean vertical stack */
-@media (max-width: 991px) {
-  .destination-mosaic-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .mosaic-item {
-    width: 100%;
-    height: 280px;
-  }
+  max-height: 100% !important;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
-.destination-mosaic-grid {
-  display: grid;
-  gap: 20px;
-  grid-auto-rows: 240px;
-  grid-template-columns: repeat(24, 1fr);
-  grid-template-areas:
-    "andaman andaman andaman andaman andaman andaman andaman andaman andaman andaman thailand thailand thailand thailand thailand thailand vietnam vietnam vietnam vietnam vietnam vietnam vietnam vietnam"
-    "manali  manali  manali  manali  manali  gujarat gujarat gujarat gujarat gujarat thailand thailand thailand thailand thailand thailand malaysia malaysia malaysia malaysia malaysia malaysia malaysia malaysia";
-}
-
-.area-andaman {
-  grid-area: andaman;
-}
-
-.area-manali {
-  grid-area: manali;
-}
-
-.area-gujarat {
-  grid-area: gujarat;
-}
-
-.area-thailand {
-  grid-area: thailand;
-}
-
-.area-vietnam {
-  grid-area: vietnam;
-}
-
-.area-malaysia {
-  grid-area: malaysia;
-}
-
-/* .mosaic-item :global(.destination-card2) {
+.destination-mosaic-grid .destination-card2.four {
+  min-height: 0 !important;
   height: 100% !important;
-} */
+  width: 100% !important;
+  position: relative !important;
+}
+
+.destination-mosaic-grid .destination-card2.four .destination-img {
+  position: absolute !important;
+  inset: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.destination-mosaic-grid .destination-card2.four .destination-img img {
+  min-height: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.destination-mosaic-grid .destination-card2.four .destination-content {
+  padding: 12px 16px !important;
+}
 
 /* --- Mobile Layout Pivot (Swiper Behavior Below 991px) --- */
 @media (max-width: 991px) {
@@ -424,47 +404,34 @@ sub, sup {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    /* Prevents items from dropping to next line */
     overflow-x: auto;
-    /* Enables horizontal scrolling slide action */
     scroll-snap-type: x mandatory;
-    /* Makes cards snap exactly like a swiper slider */
-    gap: 16px;
-    padding-bottom: 15px;
-    /* Space for scrollbar visibility if native */
-
-    /* Hides standard desktop browser scrollbars for a clean look */
+    gap: 14px;
+    padding-bottom: 12px;
     scrollbar-width: none;
-    /* Firefox */
   }
 
   .destination-mosaic-grid::-webkit-scrollbar {
     display: none;
-    /* Chrome, Safari, Opera */
   }
 
-  .mosaic-item {
-    /* Disable CSS Grid Area layout blocks */
+  .destination-mosaic-grid .mosaic-item {
     grid-area: unset !important;
-
-    /* Control sizing inside the flex slider row */
-    flex: 0 0 35%;
-    /* Each card takes 85% width so next card peeks in */
-    width: 85%;
-    height: 320px;
-    /* Clean visual height for mobile displays */
-
+    flex: 0 0 38%;
+    width: 38%;
+    height: 165px !important;
+    max-height: 165px !important;
     scroll-snap-align: start;
-    /* Target snap anchor point */
   }
 }
 
 @media (max-width: 768px) {
-  .mosaic-item {
+  .destination-mosaic-grid .mosaic-item {
     scroll-snap-align: start;
-    flex: 0 0 55%;
-    width: 74%;
-    height: 200px;
+    flex: 0 0 60%;
+    width: 60%;
+    height: 150px !important;
+    max-height: 150px !important;
     grid-area: unset !important;
   }
 }
@@ -774,6 +741,52 @@ sub, sup {
   }
 }
 
+/* Compact Footer Height */
+.footer-section .footer-menu-wrap {
+  padding: 36px 0 24px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-logo-and-addition-info .footer-logo img {
+  max-height: 58px;
+  width: auto;
+}
+
+.footer-section .footer-menu-wrap .footer-logo-and-addition-info .address-area {
+  margin-top: 14px !important;
+  margin-bottom: 16px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-logo-and-addition-info .social-list {
+  margin-bottom: 0 !important;
+}
+
+.footer-section .footer-menu-wrap .footer-widget .widget-title {
+  margin-bottom: 14px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-widget .widget-list li {
+  margin-bottom: 10px !important;
+}
+
+.footer-section .footer-menu-wrap .footer-widget .widget-list li:last-child {
+  margin-bottom: 0 !important;
+}
+
+.footer-section .footer-bottom {
+  padding: 12px 0 !important;
+  margin-top: 16px !important;
+}
+
+@media (max-width: 767px) {
+  .footer-section .footer-menu-wrap {
+    padding: 28px 0 18px !important;
+  }
+
+  .footer-section .footer-menu-wrap .footer-widget .widget-list li {
+    margin-bottom: 9px !important;
+  }
+}
+
 
 /* Mobile Bottom Navigation Layout */
 .mobile-bottom-nav {
@@ -833,12 +846,72 @@ sub, sup {
   margin-right: 5px !important;
 }
 
-/* --- Fixed Bottom-Right Floating Button for Custom Package --- */
-.custom-package-float-btn {
+/* --- Fixed Bottom-Right Floating Stack (WhatsApp + Custom Package) --- */
+.floating-actions-stack {
   position: fixed !important;
   bottom: 28px !important;
   right: 28px !important;
   z-index: 99 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.floating-actions-stack > * {
+  pointer-events: auto;
+}
+
+.whatsapp-float-btn {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  animation: custom-pkg-float 3s ease-in-out infinite;
+}
+
+.whatsapp-float-btn svg,
+.whatsapp-float-btn i {
+  width: 33px;
+  height: 33px;
+  font-size: 31px;
+  line-height: 1;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.whatsapp-float-btn:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.65);
+  color: #ffffff !important;
+}
+
+.whatsapp-float-btn::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: custom-pkg-pulse 2s infinite;
+  pointer-events: none;
+}
+
+.custom-package-float-btn {
+  position: relative !important;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -931,9 +1004,25 @@ sub, sup {
 }
 
 @media (max-width: 768px) {
-  .custom-package-float-btn {
+  .floating-actions-stack {
     bottom: 80px !important;
-    right: 16px;
+    right: 16px !important;
+    gap: 12px;
+  }
+
+  .whatsapp-float-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .whatsapp-float-btn svg,
+  .whatsapp-float-btn i {
+    width: 29px;
+    height: 29px;
+    font-size: 27px;
+  }
+
+  .custom-package-float-btn {
     padding: 10px 16px;
     font-size: 15px;
   }
@@ -1338,34 +1427,60 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary,
 }
 
 /* =========================================================
-   FAQ Global Styling: 18px Question Font Size & Borderless
+   FAQ Global Styling: 18px Question Font Size, Borderless & No Box Shadow
    ========================================================= */
 .home4-faq-section,
+.faqs,
+.faqs .tab,
+.faqs .tab:hover,
 .faq-wrap,
 .faq-wrap .accordion,
 .faq-wrap .accordion .accordion-item,
 .faq-wrap .accordion .accordion-item .accordion-header,
 .faq-wrap .accordion .accordion-item .accordion-header .accordion-button,
 .faq-wrap .accordion .accordion-item .accordion-header .accordion-button:not(.collapsed),
+.faq-wrap .accordion .accordion-item .accordion-header .accordion-button:focus,
 .faq-wrap .accordion .accordion-item .accordion-collapse,
 .faq-wrap .accordion .accordion-item .accordion-body,
+.faq-accordion,
 .faq-accordion .accordion-item,
 .faq-accordion .accordion-button,
+.faq-accordion .accordion-button:not(.collapsed),
+.faq-accordion .accordion-button:focus,
 .faq-accordion .accordion-body,
+.ds-accordion,
 .ds-accordion .accordion-item,
 .ds-accordion .accordion-button,
+.ds-accordion .accordion-button:not(.collapsed),
+.ds-accordion .accordion-button:focus,
 .ds-accordion .accordion-body,
+#packageFaqAccordion,
 #packageFaqAccordion .accordion-item,
 #packageFaqAccordion .accordion-button,
+#packageFaqAccordion .accordion-button:not(.collapsed),
+#packageFaqAccordion .accordion-button:focus,
 #packageFaqAccordion .accordion-body,
+#referralFaqAccordion,
 #referralFaqAccordion .accordion-item,
 #referralFaqAccordion .accordion-button,
+#referralFaqAccordion .accordion-button:not(.collapsed),
+#referralFaqAccordion .accordion-button:focus,
 #referralFaqAccordion .accordion-body,
+#corporateFaq,
+#corporateFaq .accordion-item,
+#corporateFaq .accordion-button,
+#corporateFaq .accordion-button:not(.collapsed),
+#corporateFaq .accordion-button:focus,
+#corporateFaq .accordion-body,
+#accordionFlushExample,
 #accordionFlushExample .accordion-item,
 #accordionFlushExample .accordion-button,
+#accordionFlushExample .accordion-button:not(.collapsed),
+#accordionFlushExample .accordion-button:focus,
 #accordionFlushExample .accordion-body,
 div.faq {
   border: none !important;
+  box-shadow: none !important;
 }
 
 .faq-wrap .accordion .accordion-item .accordion-header .accordion-button,

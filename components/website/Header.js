@@ -188,9 +188,7 @@ function Header({ siteSettings }) {
               <li className={pathname == "/" ? "active" : ''}>
                 <Link href="/">
                   <i className="fa-regular fa-house"></i>
-                  <span>
-                    Home
-                  </span>
+                  Home
                 </Link>
               </li>
               <li className={pathname.includes("/package") ? "active" : ''}>
@@ -202,9 +200,7 @@ function Header({ siteSettings }) {
               <li className={pathname.includes("/corporate") ? "active" : ''}>
                 <Link href="/corporate" >
                   <i className="fa-solid fa-clipboard-user"></i>
-                  <span>
-                    Corporate
-                  </span>
+                  Corporate
                 </Link>
               </li>
               <li className={pathname.includes("/referal") ? "active" : ''}>

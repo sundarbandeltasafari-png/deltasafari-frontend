@@ -281,7 +281,7 @@ async function page() {
           </div>
 
           {/* FAQ Section */}
-          <div className="faqs p-3 bg-white rounded-4 shadow-sm">
+          <div className="faqs p-3 bg-white rounded-4">
             <div className="child area row">
               <div className="tab start col-md-8">
                 <h2 className="title">Frequently Asked Questions</h2>

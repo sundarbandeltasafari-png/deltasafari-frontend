@@ -5,28 +5,20 @@ import React from 'react';
 export default function PackageJourneyPriority() {
   const pillars = [
     {
-      icon: "fa-solid fa-shield-halved",
       title: "100% Safety & Forest Permits",
-      desc: "Instant watchtower entry permits, licensed forest department naturalists, and GPS-equipped safety boats.",
-      color: "#ef6614"
+      desc: "Instant watchtower entry permits, licensed forest department naturalists, and GPS-equipped safety boats."
     },
     {
-      icon: "fa-solid fa-ship",
       title: "Luxury AC Houseboats & Fleet",
-      desc: "Panoramic upper lounge decks, climate-controlled cabins, and twin-engine quiet navigation for tiger sightings.",
-      color: "#174385"
+      desc: "Panoramic upper lounge decks, climate-controlled cabins, and twin-engine quiet navigation for tiger sightings."
     },
     {
-      icon: "fa-solid fa-utensils",
       title: "Authentic Fresh Gastronomy",
-      desc: "Scrumptious traditional Bengali seafood, fresh prawn delicacies, and customized vegetarian menu choices.",
-      color: "#d97706"
+      desc: "Scrumptious traditional Bengali seafood, fresh prawn delicacies, and customized vegetarian menu choices."
     },
     {
-      icon: "fa-solid fa-headset",
       title: "24/7 Dedicated Concierge",
-      desc: "Personal travel coordinator assigned from Kolkata pickup to your final destination drop-off.",
-      color: "#059669"
+      desc: "Personal travel coordinator assigned from Kolkata pickup to your final destination drop-off."
     }
   ];
 
@@ -54,14 +46,7 @@ export default function PackageJourneyPriority() {
           />
 
           <div className="text-center max-w-3xl mx-auto mb-5 position-relative" style={{ zIndex: 2 }}>
-            <span 
-              className="badge text-uppercase text-2xs fw-extrabold px-3.5 py-1.5 rounded-pill mb-2 shadow-2xs"
-              style={{ backgroundColor: '#ef6614', color: '#ffffff', letterSpacing: '0.5px' }}
-            >
-              <i className="fa-solid fa-award me-1"></i> Delta Safari Promise
-            </span>
-
-            <h2 className="fw-extrabold text-dark h2 mt-2 mb-3" style={{ fontFamily: "'Poppins', sans-serif", letterSpacing: '-0.5px', color: '#0b1d3a' }}>
+            <h2 className="fw-extrabold text-dark h2 mb-3" style={{ fontFamily: "'Poppins', sans-serif", letterSpacing: '-0.5px', color: '#0b1d3a' }}>
               Delta Safari – Your Journey, Our Priority!
             </h2>
 
@@ -79,18 +64,6 @@ export default function PackageJourneyPriority() {
                     border: '1px solid #e2e8f0'
                   }}
                 >
-                  <div 
-                    className="rounded-3 d-flex align-items-center justify-content-center mb-3 shadow-2xs"
-                    style={{
-                      width: '52px',
-                      height: '52px',
-                      backgroundColor: `${item.color}15`,
-                      border: `1px solid ${item.color}30`
-                    }}
-                  >
-                    <i className={`${item.icon} fs-4`} style={{ color: item.color }}></i>
-                  </div>
-
                   <h5 className="fw-bold text-dark text-sm mb-2" style={{ fontFamily: "'Poppins', sans-serif", color: '#0b1d3a' }}>
                     {item.title}
                   </h5>
